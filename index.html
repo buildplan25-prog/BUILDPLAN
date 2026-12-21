@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>BUILDPLAN — Plan Today. Build Tomorrow.</title>
+    <meta name="description" content="BUILDPLAN is a secure, installable workout and habit planner with weekly points, Bronze-to-Diamond ranks, custom plans, and rest timers." />
+    <meta property="og:title" content="BUILDPLAN" />
+    <meta property="og:description" content="Plan Today. Build Tomorrow. Track workouts, customize daily habits, earn weekly points, and level up." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#030816" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="BUILDPLAN" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  </head>
+  <body style="margin: 0; background: #030816">
+    <div id="root">
+      <p id="buildplan-loading" style="margin: 2rem; color: #f2f6fa; font-family: system-ui">Loading BUILDPLAN…</p>
+    </div>
+    <script>
+      (function () {
+        var root = document.getElementById('root');
+        function showLoadHelp() {
+          if (!root || !root.querySelector('#buildplan-loading')) return;
+          root.textContent = 'BUILDPLAN could not start. On GitHub, set Settings → Pages → Source to GitHub Actions, then run the deployment workflow.';
+          root.style.cssText = 'margin: 2rem; color: #f2f6fa; font-family: system-ui';
+        }
+        window.addEventListener('error', function (event) {
+          if (event.target && event.target.tagName === 'SCRIPT') showLoadHelp();
+        }, true);
+        window.setTimeout(showLoadHelp, 20000);
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "BuildMode",
+  "description": "Interactive workout calendar planner and tracker with routines, rest timer, daily habits, offline support, and strict browser security.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
