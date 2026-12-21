@@ -1,0 +1,320 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private profile, fitness goal, body metrics, and timer preferences for a BuildMode account.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "age": {
+          "type": "number",
+          "description": "User age in years (10 to 110)."
+        },
+        "bodyWeight": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "bodyHeight": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "bodyType": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "avatarDataUrl": {
+          "type": "string",
+          "maxLength": 120000,
+          "description": "Optional resized client-side base64 PNG/JPEG/WebP avatar data URL."
+        },
+        "goal": {
+          "type": "string",
+          "enum": ["build_muscle", "lose_fat", "stay_fit", "strength", "custom"]
+        },
+        "goals": {
+          "type": "array",
+          "description": "Multi-select fitness goals chosen by the user (1 to 5 items)."
+        },
+        "goalNote": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "fitnessLevel": {
+          "type": "string",
+          "enum": ["beginner", "intermediate", "advanced", "pro"]
+        },
+        "daysPerWeek": {
+          "type": "number",
+          "description": "Planned training days per week (1 to 7)."
+        },
+        "onboardingCompleted": {
+          "type": "boolean"
+        },
+        "defaultTimerSeconds": {
+          "type": "number",
+          "description": "Preferred rest timer length in seconds (5 to 3600)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "goal",
+        "fitnessLevel",
+        "daysPerWeek",
+        "onboardingCompleted",
+        "defaultTimerSeconds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WorkoutEntry": {
+      "title": "WorkoutEntry",
+      "description": "A single scheduled or completed workout entry on a specific calendar date.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "exercises": {
+          "type": "array",
+          "description": "Bounded list of up to 30 exercises with name and setsReps."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "completed": {
+          "type": "boolean"
+        },
+        "isRestDay": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "date",
+        "title",
+        "exercises",
+        "notes",
+        "completed",
+        "isRestDay",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DailyHabitLog": {
+      "title": "DailyHabitLog",
+      "description": "Daily recovery habit check-offs keyed by local date.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "completedIds": {
+          "type": "array",
+          "description": "Bounded list of up to 20 habit identifier strings."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "date", "completedIds", "updatedAt"]
+    },
+    "CustomRoutine": {
+      "title": "CustomRoutine",
+      "description": "Uploaded or saved weekly workout routine template belonging to a user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "sourceFile": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "days": {
+          "type": "array",
+          "description": "Bounded list of up to 7 day routine objects."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "name", "sourceFile", "days", "createdAt", "updatedAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public non-PII leaderboard score entry shared across signed-in users.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "avatarDataUrl": {
+          "type": "string",
+          "maxLength": 120000
+        },
+        "rankId": {
+          "type": "string",
+          "enum": [
+            "rookie",
+            "bronze",
+            "silver",
+            "gold",
+            "platinum",
+            "diamond",
+            "elite",
+            "master",
+            "grandmaster",
+            "champion"
+          ]
+        },
+        "rankLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "totalPoints": {
+          "type": "number",
+          "description": "Total BUILDPLAN rank points (0 to 100000)."
+        },
+        "weeklyPoints": {
+          "type": "number",
+          "description": "Points earned in the current weekKey (0 to 2000)."
+        },
+        "monthlyPoints": {
+          "type": "number",
+          "description": "Points earned in the current monthKey (0 to 10000)."
+        },
+        "completedWorkouts": {
+          "type": "number",
+          "description": "Total completed non-rest workout entries (0 to 5000)."
+        },
+        "habitCompletions": {
+          "type": "number",
+          "description": "Total completed daily habit check-offs (0 to 50000)."
+        },
+        "currentStreak": {
+          "type": "number",
+          "description": "Current active day streak (0 to 3650)."
+        },
+        "weekKey": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "monthKey": {
+          "type": "string",
+          "maxLength": 7,
+          "pattern": "^\\d{4}-\\d{2}$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "avatarDataUrl",
+        "rankId",
+        "rankLabel",
+        "totalPoints",
+        "weeklyPoints",
+        "monthlyPoints",
+        "completedWorkouts",
+        "habitCompletions",
+        "currentStreak",
+        "weekKey",
+        "monthKey",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private owner-only profile document holding user name, age, body metrics, goals, and timer preference."
+    },
+    "/users/{userId}/workouts/{workoutId}": {
+      "schema": { "$ref": "#/entities/WorkoutEntry" },
+      "description": "Owner-only workout entries synced across devices."
+    },
+    "/users/{userId}/habits/{dateKey}": {
+      "schema": { "$ref": "#/entities/DailyHabitLog" },
+      "description": "Owner-only daily habit completion logs."
+    },
+    "/users/{userId}/customRoutines/{routineId}": {
+      "schema": { "$ref": "#/entities/CustomRoutine" },
+      "description": "Owner-only uploaded custom workout plan templates."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Public non-PII leaderboard standings readable only by signed-in users and writable only by the verified owner."
+    }
+  }
+}

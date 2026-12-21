@@ -1,0 +1,396 @@
+import { useEffect, useRef, useState } from 'react';
+import {
+  CalendarDays,
+  Timer,
+  TrendingUp,
+  ListChecks,
+  Trophy,
+  ChevronDown,
+  Download,
+  CheckCircle2,
+  User as UserIcon,
+  LogOut,
+  Upload,
+  Sparkles,
+  LogIn,
+  Bell,
+  Info,
+} from 'lucide-react';
+import { usePWAInstall } from '../hooks/usePWAInstall';
+import type { AppRoute } from '../types/workout';
+import { toAppHref } from '../utils/paths';
+import { BrandLogo } from './BrandLogo';
+import { InstallGuideModal } from './InstallGuideModal';
+
+interface HeaderProps {
+  activeRoute: AppRoute;
+  onNavigate: (route: AppRoute) => void;
+  userDisplayName: string | null;
+  userEmail: string | null;
+  avatarDataUrl?: string;
+  isSignedIn: boolean;
+  notificationsEnabled?: boolean;
+  onOpenProfile: () => void;
+  onOpenUpload: () => void;
+  onOpenWelcome: () => void;
+  onOpenNotifications: () => void;
+  onOpenAbout: () => void;
+  onSignOut: () => void;
+}
+
+const NAV_ITEMS: Array<{ route: AppRoute; label: string; shortLabel: string; icon: typeof CalendarDays }> = [
+  { route: '/calendar', label: 'Calendar', shortLabel: 'Calendar', icon: CalendarDays },
+  { route: '/timer', label: 'Rest Timer', shortLabel: 'Timer', icon: Timer },
+  { route: '/habits', label: 'Daily Habits', shortLabel: 'Habits', icon: TrendingUp },
+  { route: '/routine', label: 'Routine', shortLabel: 'Routine', icon: ListChecks },
+  { route: '/leaderboard', label: 'Leaderboard', shortLabel: 'Board', icon: Trophy },
+];
+
+export function Header({
+  activeRoute,
+  onNavigate,
+  userDisplayName,
+  userEmail,
+  avatarDataUrl,
+  isSignedIn,
+  notificationsEnabled = false,
+  onOpenProfile,
+  onOpenUpload,
+  onOpenWelcome,
+  onOpenNotifications,
+  onOpenAbout,
+  onSignOut,
+}: HeaderProps) {
+  const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
+  const [showGuide, setShowGuide] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onDocClick = (e: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+        setMenuOpen(false);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    document.addEventListener('mousedown', onDocClick);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDocClick);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [menuOpen]);
+
+  const handleInstallClick = async () => {
+    if (isInstallable) {
+      await install();
+      return;
+    }
+    setShowGuide(true);
+  };
+
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, route: AppRoute) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    onNavigate(route);
+  };
+
+  return (
+    <>
+      <header className="bm-animate-header sticky top-0 z-30 bg-[#030816]/82 px-3 pb-2 pt-2.5 backdrop-blur-md sm:px-6 sm:pb-3 sm:pt-3.5 lg:px-8">
+        <div className="relative mx-auto max-w-[1360px]" ref={menuRef}>
+          {/* Chamfered neon-blue outer frame matching reference */}
+          <div className="bp-nav-shell">
+            <div className="bp-nav-inner">
+              {/* Desktop single-row bar / Top row on mobile & tablet */}
+              <div className="flex items-center justify-between gap-1.5 px-2.5 py-2 sm:gap-3 sm:px-5 sm:py-2.5 lg:gap-6 lg:px-6 xl:gap-10">
+                {/* Zone 1: Brand Emblem + Divider + BUILDPLAN (returns to Home screen) */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    onNavigate('/calendar');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  aria-label="Go to BUILDPLAN home screen"
+                  className="flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg py-0.5 pr-1 text-left transition-opacity hover:opacity-90 sm:gap-3"
+                >
+                  <BrandLogo size="sm" />
+                  <span className="bp-nav-divider hidden sm:block" aria-hidden="true" />
+                  <span className="text-[15px] font-extrabold tracking-[0.05em] text-[#F4F8FF] sm:text-lg sm:tracking-[0.06em]">
+                    BUILD<span className="bm-text-gradient">PLAN</span>
+                  </span>
+                </button>
+
+                {/* Zone 2: Primary Route Links (Desktop >= lg) */}
+                <nav
+                  aria-label="Primary navigation"
+                  className="hidden min-w-0 flex-1 items-center justify-center lg:flex lg:gap-1 lg:pl-3 xl:gap-2 xl:pl-6"
+                >
+                  {NAV_ITEMS.map((item, idx) => {
+                    const Icon = item.icon;
+                    const isActive = activeRoute === item.route;
+                    return (
+                      <div key={item.route} className="flex items-center">
+                        {idx > 0 && !isActive && activeRoute !== NAV_ITEMS[idx - 1].route && (
+                          <span className="bp-nav-divider mx-1 hidden xl:block" aria-hidden="true" />
+                        )}
+                        <a
+                          href={toAppHref(item.route)}
+                          aria-current={isActive ? 'page' : undefined}
+                          onClick={(e) => handleNavClick(e, item.route)}
+                          className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-2.5 py-2 text-[12.5px] font-semibold transition-all xl:gap-2 xl:px-3.5 xl:text-sm ${
+                            isActive
+                              ? 'bp-nav-item-active'
+                              : 'border border-transparent text-[#B8CAE4] hover:bg-[#0B224B]/55 hover:text-[#F4F8FF]'
+                          }`}
+                        >
+                          <Icon
+                            className={`h-4 w-4 shrink-0 ${
+                              isActive ? 'text-[#67E8F9]' : 'text-[#38BDF8]'
+                            }`}
+                            aria-hidden="true"
+                          />
+                          <span>{item.label}</span>
+                        </a>
+                      </div>
+                    );
+                  })}
+                </nav>
+
+                {/* Zone 3: Divider + Notifications + Circular Avatar Dropdown */}
+                <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
+                  <span className="bp-nav-divider hidden lg:block" aria-hidden="true" />
+                  <button
+                    type="button"
+                    onClick={onOpenNotifications}
+                    aria-label="Notifications and reminders"
+                    title="Notifications & reminders"
+                    className="relative inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#1A3A70] bg-[#040F26]/90 text-[#8FA9CE] transition-colors hover:border-[#38BDF8]/65 hover:text-[#F4F8FF] sm:h-9 sm:w-9"
+                  >
+                    <Bell className="h-4 w-4" aria-hidden="true" />
+                    {notificationsEnabled && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-[#22C55E] shadow-[0_0_8px_rgba(34,197,94,0.8)]"
+                      />
+                    )}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setMenuOpen((v) => !v)}
+                    aria-expanded={menuOpen}
+                    aria-haspopup="menu"
+                    aria-label={isSignedIn ? 'Account and profile menu' : 'No account — open menu'}
+                    className="group inline-flex shrink-0 items-center gap-1 rounded-full py-0.5 pl-0.5 pr-1 transition-colors hover:bg-[#0B224B]/70 sm:gap-1.5 sm:pr-1.5"
+                  >
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#38BDF8]/65 bg-gradient-to-br from-[#0A2558] to-[#040F26] shadow-[0_0_12px_rgba(0,136,255,0.3)] transition-shadow group-hover:shadow-[0_0_16px_rgba(56,189,248,0.5)] sm:h-9 sm:w-9">
+                      {avatarDataUrl ? (
+                        <img
+                          src={avatarDataUrl}
+                          alt=""
+                          aria-hidden="true"
+                          referrerPolicy="no-referrer"
+                          className="h-full w-full object-cover"
+                        />
+                      ) : (
+                        <UserIcon className="h-4 w-4 text-[#67E8F9] sm:h-4.5 sm:w-4.5" aria-hidden="true" />
+                      )}
+                    </span>
+                    {!isSignedIn && (
+                      <span className="hidden whitespace-nowrap text-[10.5px] font-semibold text-[#8FA9CE] min-[380px]:inline sm:text-xs lg:hidden xl:inline">
+                        No account
+                      </span>
+                    )}
+                    <ChevronDown
+                      className={`h-3.5 w-3.5 shrink-0 text-[#8FA9CE] transition-transform duration-150 sm:h-4 sm:w-4 ${
+                        menuOpen ? 'rotate-180 text-[#38BDF8]' : 'group-hover:text-[#F4F8FF]'
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </button>
+                </div>
+              </div>
+
+              {/* Mobile & Tablet Compact Navigation Row (< lg) */}
+              <nav
+                aria-label="Compact navigation"
+                className="grid grid-cols-5 gap-0.5 border-t border-[#1A3A70]/60 px-1.5 py-1.5 sm:gap-1.5 sm:px-3 sm:py-2 lg:hidden"
+              >
+                {NAV_ITEMS.map((item) => {
+                  const Icon = item.icon;
+                  const isActive = activeRoute === item.route;
+                  return (
+                    <a
+                      key={item.route}
+                      href={toAppHref(item.route)}
+                      aria-current={isActive ? 'page' : undefined}
+                      onClick={(e) => handleNavClick(e, item.route)}
+                      className={`flex min-h-[38px] min-w-0 flex-col items-center justify-center gap-0.5 whitespace-nowrap rounded-lg px-0.5 text-[10px] font-semibold transition-all sm:flex-row sm:gap-1.5 sm:rounded-xl sm:px-2 sm:text-xs ${
+                        isActive
+                          ? 'bp-nav-item-active'
+                          : 'border border-transparent text-[#8FA9CE] hover:text-[#F4F8FF]'
+                      }`}
+                    >
+                      <Icon
+                        className={`h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4 ${
+                          isActive ? 'text-[#67E8F9]' : 'text-[#38BDF8]'
+                        }`}
+                        aria-hidden="true"
+                      />
+                      <span className="truncate sm:hidden">{item.shortLabel}</span>
+                      <span className="hidden truncate sm:inline">{item.label}</span>
+                    </a>
+                  );
+                })}
+              </nav>
+            </div>
+          </div>
+
+          {/* Account Dropdown Menu (outside clip-path shell so never clipped) */}
+          {menuOpen && (
+            <div
+              role="menu"
+              className="bp-card bp-modal-panel absolute right-0 mt-2 w-64 rounded-2xl border p-2 shadow-2xl"
+            >
+              <div className="flex items-center gap-2.5 border-b border-[#1A3A70]/60 px-3 py-2.5">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#38BDF8]/50 bg-[#040F26]">
+                  {avatarDataUrl ? (
+                    <img
+                      src={avatarDataUrl}
+                      alt=""
+                      aria-hidden="true"
+                      referrerPolicy="no-referrer"
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <UserIcon className="h-4 w-4 text-[#67E8F9]" aria-hidden="true" />
+                  )}
+                </span>
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-semibold text-[#F4F8FF]">
+                    {isSignedIn ? userDisplayName || 'BUILDPLAN Athlete' : 'No account'}
+                  </p>
+                  <p className="truncate text-xs text-[#8FA9CE]">
+                    {isSignedIn
+                      ? userEmail || 'Signed in'
+                      : 'Offline mode · Sign in to join Leaderboard'}
+                  </p>
+                </div>
+              </div>
+
+              <div className="py-1">
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    onOpenProfile();
+                  }}
+                  className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-xs font-medium text-[#F4F8FF] transition-colors hover:bg-[#0E2247]"
+                >
+                  <UserIcon className="h-4 w-4 text-[#38BDF8]" aria-hidden="true" />
+                  <span>Edit profile &amp; photo</span>
+                </button>
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    onOpenUpload();
+                  }}
+                  className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-xs font-medium text-[#F4F8FF] transition-colors hover:bg-[#0E2247]"
+                >
+                  <Upload className="h-4 w-4 text-[#22C55E]" aria-hidden="true" />
+                  <span>Upload workout plan</span>
+                </button>
+                {isInstalled ? (
+                  <div className="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-[#22C55E]">
+                    <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                    <span>App installed</span>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setMenuOpen(false);
+                      void handleInstallClick();
+                    }}
+                    className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-xs font-medium text-[#F4F8FF] transition-colors hover:bg-[#0E2247]"
+                  >
+                    <Download className="h-4 w-4 text-[#67E8F9]" aria-hidden="true" />
+                    <span>Install app</span>
+                  </button>
+                )}
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    onOpenNotifications();
+                  }}
+                  className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-xs font-medium text-[#F4F8FF] transition-colors hover:bg-[#0E2247]"
+                >
+                  <Bell className="h-4 w-4 text-[#FDE047]" aria-hidden="true" />
+                  <span>Notifications &amp; reminders</span>
+                </button>
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    onOpenWelcome();
+                  }}
+                  className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-xs font-medium text-[#F4F8FF] transition-colors hover:bg-[#0E2247]"
+                >
+                  {isSignedIn ? (
+                    <Sparkles className="h-4 w-4 text-[#38BDF8]" aria-hidden="true" />
+                  ) : (
+                    <LogIn className="h-4 w-4 text-[#38BDF8]" aria-hidden="true" />
+                  )}
+                  <span>{isSignedIn ? 'Welcome screen' : 'Sign in / Sign up'}</span>
+                </button>
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    onOpenAbout();
+                  }}
+                  className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-xs font-medium text-[#8FA9CE] transition-colors hover:bg-[#0E2247] hover:text-[#F4F8FF]"
+                >
+                  <Info className="h-4 w-4 text-[#38BDF8]" aria-hidden="true" />
+                  <span>About BUILDPLAN</span>
+                </button>
+              </div>
+
+              {isSignedIn && (
+                <div className="border-t border-[#1A3A70]/60 pt-1">
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setMenuOpen(false);
+                      onSignOut();
+                    }}
+                    className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-xs font-medium text-red-300 transition-colors hover:bg-red-500/15"
+                  >
+                    <LogOut className="h-4 w-4" aria-hidden="true" />
+                    <span>Sign out</span>
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      </header>
+
+      {showGuide && (
+        <InstallGuideModal isIOS={isIOS} onClose={() => setShowGuide(false)} />
+      )}
+    </>
+  );
+}
