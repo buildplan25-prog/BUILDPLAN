@@ -7,7 +7,6 @@ import {
   Trophy,
   ChevronDown,
   Download,
-  CheckCircle2,
   User as UserIcon,
   LogOut,
   Upload,
@@ -325,12 +324,7 @@ export function Header({
                   <Upload className="h-4 w-4 text-[#22C55E]" aria-hidden="true" />
                   <span>Upload workout plan</span>
                 </button>
-                {isInstalled ? (
-                  <div className="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-[#22C55E]">
-                    <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-                    <span>App installed</span>
-                  </div>
-                ) : (isInstallable || isIOS || isAndroid) && (
+                {!isInstalled && (isInstallable || isIOS || isAndroid) && (
                   <button
                     type="button"
                     role="menuitem"

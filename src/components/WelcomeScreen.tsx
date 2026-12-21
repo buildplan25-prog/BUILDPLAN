@@ -4,7 +4,6 @@ import {
   EyeOff,
   ArrowRight,
   WifiOff,
-  CheckCircle2,
   Download,
   Loader2,
   Dumbbell,
@@ -214,12 +213,7 @@ export function WelcomeScreen({
                 </button>
               )}
 
-              {isInstalled ? (
-                <span className="inline-flex min-h-[46px] items-center gap-2 rounded-xl border border-[#22C55E]/45 bg-[#15803D]/20 px-5 text-sm font-semibold text-[#86EFAC]">
-                  <CheckCircle2 className="h-4 w-4 text-[#22C55E]" aria-hidden="true" />
-                  <span>App installed</span>
-                </span>
-              ) : (isInstallable || isIOS || isAndroid) && (
+              {!isInstalled && (isInstallable || isIOS || isAndroid) && (
                 <button
                   type="button"
                   onClick={() => void handleInstallClick()}
