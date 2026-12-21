@@ -169,7 +169,7 @@ export function RoutinePage({
           <h1 className="text-2xl font-bold tracking-tight text-[#F4F8FF] sm:text-3xl">
             Daily Routine
           </h1>
-          <p className="mt-1 text-sm text-[#8FA9CE]">
+          <p className="mt-1 text-sm text-[var(--bp-muted)]">
             Plan your daily schedule, check off tasks by time, and manage uploaded workout plans.
           </p>
         </div>
@@ -189,7 +189,7 @@ export function RoutinePage({
       <section className="bp-card rounded-2xl border p-5" aria-label="Daily routine progress">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-xs font-medium text-[#8FA9CE]">
+            <p className="text-xs font-medium text-[var(--bp-muted)]">
               {nextTask
                 ? `Up next: ${formatClockTime(nextTask.time)} · ${nextTask.title}`
                 : sortedTasks.length > 0
@@ -211,7 +211,7 @@ export function RoutinePage({
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={progressPct}
-          className="mt-3 overflow-hidden rounded-full bg-[#030816]"
+          className="mt-3 overflow-hidden rounded-full bg-[var(--bp-bg)]"
         >
           <svg
             className="bm-progress-load-reveal block h-2.5 w-full"
@@ -221,12 +221,12 @@ export function RoutinePage({
           >
             <defs>
               <linearGradient id="bp-routine-bar-grad" x1="0" y1="0" x2="100" y2="0" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#0066FF" />
-                <stop offset="58%" stopColor="#00C6FF" />
+                <stop offset="0%" stopColor="var(--bp-strong)" />
+                <stop offset="58%" stopColor="var(--bp-accent)" />
                 <stop offset="100%" stopColor="#22C55E" />
               </linearGradient>
             </defs>
-            <rect x="0" y="0" width="100" height="10" fill="#030816" />
+            <rect x="0" y="0" width="100" height="10" fill="var(--bp-bg)" />
             <rect
               className="bm-progress-bar-svg"
               x="0"
@@ -246,7 +246,7 @@ export function RoutinePage({
             <div
               role="group"
               aria-label="Filter routine tasks by status"
-              className="inline-flex rounded-lg border border-[var(--bp-border)] bg-[#030816] p-1"
+              className="inline-flex rounded-lg border border-[var(--bp-border)] bg-[var(--bp-bg)] p-1"
             >
               {(['all', 'todo', 'done'] as const).map((status) => (
                 <button
@@ -257,7 +257,7 @@ export function RoutinePage({
                   className={`rounded-md px-3 py-1 text-xs font-semibold capitalize transition-colors ${
                     statusFilter === status
                       ? 'bg-[var(--bp-strong)] text-[#F4F8FF]'
-                      : 'text-[#8FA9CE] hover:text-[#F4F8FF]'
+                      : 'text-[var(--bp-muted)] hover:text-[#F4F8FF]'
                   }`}
                 >
                   {status === 'todo' ? 'To do' : status}
@@ -269,7 +269,7 @@ export function RoutinePage({
               aria-label="Filter by category"
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value as 'all' | RoutineCategory)}
-              className="min-h-[44px] min-w-[160px] max-w-full cursor-pointer rounded-lg border border-[var(--bp-border)] bg-[#030816] px-3 py-2 text-sm font-semibold text-[#F4F8FF] focus:border-[var(--bp-accent)] focus:outline-none"
+              className="min-h-[44px] min-w-[160px] max-w-full cursor-pointer rounded-lg border border-[var(--bp-border)] bg-[var(--bp-bg)] px-3 py-2 text-sm font-semibold text-[#F4F8FF] focus:border-[var(--bp-accent)] focus:outline-none"
             >
               <option value="all">All categories</option>
               {CATEGORY_OPTIONS.map((c) => (
@@ -281,12 +281,12 @@ export function RoutinePage({
           </div>
 
           {sortedTasks.length === 0 ? (
-            <div className="mt-5 rounded-2xl border border-dashed border-[#1E4585] bg-[#030816]/60 px-5 py-10 text-center">
+            <div className="mt-5 rounded-2xl border border-dashed border-[var(--bp-border)] bg-[var(--bp-bg)]/60 px-5 py-10 text-center">
               <Clock className="mx-auto h-9 w-9 text-[var(--bp-accent)]/70" aria-hidden="true" />
               <h2 className="mt-3 text-base font-semibold text-[#F4F8FF]">
                 Your daily schedule is empty
               </h2>
-              <p className="mt-1 text-sm text-[#8FA9CE]">
+              <p className="mt-1 text-sm text-[var(--bp-muted)]">
                 Add tasks with times on the right, or start from a balanced sample day.
               </p>
               <button
@@ -299,7 +299,7 @@ export function RoutinePage({
               </button>
             </div>
           ) : filteredTasks.length === 0 ? (
-            <p className="mt-5 text-center text-sm text-[#8FA9CE]">
+            <p className="mt-5 text-center text-sm text-[var(--bp-muted)]">
               No tasks match the current filters.
             </p>
           ) : (
@@ -315,8 +315,8 @@ export function RoutinePage({
                       aria-pressed={task.completed}
                       className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors ${
                         task.completed
-                          ? 'border-[#22C55E] bg-[#22C55E] text-[#030816]'
-                          : 'border-[#265094] bg-[#030816] hover:border-[var(--bp-accent)]'
+                          ? 'border-[#22C55E] bg-[#22C55E] text-[var(--bp-bg)]'
+                          : 'border-[var(--bp-border)] bg-[var(--bp-bg)] hover:border-[var(--bp-accent)]'
                       }`}
                     >
                       {task.completed && <Check className="h-3.5 w-3.5 stroke-[3]" aria-hidden="true" />}
@@ -327,7 +327,7 @@ export function RoutinePage({
                         {formatClockTime(task.time)}
                       </span>
                       {task.durationMin && (
-                        <span className="block text-[11px] tabular-nums text-[#8FA9CE]">
+                        <span className="block text-[11px] tabular-nums text-[var(--bp-muted)]">
                           {task.durationMin} min
                         </span>
                       )}
@@ -341,7 +341,7 @@ export function RoutinePage({
                       >
                         {task.title}
                       </p>
-                      <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-[#8FA9CE]">
+                      <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-[var(--bp-muted)]">
                         {cat && <span className={cat.colorClass}>{cat.label}</span>}
                         {task.notes && (
                           <>
@@ -357,7 +357,7 @@ export function RoutinePage({
                         type="button"
                         onClick={() => handleStartEdit(task)}
                         aria-label={`Edit task ${task.title}`}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#8FA9CE] hover:bg-[var(--bp-surface-hover)] hover:text-[#F4F8FF]"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--bp-muted)] hover:bg-[var(--bp-surface-hover)] hover:text-[#F4F8FF]"
                       >
                         <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
@@ -365,7 +365,7 @@ export function RoutinePage({
                         type="button"
                         onClick={() => handleDelete(task.id)}
                         aria-label={`Delete task ${task.title}`}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#8FA9CE] hover:bg-red-500/15 hover:text-red-300"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--bp-muted)] hover:bg-red-500/15 hover:text-red-300"
                       >
                         <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
@@ -394,7 +394,7 @@ export function RoutinePage({
                     type="time"
                     value={time}
                     onChange={(e) => setTime(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-[var(--bp-border)] bg-[#030816] px-3 py-2 text-sm tabular-nums text-[#F4F8FF] focus:border-[var(--bp-accent)] focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-[var(--bp-border)] bg-[var(--bp-bg)] px-3 py-2 text-sm tabular-nums text-[#F4F8FF] focus:border-[var(--bp-accent)] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -409,7 +409,7 @@ export function RoutinePage({
                     value={durationMin}
                     onChange={(e) => setDurationMin(e.target.value)}
                     placeholder="30"
-                    className="mt-1 w-full rounded-lg border border-[var(--bp-border)] bg-[#030816] px-3 py-2 text-sm tabular-nums text-[#F4F8FF] focus:border-[var(--bp-accent)] focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-[var(--bp-border)] bg-[var(--bp-bg)] px-3 py-2 text-sm tabular-nums text-[#F4F8FF] focus:border-[var(--bp-accent)] focus:outline-none"
                   />
                 </div>
               </div>
@@ -425,7 +425,7 @@ export function RoutinePage({
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="e.g. Morning run or study session"
-                  className="mt-1 w-full rounded-lg border border-[var(--bp-border)] bg-[#030816] px-3 py-2 text-sm text-[#F4F8FF] placeholder:text-[#8FA9CE]/60 focus:border-[var(--bp-accent)] focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-[var(--bp-border)] bg-[var(--bp-bg)] px-3 py-2 text-sm text-[#F4F8FF] placeholder:text-[var(--bp-muted)]/60 focus:border-[var(--bp-accent)] focus:outline-none"
                 />
               </div>
 
@@ -437,7 +437,7 @@ export function RoutinePage({
                   id="rt-cat"
                   value={category}
                   onChange={(e) => setCategory(e.target.value as RoutineCategory)}
-                  className="mt-1 w-full rounded-lg border border-[var(--bp-border)] bg-[#030816] px-3 py-2 text-sm text-[#F4F8FF] focus:border-[var(--bp-accent)] focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-[var(--bp-border)] bg-[var(--bp-bg)] px-3 py-2 text-sm text-[#F4F8FF] focus:border-[var(--bp-accent)] focus:outline-none"
                 >
                   {CATEGORY_OPTIONS.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -458,7 +458,7 @@ export function RoutinePage({
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Short reminder"
-                  className="mt-1 w-full rounded-lg border border-[var(--bp-border)] bg-[#030816] px-3 py-2 text-sm text-[#F4F8FF] placeholder:text-[#8FA9CE]/60 focus:border-[var(--bp-accent)] focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-[var(--bp-border)] bg-[var(--bp-bg)] px-3 py-2 text-sm text-[#F4F8FF] placeholder:text-[var(--bp-muted)]/60 focus:border-[var(--bp-accent)] focus:outline-none"
                 />
               </div>
 

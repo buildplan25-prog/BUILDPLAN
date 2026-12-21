@@ -128,7 +128,7 @@ export function CalendarGrid({
           <div
             role="group"
             aria-label="Calendar view toggle"
-            className="inline-flex rounded-lg border border-[var(--bp-border)] bg-[#030816] p-1"
+            className="inline-flex rounded-lg border border-[var(--bp-border)] bg-[var(--bp-bg)] p-1"
           >
             <button
               type="button"
@@ -137,7 +137,7 @@ export function CalendarGrid({
               className={`inline-flex min-h-[34px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-3 text-xs font-semibold transition-colors ${
                 viewMode === 'month'
                   ? 'bg-[var(--bp-strong)] text-[#F4F8FF]'
-                  : 'text-[#8FA9CE] hover:text-[#F4F8FF]'
+                  : 'text-[var(--bp-muted)] hover:text-[#F4F8FF]'
               }`}
             >
               <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
@@ -150,7 +150,7 @@ export function CalendarGrid({
               className={`inline-flex min-h-[34px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-3 text-xs font-semibold transition-colors ${
                 viewMode === 'week'
                   ? 'bg-[var(--bp-strong)] text-[#F4F8FF]'
-                  : 'text-[#8FA9CE] hover:text-[#F4F8FF]'
+                  : 'text-[var(--bp-muted)] hover:text-[#F4F8FF]'
               }`}
             >
               <Columns className="h-3.5 w-3.5" aria-hidden="true" />
@@ -163,7 +163,7 @@ export function CalendarGrid({
               className={`inline-flex min-h-[34px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-3 text-xs font-semibold transition-colors ${
                 viewMode === 'day'
                   ? 'bg-[var(--bp-strong)] text-[#F4F8FF]'
-                  : 'text-[#8FA9CE] hover:text-[#F4F8FF]'
+                  : 'text-[var(--bp-muted)] hover:text-[#F4F8FF]'
               }`}
             >
               <CalendarIcon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -202,7 +202,7 @@ export function CalendarGrid({
               {WEEKDAY_SHORT.map((dayName) => (
                 <div
                   key={dayName}
-                  className="px-1 py-1 text-center text-xs font-medium text-[#8FA9CE]"
+                  className="px-1 py-1 text-center text-xs font-medium text-[var(--bp-muted)]"
                 >
                   {dayName}
                 </div>
@@ -225,7 +225,7 @@ export function CalendarGrid({
                         ? 'bm-day-cell-rest-completed'
                         : status === 'rest'
                           ? 'bm-day-cell-rest'
-                          : 'border-[#152E5B] bg-[#030816]/75 hover:border-[var(--bp-accent)]/55';
+                          : 'border-[var(--bp-border-soft)] bg-[var(--bp-bg)]/75 hover:border-[var(--bp-accent)]/55';
 
                 const firstTitle = dayEntries[0]?.title;
                 const statusLabel =
@@ -277,29 +277,29 @@ export function CalendarGrid({
                                 ? 'text-[#22C55E]'
                                 : status === 'planned'
                                   ? 'text-[var(--bp-accent)]'
-                                  : 'text-[#8FA9CE]'
+                                  : 'text-[var(--bp-muted)]'
                             }`}
                           >
                             {firstTitle}
                           </p>
                           {dayEntries.length > 1 && (
-                            <p className="hidden text-[11px] tabular-nums text-[#8FA9CE] sm:block">
+                            <p className="hidden text-[11px] tabular-nums text-[var(--bp-muted)] sm:block">
                               +{dayEntries.length - 1} more
                             </p>
                           )}
                           {dayEntries.length === 1 && dayEntries[0].isRestDay && (
-                            <p className="hidden text-[11px] text-[#8FA9CE]/80 sm:block">
+                            <p className="hidden text-[11px] text-[var(--bp-muted)]/80 sm:block">
                               {dayEntries[0].exercises.length > 0 ? 'Active recovery' : 'Recovery'}
                             </p>
                           )}
                           {dayEntries.length === 1 && !dayEntries[0].isRestDay && dayEntries[0].exercises.length > 0 && (
-                            <p className="hidden text-[11px] tabular-nums text-[#8FA9CE] sm:block">
+                            <p className="hidden text-[11px] tabular-nums text-[var(--bp-muted)] sm:block">
                               {dayEntries[0].exercises.length} {dayEntries[0].exercises.length === 1 ? 'exercise' : 'exercises'}
                             </p>
                           )}
                         </div>
                       ) : (
-                        <span className="hidden text-[11px] text-[#8FA9CE]/60 group-hover:inline sm:text-xs">
+                        <span className="hidden text-[11px] text-[var(--bp-muted)]/60 group-hover:inline sm:text-xs">
                           Add
                         </span>
                       )}
@@ -327,7 +327,7 @@ export function CalendarGrid({
                       ? 'bm-day-cell-rest-completed'
                       : status === 'rest'
                         ? 'bm-day-cell-rest'
-                        : 'border-[#152E5B] bg-[#030816]/75';
+                        : 'border-[var(--bp-border-soft)] bg-[var(--bp-bg)]/75';
 
               return (
                 <div
@@ -344,7 +344,7 @@ export function CalendarGrid({
                     className="flex shrink-0 items-center justify-between gap-3 border-b border-[var(--bp-border)]/60 pb-2 text-left sm:w-20 sm:flex-col sm:items-start sm:justify-start sm:gap-0.5 sm:border-b-0 sm:border-r sm:pb-0 sm:pr-4"
                   >
                     <div className="flex items-baseline gap-2 sm:block">
-                      <span className="text-xs font-medium text-[#8FA9CE]">
+                      <span className="text-xs font-medium text-[var(--bp-muted)]">
                         {WEEKDAY_SHORT[cell.weekdayIndex]}
                       </span>
                       <span
@@ -365,7 +365,7 @@ export function CalendarGrid({
                       <button
                         type="button"
                         onClick={() => onSelectDay(cell.dateKey)}
-                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-dashed border-[#1E4585] px-3.5 text-xs font-medium text-[#8FA9CE] transition-colors hover:border-[var(--bp-accent)] hover:text-[#F4F8FF]"
+                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-dashed border-[var(--bp-border)] px-3.5 text-xs font-medium text-[var(--bp-muted)] transition-colors hover:border-[var(--bp-accent)] hover:text-[#F4F8FF]"
                       >
                         <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                         Add workout
@@ -393,7 +393,7 @@ export function CalendarGrid({
                                     entry.completed
                                       ? 'text-[#22C55E] line-through'
                                       : entry.isRestDay
-                                        ? 'text-[#8FA9CE]'
+                                        ? 'text-[var(--bp-muted)]'
                                         : 'text-[#F4F8FF]'
                                   }`}
                                 >
@@ -404,13 +404,13 @@ export function CalendarGrid({
                             <button
                               type="button"
                               onClick={() => onSelectDay(cell.dateKey)}
-                              className="shrink-0 text-xs font-medium text-[#8FA9CE] transition-colors hover:text-[#F4F8FF]"
+                              className="shrink-0 text-xs font-medium text-[var(--bp-muted)] transition-colors hover:text-[#F4F8FF]"
                             >
                               Details
                             </button>
                           </div>
 
-                          <p className="pl-6 text-xs text-[#8FA9CE]">
+                          <p className="pl-6 text-xs text-[var(--bp-muted)]">
                             {entry.isRestDay
                               ? 'Recovery day'
                               : entry.exercises.length > 0
@@ -429,12 +429,12 @@ export function CalendarGrid({
           /* Daily View */
           <div className="space-y-4">
             {dayAgendaEntries.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-[#1E4585] bg-[#030816]/60 px-6 py-12 text-center">
+              <div className="rounded-2xl border border-dashed border-[var(--bp-border)] bg-[var(--bp-bg)]/60 px-6 py-12 text-center">
                 <CalendarIcon className="mx-auto h-10 w-10 text-[var(--bp-accent)]/70" aria-hidden="true" />
                 <h2 className="mt-3 text-base font-semibold text-[#F4F8FF]">
                   No workouts scheduled for this day
                 </h2>
-                <p className="mt-1 text-sm text-[#8FA9CE]">
+                <p className="mt-1 text-sm text-[var(--bp-muted)]">
                   Plan a workout session or log a recovery day to earn weekly points.
                 </p>
                 <button
@@ -453,7 +453,7 @@ export function CalendarGrid({
                   className={`rounded-2xl border p-5 transition-colors ${
                     entry.completed
                       ? 'border-[#22C55E]/55 bg-[#15803D]/15'
-                      : 'border-[var(--bp-border)] bg-[#030816]/75'
+                      : 'border-[var(--bp-border)] bg-[var(--bp-bg)]/75'
                   }`}
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
@@ -473,7 +473,7 @@ export function CalendarGrid({
                         >
                           {entry.title}
                         </h2>
-                        <p className="mt-0.5 text-xs text-[#8FA9CE]">
+                        <p className="mt-0.5 text-xs text-[var(--bp-muted)]">
                           {entry.isRestDay
                             ? 'Recovery day · +15 pts when checked'
                             : `${entry.exercises.length} ${entry.exercises.length === 1 ? 'exercise' : 'exercises'} · +${50 + entry.exercises.length * 10} pts when checked`}
@@ -505,7 +505,7 @@ export function CalendarGrid({
                           type="button"
                           onClick={() => onDeleteEntry(entry.id)}
                           aria-label={`Delete ${entry.title}`}
-                          className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--bp-border)] bg-[#030816] text-[#8FA9CE] hover:border-red-400/60 hover:text-red-300"
+                          className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--bp-border)] bg-[var(--bp-bg)] text-[var(--bp-muted)] hover:border-red-400/60 hover:text-red-300"
                         >
                           <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                         </button>
@@ -521,7 +521,7 @@ export function CalendarGrid({
                           className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-sm"
                         >
                           <span className="font-medium text-[#F4F8FF]">{ex.name}</span>
-                          <span className="flex items-center gap-2 text-xs text-[#8FA9CE]">
+                          <span className="flex items-center gap-2 text-xs text-[var(--bp-muted)]">
                             {ex.level && <span className="capitalize text-[var(--bp-accent)]">{ex.level}</span>}
                             {ex.level && ex.setsReps && <span aria-hidden="true">·</span>}
                             {ex.setsReps && <span className="tabular-nums">{ex.setsReps}</span>}
@@ -532,7 +532,7 @@ export function CalendarGrid({
                   )}
 
                   {entry.notes && (
-                    <p className="mt-3 border-t border-[var(--bp-border)]/50 pt-3 text-xs leading-relaxed text-[#8FA9CE]">
+                    <p className="mt-3 border-t border-[var(--bp-border)]/50 pt-3 text-xs leading-relaxed text-[var(--bp-muted)]">
                       {entry.notes}
                     </p>
                   )}
@@ -545,7 +545,7 @@ export function CalendarGrid({
 
       {/* Legend (Month & Week views) */}
       {viewMode !== 'day' && (
-        <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[var(--bp-border)]/60 pt-4 text-xs text-[#8FA9CE]">
+        <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[var(--bp-border)]/60 pt-4 text-xs text-[var(--bp-muted)]">
           <span className="inline-flex items-center gap-2">
             <span className="h-3 w-3 rounded-sm border border-[var(--bp-strong)] bg-[var(--bp-strong)]/30" aria-hidden="true" />
             Planned workout
@@ -559,7 +559,7 @@ export function CalendarGrid({
             Today
           </span>
           <span className="inline-flex items-center gap-2">
-            <span className="h-3 w-3 rounded-sm border border-[#265094] bg-[#08152E]" aria-hidden="true" />
+            <span className="h-3 w-3 rounded-sm border border-[var(--bp-border)] bg-[var(--bp-surface)]" aria-hidden="true" />
             Rest day
           </span>
         </div>

@@ -45,7 +45,7 @@ export function ProgressSummary({
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={weekPct}
-            className="mt-3 overflow-hidden rounded-full bg-[#0B0F14]"
+            className="mt-3 overflow-hidden rounded-full bg-[var(--bp-bg)]"
           >
             <svg
               className="bm-progress-load-reveal block h-3 w-full"
@@ -55,12 +55,12 @@ export function ProgressSummary({
             >
               <defs>
                 <linearGradient id="bm-week-bar-grad" x1="0" y1="0" x2="100" y2="0" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stopColor="#0066FF" />
-                  <stop offset="52%" stopColor="#00C6FF" />
+                  <stop offset="0%" stopColor="var(--bp-strong)" />
+                  <stop offset="52%" stopColor="var(--bp-accent)" />
                   <stop offset="100%" stopColor="#22C55E" />
                 </linearGradient>
               </defs>
-              <rect x="0" y="0" width="100" height="12" rx="6" fill="#030816" />
+              <rect x="0" y="0" width="100" height="12" rx="6" fill="var(--bp-bg)" />
               <rect
                 className="bm-progress-bar-svg"
                 x="0"
@@ -73,7 +73,7 @@ export function ProgressSummary({
             </svg>
           </div>
 
-          <p className="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#93A4B8]">
+          <p className="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[var(--bp-muted)]">
             <span className="tabular-nums text-[#F2F6FA]">
               {weekStats.completed}/{weekStats.total} workouts completed
             </span>
@@ -100,11 +100,11 @@ export function ProgressSummary({
             <svg className="h-14 w-14 -rotate-90" viewBox="0 0 56 56" aria-hidden="true">
               <defs>
                 <linearGradient id="bm-month-ring-grad" x1="0" y1="0" x2="56" y2="56" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stopColor="#0066FF" />
-                  <stop offset="100%" stopColor="#00C6FF" />
+                  <stop offset="0%" stopColor="var(--bp-strong)" />
+                  <stop offset="100%" stopColor="var(--bp-accent)" />
                 </linearGradient>
               </defs>
-              <circle cx="28" cy="28" r={ringRadius} fill="none" stroke="#030816" strokeWidth="5" />
+              <circle cx="28" cy="28" r={ringRadius} fill="none" stroke="var(--bp-bg)" strokeWidth="5" />
               <circle
                 className="bm-timer-ring-progress"
                 cx="28"
@@ -124,22 +124,22 @@ export function ProgressSummary({
           </div>
           <div className="min-w-0">
             <p className="flex items-center gap-1.5 text-sm font-semibold text-[#F2F6FA]">
-              <CalendarDays className="h-4 w-4 shrink-0 text-[#7CC4F5]" aria-hidden="true" />
+              <CalendarDays className="h-4 w-4 shrink-0 text-[var(--bp-accent)]" aria-hidden="true" />
               <span className="truncate">{monthLabel}</span>
             </p>
-            <p className="mt-1 text-xs tabular-nums text-[#93A4B8]">
+            <p className="mt-1 text-xs tabular-nums text-[var(--bp-muted)]">
               {monthStats.completed} of {monthStats.total} planned done
             </p>
           </div>
         </div>
 
         {/* Streak */}
-        <div className="flex items-center justify-between gap-3 border-t border-[#222D3C] pt-4 md:block md:border-t-0 md:border-l md:pl-6 md:pt-0">
+        <div className="flex items-center justify-between gap-3 border-t border-[var(--bp-border-soft)] pt-4 md:block md:border-t-0 md:border-l md:pl-6 md:pt-0">
           <div className="flex items-center gap-2 text-sm font-semibold text-[#F2F6FA]">
             {streakDays > 0 ? (
               <Flame className="h-4 w-4 shrink-0 text-[#2ECC71]" aria-hidden="true" />
             ) : (
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#7CC4F5]" aria-hidden="true" />
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--bp-accent)]" aria-hidden="true" />
             )}
             <span>Current streak</span>
           </div>

@@ -305,19 +305,19 @@ export function DayPanel({
       onClick={onClose}
     >
       <div
-        className="bm-drawer-panel flex max-h-[90vh] w-full flex-col rounded-t-3xl border border-[#222D3C] bg-[#141B24] md:max-h-full md:max-w-lg md:rounded-t-none md:rounded-l-2xl md:border-y-0 md:border-r-0"
+        className="bm-drawer-panel flex max-h-[90vh] w-full flex-col rounded-t-3xl border border-[var(--bp-border-soft)] bg-[var(--bp-surface)] md:max-h-full md:max-w-lg md:rounded-t-none md:rounded-l-2xl md:border-y-0 md:border-r-0"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Mobile sheet handle */}
-        <div className="mx-auto mt-3 h-1.5 w-10 rounded-full bg-[#2A384B] md:hidden" aria-hidden="true" />
+        <div className="mx-auto mt-3 h-1.5 w-10 rounded-full bg-[var(--bp-border-soft)] md:hidden" aria-hidden="true" />
 
         {/* Drawer Header */}
-        <div className="flex items-start justify-between gap-4 border-b border-[#222D3C] px-6 py-5">
+        <div className="flex items-start justify-between gap-4 border-b border-[var(--bp-border-soft)] px-6 py-5">
           <div className="min-w-0">
             <h2 id="day-panel-heading" className="text-lg font-bold text-[#F2F6FA]">
               {formatDayHeading(dateKey)}
             </h2>
-            <p className="mt-1 text-xs tabular-nums text-[#93A4B8]">
+            <p className="mt-1 text-xs tabular-nums text-[var(--bp-muted)]">
               {entries.length === 0
                 ? 'No workouts planned'
                 : `${entries.length} ${entries.length === 1 ? 'entry' : 'entries'} scheduled`}
@@ -327,7 +327,7 @@ export function DayPanel({
             type="button"
             onClick={onClose}
             aria-label="Close day panel"
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-[#93A4B8] transition-colors hover:bg-[#1A2330] hover:text-[#F2F6FA]"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-[var(--bp-muted)] transition-colors hover:bg-[#1A2330] hover:text-[#F2F6FA]"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -338,11 +338,11 @@ export function DayPanel({
           {!isFormOpen ? (
             <div className="space-y-4">
               {entries.length === 0 ? (
-                <div className="rounded-xl border border-dashed border-[#2A384B] bg-[#0B0F14]/60 p-6 text-center">
+                <div className="rounded-xl border border-dashed border-[var(--bp-border-soft)] bg-[var(--bp-bg)]/60 p-6 text-center">
                   <p className="text-sm font-medium text-[#F2F6FA]">
                     Nothing scheduled for this day yet.
                   </p>
-                  <p className="mt-1 text-xs text-[#93A4B8]">
+                  <p className="mt-1 text-xs text-[var(--bp-muted)]">
                     Add your own workout and select the exercises, sets × reps, and level you want.
                   </p>
                   <div className="mt-5 flex justify-center">
@@ -364,8 +364,8 @@ export function DayPanel({
                       entry.completed
                         ? 'border-[#2ECC71]/55 bg-[#1B8A4E]/15'
                         : entry.isRestDay
-                          ? 'border-[#222D3C] bg-[#0B0F14]/60'
-                          : 'border-[#1E6FD9]/45 bg-[#1E6FD9]/10'
+                          ? 'border-[var(--bp-border-soft)] bg-[var(--bp-bg)]/60'
+                          : 'border-[var(--bp-strong)]/45 bg-[var(--bp-strong)]/10'
                     }`}
                   >
                     <div className="flex items-start gap-3">
@@ -385,7 +385,7 @@ export function DayPanel({
                         >
                           {entry.title}
                         </label>
-                        <p className="mt-0.5 text-xs text-[#93A4B8]">
+                        <p className="mt-0.5 text-xs text-[var(--bp-muted)]">
                           {entry.completed
                             ? entry.isRestDay
                               ? 'Recovery completed'
@@ -400,7 +400,7 @@ export function DayPanel({
                           type="button"
                           onClick={() => openEditForm(entry)}
                           aria-label={`Edit ${entry.title}`}
-                          className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#93A4B8] transition-colors hover:bg-[#1A2330] hover:text-[#F2F6FA]"
+                          className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[var(--bp-muted)] transition-colors hover:bg-[#1A2330] hover:text-[#F2F6FA]"
                         >
                           <Pencil className="h-4 w-4" aria-hidden="true" />
                         </button>
@@ -408,7 +408,7 @@ export function DayPanel({
                           type="button"
                           onClick={() => setConfirmDeleteId(entry.id)}
                           aria-label={`Delete ${entry.title}`}
-                          className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#93A4B8] transition-colors hover:bg-red-500/15 hover:text-red-300"
+                          className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[var(--bp-muted)] transition-colors hover:bg-red-500/15 hover:text-red-300"
                         >
                           <Trash2 className="h-4 w-4" aria-hidden="true" />
                         </button>
@@ -416,7 +416,7 @@ export function DayPanel({
                     </div>
 
                     {entry.exercises.length > 0 && (
-                      <ul className="mt-3.5 space-y-2 border-t border-[#222D3C]/80 pt-3">
+                      <ul className="mt-3.5 space-y-2 border-t border-[var(--bp-border-soft)]/80 pt-3">
                         {entry.exercises.map((ex) => (
                           <li
                             key={ex.id}
@@ -431,7 +431,7 @@ export function DayPanel({
                               )}
                             </div>
                             {ex.setsReps && (
-                              <span className="shrink-0 text-xs font-medium tabular-nums text-[#7CC4F5]">
+                              <span className="shrink-0 text-xs font-medium tabular-nums text-[var(--bp-accent)]">
                                 {ex.setsReps}
                               </span>
                             )}
@@ -441,7 +441,7 @@ export function DayPanel({
                     )}
 
                     {entry.notes && (
-                      <p className="mt-3 border-t border-[#222D3C]/80 pt-3 text-xs leading-relaxed text-[#93A4B8]">
+                      <p className="mt-3 border-t border-[var(--bp-border-soft)]/80 pt-3 text-xs leading-relaxed text-[var(--bp-muted)]">
                         {entry.notes}
                       </p>
                     )}
@@ -454,7 +454,7 @@ export function DayPanel({
                             onStartTimer(60);
                             onClose();
                           }}
-                          className="inline-flex min-h-[34px] items-center gap-1.5 rounded-md border border-[#2A384B] bg-[#0B0F14]/70 px-2.5 text-xs font-medium text-[#7CC4F5] transition-colors hover:border-[#7CC4F5]"
+                          className="inline-flex min-h-[34px] items-center gap-1.5 rounded-md border border-[var(--bp-border-soft)] bg-[var(--bp-bg)]/70 px-2.5 text-xs font-medium text-[var(--bp-accent)] transition-colors hover:border-[var(--bp-accent)]"
                         >
                           <Timer className="h-3.5 w-3.5" aria-hidden="true" />
                           Rest 60s
@@ -465,7 +465,7 @@ export function DayPanel({
                             onStartTimer(90);
                             onClose();
                           }}
-                          className="inline-flex min-h-[34px] items-center gap-1.5 rounded-md border border-[#2A384B] bg-[#0B0F14]/70 px-2.5 text-xs font-medium text-[#7CC4F5] transition-colors hover:border-[#7CC4F5]"
+                          className="inline-flex min-h-[34px] items-center gap-1.5 rounded-md border border-[var(--bp-border-soft)] bg-[var(--bp-bg)]/70 px-2.5 text-xs font-medium text-[var(--bp-accent)] transition-colors hover:border-[var(--bp-accent)]"
                         >
                           <Timer className="h-3.5 w-3.5" aria-hidden="true" />
                           Rest 90s
@@ -480,7 +480,7 @@ export function DayPanel({
                           <button
                             type="button"
                             onClick={() => setConfirmDeleteId(null)}
-                            className="rounded-md px-2.5 py-1.5 text-xs font-medium text-[#93A4B8] hover:text-[#F2F6FA]"
+                            className="rounded-md px-2.5 py-1.5 text-xs font-medium text-[var(--bp-muted)] hover:text-[#F2F6FA]"
                           >
                             Cancel
                           </button>
@@ -517,7 +517,7 @@ export function DayPanel({
                     if (error) setError('');
                   }}
                   placeholder="e.g. Upper Body, Legs, or Cardio"
-                  className="mt-1.5 w-full rounded-lg border border-[#2A384B] bg-[#0B0F14] px-3.5 py-2.5 text-sm text-[#F2F6FA] placeholder:text-[#93A4B8]/60 focus:border-[#7CC4F5] focus:outline-none"
+                  className="mt-1.5 w-full rounded-lg border border-[var(--bp-border-soft)] bg-[var(--bp-bg)] px-3.5 py-2.5 text-sm text-[#F2F6FA] placeholder:text-[var(--bp-muted)]/60 focus:border-[var(--bp-accent)] focus:outline-none"
                 />
                 {error && (
                   <p role="alert" className="mt-1.5 text-xs text-red-300">
@@ -546,7 +546,7 @@ export function DayPanel({
                       className={`min-h-[36px] rounded-lg border px-2 text-xs font-semibold transition-colors ${
                         selectedLevel === opt.id
                           ? 'border-[#2ECC71] bg-[#1B8A4E]/25 text-[#F2F6FA]'
-                          : 'border-[#222D3C] bg-[#0B0F14] text-[#93A4B8] hover:text-[#F2F6FA]'
+                          : 'border-[var(--bp-border-soft)] bg-[var(--bp-bg)] text-[var(--bp-muted)] hover:text-[#F2F6FA]'
                       }`}
                     >
                       {opt.label}
@@ -561,7 +561,7 @@ export function DayPanel({
                     type="checkbox"
                     checked={isRestDay}
                     onChange={(e) => setIsRestDay(e.target.checked)}
-                    className="h-4 w-4 accent-[#1E6FD9]"
+                    className="h-4 w-4 accent-[var(--bp-strong)]"
                   />
                   Mark as rest day
                 </label>
@@ -593,7 +593,7 @@ export function DayPanel({
                     <button
                       type="button"
                       onClick={addExerciseRow}
-                      className="inline-flex items-center gap-1 text-xs font-medium text-[#7CC4F5] hover:underline"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[var(--bp-accent)] hover:underline"
                     >
                       <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                       Custom row
@@ -603,10 +603,10 @@ export function DayPanel({
 
                 {/* Categorized & Searchable Exercise Library */}
                 {showLibrary && (
-                  <div className="mt-2.5 rounded-xl border border-[var(--bp-border)] bg-[#061024]/90 p-3">
+                  <div className="mt-2.5 rounded-xl border border-[var(--bp-border)] bg-[var(--bp-bg)]/90 p-3">
                     <div className="relative">
                       <Search
-                        className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#8FA9CE]"
+                        className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--bp-muted)]"
                         aria-hidden="true"
                       />
                       <input
@@ -615,7 +615,7 @@ export function DayPanel({
                         onChange={(e) => setLibQuery(e.target.value)}
                         aria-label="Search exercises"
                         placeholder="Search 150+ exercises (e.g. bench, squat, curl, plank)…"
-                        className="w-full rounded-lg border border-[var(--bp-border)] bg-[#030816] py-2 pl-8 pr-3 text-xs text-[#F4F8FF] placeholder:text-[#8FA9CE]/70 focus:border-[var(--bp-accent)] focus:outline-none"
+                        className="w-full rounded-lg border border-[var(--bp-border)] bg-[var(--bp-bg)] py-2 pl-8 pr-3 text-xs text-[#F4F8FF] placeholder:text-[var(--bp-muted)]/70 focus:border-[var(--bp-accent)] focus:outline-none"
                       />
                     </div>
 
@@ -633,7 +633,7 @@ export function DayPanel({
                         className={`shrink-0 whitespace-nowrap rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                           libCategory === 'all'
                             ? 'border-[var(--bp-accent)] bg-[var(--bp-strong)]/30 text-[#F4F8FF]'
-                            : 'border-[var(--bp-border)] bg-[#030816]/80 text-[#8FA9CE] hover:text-[#F4F8FF]'
+                            : 'border-[var(--bp-border)] bg-[var(--bp-bg)]/80 text-[var(--bp-muted)] hover:text-[#F4F8FF]'
                         }`}
                       >
                         All ({ALL_EXERCISES.length})
@@ -648,7 +648,7 @@ export function DayPanel({
                           className={`shrink-0 whitespace-nowrap rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                             libCategory === group.id
                               ? 'border-[var(--bp-accent)] bg-[var(--bp-strong)]/30 text-[#F4F8FF]'
-                              : 'border-[var(--bp-border)] bg-[#030816]/80 text-[#8FA9CE] hover:text-[#F4F8FF]'
+                              : 'border-[var(--bp-border)] bg-[var(--bp-bg)]/80 text-[var(--bp-muted)] hover:text-[#F4F8FF]'
                           }`}
                         >
                           {group.category} ({group.items.length})
@@ -667,7 +667,7 @@ export function DayPanel({
                           className={`shrink-0 whitespace-nowrap rounded-md px-2 py-0.5 text-[10px] font-semibold transition-colors ${
                             libEquipment === eq
                               ? 'bg-[#22C55E]/25 text-[#86EFAC]'
-                              : 'bg-[#0C1D3A]/80 text-[#8FA9CE] hover:text-[#F4F8FF]'
+                              : 'bg-[var(--bp-surface)]/80 text-[var(--bp-muted)] hover:text-[#F4F8FF]'
                           }`}
                         >
                           {eq}
@@ -678,7 +678,7 @@ export function DayPanel({
                     {/* Filtered Results List */}
                     <div className="bp-scroll-touch mt-2 max-h-52 space-y-1 overflow-y-auto pr-1">
                       {filteredLibrary.length === 0 ? (
-                        <p className="py-4 text-center text-xs text-[#8FA9CE]">
+                        <p className="py-4 text-center text-xs text-[var(--bp-muted)]">
                           No exercises match your filter. You can still type any exercise below.
                         </p>
                       ) : (
@@ -694,14 +694,14 @@ export function DayPanel({
                               className={`flex w-full items-center justify-between gap-2 rounded-lg border px-2.5 py-2 text-left transition-colors ${
                                 isAdded
                                   ? 'border-[#22C55E]/55 bg-[#15803D]/20'
-                                  : 'border-transparent bg-[#0A1833]/70 hover:border-[var(--bp-accent)]/40 hover:bg-[var(--bp-surface-hover)]'
+                                  : 'border-transparent bg-[var(--bp-surface)]/70 hover:border-[var(--bp-accent)]/40 hover:bg-[var(--bp-surface-hover)]'
                               }`}
                             >
                               <div className="min-w-0">
                                 <p className="truncate text-xs font-semibold text-[#F4F8FF]">
                                   {item.name}
                                 </p>
-                                <p className="truncate text-[10px] text-[#8FA9CE]">
+                                <p className="truncate text-[10px] text-[var(--bp-muted)]">
                                   {item.category} · {item.equipment} · {suggested}
                                 </p>
                               </div>
@@ -709,7 +709,7 @@ export function DayPanel({
                                 className={`inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-1 text-[10px] font-bold ${
                                   isAdded
                                     ? 'bg-[#22C55E] text-[#03150A]'
-                                    : 'bg-[var(--bp-strong)]/25 text-[#7DD3FC]'
+                                    : 'bg-[var(--bp-strong)]/25 text-[var(--bp-accent-light)]'
                                 }`}
                               >
                                 {isAdded ? (
@@ -736,14 +736,14 @@ export function DayPanel({
                   {exercises.map((ex, idx) => (
                     <div
                       key={ex.id}
-                      className="rounded-xl border border-[#222D3C] bg-[#0B0F14]/70 p-3 space-y-2.5"
+                      className="rounded-xl border border-[var(--bp-border-soft)] bg-[var(--bp-bg)]/70 p-3 space-y-2.5"
                     >
                       <div className="flex items-center gap-2">
                         <select
                           aria-label={`Quick select exercise ${idx + 1}`}
                           value=""
                           onChange={(e) => handlePickPresetExercise(ex.id, e.target.value)}
-                          className="min-w-0 flex-1 rounded-lg border border-[#2A384B] bg-[#141B24] px-2.5 py-2 text-xs text-[#F2F6FA] focus:border-[#7CC4F5] focus:outline-none"
+                          className="min-w-0 flex-1 rounded-lg border border-[var(--bp-border-soft)] bg-[var(--bp-surface)] px-2.5 py-2 text-xs text-[#F2F6FA] focus:border-[var(--bp-accent)] focus:outline-none"
                         >
                           <option value="">Choose an exercise…</option>
                           {EXERCISE_CATALOG.map((group) => (
@@ -760,7 +760,7 @@ export function DayPanel({
                           type="button"
                           onClick={() => removeExerciseRow(ex.id)}
                           aria-label={`Remove exercise ${idx + 1}`}
-                          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#93A4B8] hover:bg-[#1A2330] hover:text-red-300"
+                          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[var(--bp-muted)] hover:bg-[#1A2330] hover:text-red-300"
                         >
                           <X className="h-4 w-4" aria-hidden="true" />
                         </button>
@@ -773,14 +773,14 @@ export function DayPanel({
                         maxLength={MAX_TITLE_LENGTH}
                         onChange={(e) => handleExerciseChange(ex.id, 'name', e.target.value)}
                         placeholder="Or type any exercise name"
-                        className="w-full rounded-lg border border-[#2A384B] bg-[#0B0F14] px-3 py-2 text-sm text-[#F2F6FA] placeholder:text-[#93A4B8]/60 focus:border-[#7CC4F5] focus:outline-none"
+                        className="w-full rounded-lg border border-[var(--bp-border-soft)] bg-[var(--bp-bg)] px-3 py-2 text-sm text-[#F2F6FA] placeholder:text-[var(--bp-muted)]/60 focus:border-[var(--bp-accent)] focus:outline-none"
                       />
 
                       <div className="grid grid-cols-2 gap-2">
                         <div>
                           <label
                             htmlFor={`ex-sr-sel-${ex.id}`}
-                            className="mb-1 block text-[11px] font-medium text-[#93A4B8]"
+                            className="mb-1 block text-[11px] font-medium text-[var(--bp-muted)]"
                           >
                             Sets × reps
                           </label>
@@ -789,7 +789,7 @@ export function DayPanel({
                             aria-label={`Exercise ${idx + 1} sets and reps preset`}
                             value={ex.customSetsReps ? '__custom__' : ex.setsReps}
                             onChange={(e) => handleSetsRepsSelect(ex.id, e.target.value)}
-                            className="w-full rounded-lg border border-[#2A384B] bg-[#141B24] px-2.5 py-2 text-xs tabular-nums text-[#F2F6FA] focus:border-[#7CC4F5] focus:outline-none"
+                            className="w-full rounded-lg border border-[var(--bp-border-soft)] bg-[var(--bp-surface)] px-2.5 py-2 text-xs tabular-nums text-[#F2F6FA] focus:border-[var(--bp-accent)] focus:outline-none"
                           >
                             {SETS_REPS_PRESETS.map((preset) => (
                               <option key={preset} value={preset}>
@@ -803,7 +803,7 @@ export function DayPanel({
                         <div>
                           <label
                             htmlFor={`ex-lvl-sel-${ex.id}`}
-                            className="mb-1 block text-[11px] font-medium text-[#93A4B8]"
+                            className="mb-1 block text-[11px] font-medium text-[var(--bp-muted)]"
                           >
                             Level
                           </label>
@@ -812,7 +812,7 @@ export function DayPanel({
                             aria-label={`Exercise ${idx + 1} level`}
                             value={ex.level}
                             onChange={(e) => handleExerciseChange(ex.id, 'level', e.target.value)}
-                            className="w-full rounded-lg border border-[#2A384B] bg-[#141B24] px-2.5 py-2 text-xs text-[#F2F6FA] focus:border-[#7CC4F5] focus:outline-none"
+                            className="w-full rounded-lg border border-[var(--bp-border-soft)] bg-[var(--bp-surface)] px-2.5 py-2 text-xs text-[#F2F6FA] focus:border-[var(--bp-accent)] focus:outline-none"
                           >
                             {FITNESS_LEVEL_OPTIONS.map((opt) => (
                               <option key={opt.id} value={opt.id}>
@@ -831,7 +831,7 @@ export function DayPanel({
                           maxLength={64}
                           onChange={(e) => handleExerciseChange(ex.id, 'setsReps', e.target.value)}
                           placeholder="e.g. 4×20 or 3×1 min"
-                          className="w-full rounded-lg border border-[#7CC4F5]/60 bg-[#0B0F14] px-3 py-2 text-xs tabular-nums text-[#F2F6FA] placeholder:text-[#93A4B8]/60 focus:border-[#7CC4F5] focus:outline-none"
+                          className="w-full rounded-lg border border-[var(--bp-accent)]/60 bg-[var(--bp-bg)] px-3 py-2 text-xs tabular-nums text-[#F2F6FA] placeholder:text-[var(--bp-muted)]/60 focus:border-[var(--bp-accent)] focus:outline-none"
                         />
                       )}
                     </div>
@@ -850,7 +850,7 @@ export function DayPanel({
                   maxLength={MAX_TEXT_LENGTH}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Form cues, weights, or how the session felt."
-                  className="mt-1.5 w-full resize-none rounded-lg border border-[#2A384B] bg-[#0B0F14] px-3.5 py-2.5 text-sm text-[#F2F6FA] placeholder:text-[#93A4B8]/60 focus:border-[#7CC4F5] focus:outline-none"
+                  className="mt-1.5 w-full resize-none rounded-lg border border-[var(--bp-border-soft)] bg-[var(--bp-bg)] px-3.5 py-2.5 text-sm text-[#F2F6FA] placeholder:text-[var(--bp-muted)]/60 focus:border-[var(--bp-accent)] focus:outline-none"
                 />
               </div>
             </form>
@@ -858,7 +858,7 @@ export function DayPanel({
         </div>
 
         {/* Drawer Footer */}
-        <div className="border-t border-[#222D3C] px-6 py-4">
+        <div className="border-t border-[var(--bp-border-soft)] px-6 py-4">
           {!isFormOpen ? (
             <div className="flex items-center gap-3">
               <button

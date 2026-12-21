@@ -17,7 +17,7 @@ interface Particle {
   life: number;
 }
 
-const COLORS = ['#1E6FD9', '#7CC4F5', '#2ECC71', '#1B8A4E', '#F2F6FA'];
+const COLORS = ['var(--bp-strong)', 'var(--bp-accent)', '#2ECC71', '#1B8A4E', '#F2F6FA'];
 
 export function ConfettiCanvas({ trigger }: ConfettiCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);

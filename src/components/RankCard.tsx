@@ -59,7 +59,7 @@ export function RankCard({
             <Trophy className="h-7 w-7" aria-hidden="true" />
           </div>
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#8FA9CE]">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--bp-muted)]">
               Overall Rank · This Week: +{summary.weekPoints} pts
             </p>
             <div className="mt-0.5 flex flex-wrap items-baseline gap-2.5">
@@ -73,7 +73,7 @@ export function RankCard({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#8FA9CE]">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[var(--bp-muted)]">
           <span className="inline-flex items-center gap-1.5" title="20 pts per completed workout day">
             <Dumbbell className="h-3.5 w-3.5 text-[var(--bp-accent)]" aria-hidden="true" />
             <span>
@@ -101,12 +101,12 @@ export function RankCard({
       {/* Progress bar to next rank */}
       <div>
         <div className="mb-1.5 flex items-center justify-between text-xs">
-          <span className="text-[#8FA9CE]">
+          <span className="text-[var(--bp-muted)]">
             {summary.nextRank ? (
               <>
                 <strong className="tabular-nums text-[#F4F8FF]">{summary.pointsToNext} pts</strong>{' '}
                 to <strong className="text-[var(--bp-accent)]">{summary.nextRank.label}</strong>{' '}
-                <span className="tabular-nums text-[#8FA9CE]">({summary.nextRank.minPoints} pts)</span>
+                <span className="tabular-nums text-[var(--bp-muted)]">({summary.nextRank.minPoints} pts)</span>
               </>
             ) : (
               <strong className="text-[#FEF08A]">Champion rank reached — maximum tier!</strong>
@@ -123,7 +123,7 @@ export function RankCard({
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={summary.progressPercent}
-          className="overflow-hidden rounded-full bg-[#030816]"
+          className="overflow-hidden rounded-full bg-[var(--bp-bg)]"
         >
           <svg
             className="bm-progress-load-reveal block h-2.5 w-full"
@@ -133,13 +133,13 @@ export function RankCard({
           >
             <defs>
               <linearGradient id="bp-rank-bar-grad" x1="0" y1="0" x2="100" y2="0" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#0066FF" />
-                <stop offset="40%" stopColor="#00C6FF" />
+                <stop offset="0%" stopColor="var(--bp-strong)" />
+                <stop offset="40%" stopColor="var(--bp-accent)" />
                 <stop offset="72%" stopColor="#8B5CF6" />
                 <stop offset="100%" stopColor="#FACC15" />
               </linearGradient>
             </defs>
-            <rect x="0" y="0" width="100" height="10" fill="#030816" />
+            <rect x="0" y="0" width="100" height="10" fill="var(--bp-bg)" />
             <rect
               className="bm-progress-bar-svg"
               x="0"
@@ -164,8 +164,8 @@ export function RankCard({
                   isCurrent
                     ? RANK_STYLE_CLASS[tier.id]
                     : unlocked
-                      ? 'border-[var(--bp-border)] bg-[#0B224B]/60 text-[#F4F8FF]'
-                      : 'border-[#12264A] bg-[#030816]/60 text-[#6F89AE]'
+                      ? 'border-[var(--bp-border)] bg-[var(--bp-surface-hover)]/60 text-[#F4F8FF]'
+                      : 'border-[var(--bp-surface)] bg-[var(--bp-bg)]/60 text-[var(--bp-muted)]'
                 }`}
               >
                 <span className="block truncate xl:hidden">{tier.shortLabel ?? tier.label}</span>
@@ -184,7 +184,7 @@ export function RankCard({
               <CheckCircle2 className="h-4 w-4 text-[#22C55E]" aria-hidden="true" />
               <span>Weekly Workout Tasks ({weekLabel})</span>
             </h3>
-            <p className="mt-0.5 text-[11px] text-[#8FA9CE]">
+            <p className="mt-0.5 text-[11px] text-[var(--bp-muted)]">
               {completedCount}/{summary.challenges.length} completed · +{POINTS_PER_CHALLENGE_TASK} pts each
             </p>
           </div>
@@ -192,7 +192,7 @@ export function RankCard({
           <div
             role="group"
             aria-label="Challenge difficulty"
-            className="inline-flex rounded-lg border border-[var(--bp-border)] bg-[#030816]/85 p-0.5"
+            className="inline-flex rounded-lg border border-[var(--bp-border)] bg-[var(--bp-bg)]/85 p-0.5"
           >
             {DIFFICULTY_OPTIONS.map((opt) => (
               <button
@@ -203,7 +203,7 @@ export function RankCard({
                 className={`rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                   challengeDifficulty === opt.id
                     ? 'bg-[var(--bp-strong)] text-[#F4F8FF]'
-                    : 'text-[#8FA9CE] hover:text-[#F4F8FF]'
+                    : 'text-[var(--bp-muted)] hover:text-[#F4F8FF]'
                 }`}
               >
                 {opt.label}
@@ -224,7 +224,7 @@ export function RankCard({
                 className={`group flex flex-col justify-between rounded-xl border p-3 text-left transition-all ${
                   ch.completed
                     ? 'border-[#22C55E]/55 bg-[#15803D]/20'
-                    : 'border-[var(--bp-border)]/70 bg-[#030816]/65 hover:border-[var(--bp-accent)]/55 hover:bg-[#08152E]'
+                    : 'border-[var(--bp-border)]/70 bg-[var(--bp-bg)]/65 hover:border-[var(--bp-accent)]/55 hover:bg-[var(--bp-surface)]'
                 }`}
               >
                 <div className="flex w-full items-start justify-between gap-2">
@@ -233,7 +233,7 @@ export function RankCard({
                       className={`mt-0.5 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded border ${
                         ch.completed
                           ? 'border-[#22C55E] bg-[#22C55E] text-[#03150A]'
-                          : 'border-[var(--bp-accent)]/55 bg-[#08152E]'
+                          : 'border-[var(--bp-accent)]/55 bg-[var(--bp-surface)]'
                       }`}
                     >
                       {ch.completed && <Check className="h-3 w-3 stroke-[3]" aria-hidden="true" />}
@@ -246,7 +246,7 @@ export function RankCard({
                       >
                         {ch.title}
                       </p>
-                      <p className="mt-0.5 text-[11px] leading-snug text-[#8FA9CE]">
+                      <p className="mt-0.5 text-[11px] leading-snug text-[var(--bp-muted)]">
                         {ch.description}
                       </p>
                     </div>
@@ -255,7 +255,7 @@ export function RankCard({
                     className={`shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-bold tabular-nums ${
                       ch.completed
                         ? 'bg-[#22C55E]/25 text-[#86EFAC]'
-                        : 'bg-[var(--bp-strong)]/25 text-[#7DD3FC]'
+                        : 'bg-[var(--bp-strong)]/25 text-[var(--bp-accent-light)]'
                     }`}
                   >
                     +{ch.points} pts
@@ -263,18 +263,18 @@ export function RankCard({
                 </div>
 
                 <div className="mt-2.5 flex items-center gap-2">
-                  <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#08152E]">
+                  <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--bp-surface)]">
                     <svg className="block h-full w-full" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true">
                       <rect
                         x="0"
                         y="0"
                         width={pct}
                         height="6"
-                        fill={ch.completed ? '#22C55E' : '#38BDF8'}
+                        fill={ch.completed ? '#22C55E' : 'var(--bp-accent)'}
                       />
                     </svg>
                   </div>
-                  <span className="shrink-0 text-[10px] font-semibold tabular-nums text-[#8FA9CE]">
+                  <span className="shrink-0 text-[10px] font-semibold tabular-nums text-[var(--bp-muted)]">
                     {ch.current}/{ch.target}
                   </span>
                 </div>

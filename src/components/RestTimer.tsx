@@ -192,14 +192,14 @@ export function RestTimer({
       <div className="flex items-center justify-between gap-2">
         <div>
           <h2 className="text-base font-semibold text-[#F2F6FA]">Rest timer</h2>
-          <p className="text-xs text-[#93A4B8]">Any duration · 5s finish alarm</p>
+          <p className="text-xs text-[var(--bp-muted)]">Any duration · 5s finish alarm</p>
         </div>
         <button
           type="button"
           onClick={() => setSoundEnabled((v) => !v)}
           aria-label={soundEnabled ? 'Mute timer alarm' : 'Enable timer alarm'}
           aria-pressed={soundEnabled}
-          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#93A4B8] transition-colors hover:bg-[#1A2330] hover:text-[#F2F6FA]"
+          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[var(--bp-muted)] transition-colors hover:bg-[#1A2330] hover:text-[#F2F6FA]"
         >
           {soundEnabled ? (
             <Volume2 className="h-4 w-4" aria-hidden="true" />
@@ -215,12 +215,12 @@ export function RestTimer({
           <svg className="h-32 w-32 -rotate-90" viewBox="0 0 120 120" aria-hidden="true">
             <defs>
               <linearGradient id="bm-timer-grad" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#0066FF" />
-                <stop offset="55%" stopColor="#00C6FF" />
+                <stop offset="0%" stopColor="var(--bp-strong)" />
+                <stop offset="55%" stopColor="var(--bp-accent)" />
                 <stop offset="100%" stopColor="#22C55E" />
               </linearGradient>
             </defs>
-            <circle cx="60" cy="60" r={radius} fill="none" stroke="#030816" strokeWidth="8" />
+            <circle cx="60" cy="60" r={radius} fill="none" stroke="var(--bp-bg)" strokeWidth="8" />
             <circle
               className="bm-timer-ring-progress"
               cx="60"
@@ -243,7 +243,7 @@ export function RestTimer({
             >
               {formatTimerSeconds(remaining)}
             </span>
-            <span className="mt-0.5 text-[11px] font-medium text-[#93A4B8]">
+            <span className="mt-0.5 text-[11px] font-medium text-[var(--bp-muted)]">
               {isAlarmActive
                 ? `Alarm (${alarmSecondsLeft}s)`
                 : remaining === 0
@@ -277,8 +277,8 @@ export function RestTimer({
               aria-pressed={duration === secs}
               className={`min-h-[34px] rounded-lg border text-[11px] font-semibold tabular-nums transition-colors ${
                 duration === secs
-                  ? 'border-[#7CC4F5] bg-[#1E6FD9]/25 text-[#F2F6FA]'
-                  : 'border-[#222D3C] bg-[#0B0F14] text-[#93A4B8] hover:text-[#F2F6FA]'
+                  ? 'border-[var(--bp-accent)] bg-[var(--bp-strong)]/25 text-[#F2F6FA]'
+                  : 'border-[var(--bp-border-soft)] bg-[var(--bp-bg)] text-[var(--bp-muted)] hover:text-[#F2F6FA]'
               }`}
             >
               {secs >= 120 ? '2m' : `${secs}s`}
@@ -296,9 +296,9 @@ export function RestTimer({
               value={customMinutes}
               onChange={(e) => setCustomMinutes(e.target.value)}
               aria-label="Custom timer minutes"
-              className="w-full min-w-0 rounded-lg border border-[#222D3C] bg-[#0B0F14] px-2.5 py-1.5 text-center text-xs tabular-nums text-[#F2F6FA] focus:border-[#7CC4F5] focus:outline-none"
+              className="w-full min-w-0 rounded-lg border border-[var(--bp-border-soft)] bg-[var(--bp-bg)] px-2.5 py-1.5 text-center text-xs tabular-nums text-[#F2F6FA] focus:border-[var(--bp-accent)] focus:outline-none"
             />
-            <span className="text-xs text-[#93A4B8]">m</span>
+            <span className="text-xs text-[var(--bp-muted)]">m</span>
             <input
               type="number"
               min={0}
@@ -306,9 +306,9 @@ export function RestTimer({
               value={customSeconds}
               onChange={(e) => setCustomSeconds(e.target.value)}
               aria-label="Custom timer seconds"
-              className="w-full min-w-0 rounded-lg border border-[#222D3C] bg-[#0B0F14] px-2.5 py-1.5 text-center text-xs tabular-nums text-[#F2F6FA] focus:border-[#7CC4F5] focus:outline-none"
+              className="w-full min-w-0 rounded-lg border border-[var(--bp-border-soft)] bg-[var(--bp-bg)] px-2.5 py-1.5 text-center text-xs tabular-nums text-[#F2F6FA] focus:border-[var(--bp-accent)] focus:outline-none"
             />
-            <span className="text-xs text-[#93A4B8]">s</span>
+            <span className="text-xs text-[var(--bp-muted)]">s</span>
           </div>
           <button
             type="submit"

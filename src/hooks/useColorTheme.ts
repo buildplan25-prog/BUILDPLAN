@@ -24,6 +24,8 @@ export function useColorTheme() {
   const [theme, setTheme] = useState<ColorTheme>(readTheme);
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
+    const background = getComputedStyle(document.documentElement).getPropertyValue('--bp-bg').trim();
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', background);
     try {
       window.localStorage.setItem(STORAGE_KEY, theme);
     } catch {

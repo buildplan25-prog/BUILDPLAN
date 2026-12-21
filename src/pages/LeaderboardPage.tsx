@@ -151,7 +151,7 @@ export function LeaderboardPage({
       <section className="bp-card rounded-2xl border p-8 text-center">
         <Trophy className="mx-auto h-9 w-9 text-[var(--bp-accent)]" aria-hidden="true" />
         <h1 className="mt-3 text-lg font-bold text-[#F4F8FF]">Leaderboard</h1>
-        <p className="mt-2 text-sm text-[#8FA9CE]">
+        <p className="mt-2 text-sm text-[var(--bp-muted)]">
           Earn your first points to unlock the leaderboard.
         </p>
         {!isSignedIn && (
@@ -168,14 +168,14 @@ export function LeaderboardPage({
       {/* Page Title & Filter Bar */}
       <section className="bm-animate-header bp-card flex flex-col gap-4 rounded-2xl border p-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3.5">
-          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[var(--bp-accent)]/55 bg-[#081C3E] text-[var(--bp-accent-light)] shadow-[0_0_20px_rgba(0,136,255,0.28)]">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[var(--bp-accent)]/55 bg-[var(--bp-surface)] text-[var(--bp-accent-light)] shadow-[0_0_20px_rgba(0,136,255,0.28)]">
             <Crown className="h-6 w-6" aria-hidden="true" />
           </span>
           <div>
             <h1 className="text-xl font-extrabold tracking-tight text-[#F4F8FF] sm:text-2xl">
               Leaderboard
             </h1>
-            <p className="mt-0.5 text-xs text-[#8FA9CE] sm:text-sm">
+            <p className="mt-0.5 text-xs text-[var(--bp-muted)] sm:text-sm">
               Real rankings powered by completed workouts, daily habits, and consistency streaks.
             </p>
           </div>
@@ -185,7 +185,7 @@ export function LeaderboardPage({
           <div
             role="tablist"
             aria-label="Leaderboard timeframe"
-            className="inline-flex shrink-0 flex-nowrap items-center rounded-xl border border-[var(--bp-border)] bg-[#030816]/90 p-1"
+            className="inline-flex shrink-0 flex-nowrap items-center rounded-xl border border-[var(--bp-border)] bg-[var(--bp-bg)]/90 p-1"
           >
             {FILTER_OPTIONS.map((opt) => (
               <button
@@ -197,7 +197,7 @@ export function LeaderboardPage({
                 className={`min-h-[34px] whitespace-nowrap rounded-lg px-2.5 text-xs font-semibold transition-all sm:px-3 ${
                   filter === opt.id
                     ? 'bm-btn-primary'
-                    : 'text-[#8FA9CE] hover:text-[#F4F8FF]'
+                    : 'text-[var(--bp-muted)] hover:text-[#F4F8FF]'
                 }`}
               >
                 {opt.label}
@@ -230,7 +230,7 @@ export function LeaderboardPage({
       >
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-center gap-3.5">
-            <div className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-[var(--bp-accent)]/80 bg-[#040F26] shadow-[0_0_20px_rgba(56,189,248,0.35)]">
+            <div className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-[var(--bp-accent)]/80 bg-[var(--bp-surface-2)] shadow-[0_0_20px_rgba(56,189,248,0.35)]">
               {myAvatarUrl ? (
                 <img
                   src={myAvatarUrl}
@@ -260,18 +260,18 @@ export function LeaderboardPage({
           </div>
 
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <div className="rounded-xl border border-[var(--bp-accent)]/35 bg-[#030816]/75 px-3.5 py-2.5">
-              <p className="text-[10px] font-semibold uppercase tracking-wide text-[#8FA9CE]">My Rank</p>
+            <div className="rounded-xl border border-[var(--bp-accent)]/35 bg-[var(--bp-bg)]/75 px-3.5 py-2.5">
+              <p className="text-[10px] font-semibold uppercase tracking-wide text-[var(--bp-muted)]">My Rank</p>
               <p className="mt-0.5 text-lg font-extrabold tabular-nums text-[var(--bp-accent-light)]">{myPositionLabel}</p>
             </div>
-            <div className="rounded-xl border border-[var(--bp-border)] bg-[#030816]/75 px-3.5 py-2.5">
-              <p className="text-[10px] font-semibold uppercase tracking-wide text-[#8FA9CE]">
+            <div className="rounded-xl border border-[var(--bp-border)] bg-[var(--bp-bg)]/75 px-3.5 py-2.5">
+              <p className="text-[10px] font-semibold uppercase tracking-wide text-[var(--bp-muted)]">
                 {filter === 'weekly' ? 'Week Pts' : filter === 'monthly' ? 'Month Pts' : 'Total Pts'}
               </p>
               <p className="mt-0.5 text-lg font-extrabold tabular-nums text-[#F4F8FF]">{myFilterPoints}</p>
             </div>
-            <div className="rounded-xl border border-[var(--bp-border)] bg-[#030816]/75 px-3.5 py-2.5">
-              <p className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide text-[#8FA9CE]">
+            <div className="rounded-xl border border-[var(--bp-border)] bg-[var(--bp-bg)]/75 px-3.5 py-2.5">
+              <p className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide text-[var(--bp-muted)]">
                 <Dumbbell className="h-3 w-3 text-[var(--bp-accent)]" aria-hidden="true" />
                 Workouts
               </p>
@@ -279,8 +279,8 @@ export function LeaderboardPage({
                 {myMetrics.completedWorkouts}
               </p>
             </div>
-            <div className="rounded-xl border border-[var(--bp-border)] bg-[#030816]/75 px-3.5 py-2.5">
-              <p className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide text-[#8FA9CE]">
+            <div className="rounded-xl border border-[var(--bp-border)] bg-[var(--bp-bg)]/75 px-3.5 py-2.5">
+              <p className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide text-[var(--bp-muted)]">
                 <Flame className="h-3 w-3 text-[#F59E0B]" aria-hidden="true" />
                 Streak
               </p>
@@ -295,13 +295,13 @@ export function LeaderboardPage({
       {/* Offline / Guest Gate — zero fake rankings, zero private account exposure */}
       {!canViewGlobal && (!isSignedIn || !isOnline) && (
         <section className="bp-card rounded-2xl border p-8 text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--bp-accent)]/40 bg-[#081C3E] text-[var(--bp-accent)]">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--bp-accent)]/40 bg-[var(--bp-surface)] text-[var(--bp-accent)]">
             <WifiOff className="h-7 w-7" aria-hidden="true" />
           </div>
           <h2 className="mt-4 text-lg font-extrabold text-[#F4F8FF]">
             {isSignedIn ? 'You are offline' : 'Sign in to join the Global Leaderboard'}
           </h2>
-          <p className="mx-auto mt-2 max-w-md text-sm text-[#8FA9CE]">
+          <p className="mx-auto mt-2 max-w-md text-sm text-[var(--bp-muted)]">
             {isSignedIn
               ? 'Reconnect to the internet to load live rankings. Your personal progress stays saved locally.'
               : 'Guest / offline mode keeps all your data private on this device. Sign in online to compete on real global rankings without sharing your email or personal metrics.'}
@@ -323,7 +323,7 @@ export function LeaderboardPage({
       {canViewGlobal && (
         <>
           {!isEmailVerified && (
-            <div className="flex items-start gap-2.5 rounded-xl border border-[var(--bp-accent)]/35 bg-[#081C3E]/75 px-4 py-3 text-xs text-[#CBE3FF]">
+            <div className="flex items-start gap-2.5 rounded-xl border border-[var(--bp-accent)]/35 bg-[var(--bp-surface)]/75 px-4 py-3 text-xs text-[var(--bp-tint-text)]">
               <MailCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--bp-accent)]" aria-hidden="true" />
               <span>
                 Verify your email address to publish your points and appear on the global Leaderboard.
@@ -332,7 +332,7 @@ export function LeaderboardPage({
           )}
 
           {errorMsg && (
-            <div className="bp-card rounded-2xl border border-[var(--bp-accent)]/35 px-5 py-4 text-sm text-[#CBE3FF]">
+            <div className="bp-card rounded-2xl border border-[var(--bp-accent)]/35 px-5 py-4 text-sm text-[var(--bp-tint-text)]">
               {errorMsg}
             </div>
           )}
@@ -342,7 +342,7 @@ export function LeaderboardPage({
               {[0, 1, 2].map((i) => (
                 <div
                   key={i}
-                  className="h-40 animate-pulse rounded-2xl border border-[var(--bp-border)]/60 bg-[#040F26]/70"
+                  className="h-40 animate-pulse rounded-2xl border border-[var(--bp-border)]/60 bg-[var(--bp-surface-2)]/70"
                 />
               ))}
             </div>
@@ -354,7 +354,7 @@ export function LeaderboardPage({
               <h2 className="mt-3 text-base font-bold text-[#F4F8FF]">
                 No ranked athletes for this period yet
               </h2>
-              <p className="mx-auto mt-1 max-w-md text-xs text-[#8FA9CE]">
+              <p className="mx-auto mt-1 max-w-md text-xs text-[var(--bp-muted)]">
                 Complete a workout day or daily habit while signed in to claim 1st place. Incomplete workouts never earn points.
               </p>
             </div>
@@ -384,7 +384,7 @@ export function LeaderboardPage({
                     </div>
 
                     <div className="mt-4 flex items-center gap-3">
-                      <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[var(--bp-accent)]/55 bg-[#040F26]">
+                      <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[var(--bp-accent)]/55 bg-[var(--bp-surface-2)]">
                         {entry.avatarDataUrl ? (
                           <img
                             src={entry.avatarDataUrl}
@@ -404,7 +404,7 @@ export function LeaderboardPage({
                         </p>
                         <p className="text-xl font-black tabular-nums text-[var(--bp-accent-light)]">
                           {scoreForFilter(entry, filter)}{' '}
-                          <span className="text-xs font-semibold uppercase text-[#8FA9CE]">pts</span>
+                          <span className="text-xs font-semibold uppercase text-[var(--bp-muted)]">pts</span>
                         </p>
                       </div>
                     </div>
@@ -412,15 +412,15 @@ export function LeaderboardPage({
                     <div className="mt-4 grid grid-cols-3 gap-2 border-t border-white/10 pt-3 text-center text-[11px]">
                       <div>
                         <p className="font-bold tabular-nums text-[#F4F8FF]">{entry.completedWorkouts}</p>
-                        <p className="text-[#8FA9CE]">Workouts</p>
+                        <p className="text-[var(--bp-muted)]">Workouts</p>
                       </div>
                       <div>
                         <p className="font-bold tabular-nums text-[#22C55E]">{entry.habitCompletions}</p>
-                        <p className="text-[#8FA9CE]">Habits</p>
+                        <p className="text-[var(--bp-muted)]">Habits</p>
                       </div>
                       <div>
                         <p className="font-bold tabular-nums text-[#FDE047]">{entry.currentStreak}d</p>
-                        <p className="text-[#8FA9CE]">Streak</p>
+                        <p className="text-[var(--bp-muted)]">Streak</p>
                       </div>
                     </div>
                   </article>
@@ -436,7 +436,7 @@ export function LeaderboardPage({
                 <h2 className="text-sm font-extrabold text-[#F4F8FF]">
                   {FILTER_OPTIONS.find((f) => f.id === filter)?.label} Standings ({rankedEntries.length})
                 </h2>
-                <span className="inline-flex items-center gap-1.5 text-[11px] text-[#8FA9CE]">
+                <span className="inline-flex items-center gap-1.5 text-[11px] text-[var(--bp-muted)]">
                   <ShieldCheck className="h-3.5 w-3.5 text-[#22C55E]" aria-hidden="true" />
                   Public names &amp; scores only
                 </span>
@@ -444,7 +444,7 @@ export function LeaderboardPage({
 
               <div className="overflow-x-auto bp-scroll-touch">
                 <table className="w-full min-w-[600px] text-left text-sm">
-                  <thead className="border-b border-[var(--bp-border)]/60 bg-[#030816]/65 text-[11px] font-semibold uppercase tracking-wider text-[#8FA9CE]">
+                  <thead className="border-b border-[var(--bp-border)]/60 bg-[var(--bp-bg)]/65 text-[11px] font-semibold uppercase tracking-wider text-[var(--bp-muted)]">
                     <tr>
                       <th className="px-4 py-3">Pos</th>
                       <th className="px-4 py-3">Athlete</th>
@@ -464,8 +464,8 @@ export function LeaderboardPage({
                           key={entry.userId}
                           className={
                             isMe
-                              ? 'bg-[#0A2558]/55 shadow-[inset_3px_0_0_#38BDF8]'
-                              : 'transition-colors hover:bg-[#081C3E]/45'
+                              ? 'bg-[var(--bp-surface-hover)]/55 shadow-[inset_3px_0_0_var(--bp-accent)]'
+                              : 'transition-colors hover:bg-[var(--bp-surface)]/45'
                           }
                         >
                           <td className="px-4 py-3 font-extrabold tabular-nums text-[#F4F8FF]">
@@ -480,7 +480,7 @@ export function LeaderboardPage({
                           </td>
                           <td className="px-4 py-3">
                             <div className="flex items-center gap-2.5">
-                              <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[var(--bp-accent)]/40 bg-[#040F26]">
+                              <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[var(--bp-accent)]/40 bg-[var(--bp-surface-2)]">
                                 {entry.avatarDataUrl ? (
                                   <img
                                     src={entry.avatarDataUrl}

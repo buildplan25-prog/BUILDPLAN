@@ -41,14 +41,14 @@ export function RankUpModal({
       onClick={onClose}
     >
       <div
-        className="bp-card bp-rankup-modal relative w-full max-w-md overflow-hidden rounded-3xl border border-[var(--bp-accent)]/60 p-6 text-center shadow-[0_0_60px_rgba(0,140,255,0.4)] sm:p-8"
+        className="bp-card bp-rankup-modal relative w-full max-w-md overflow-hidden rounded-3xl border border-[var(--bp-accent)]/60 p-6 text-center shadow-[0_0_60px_rgba(var(--bp-accent-rgb),0.4)] sm:p-8"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           onClick={onClose}
           aria-label="Close celebration modal"
-          className="absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#8FA9CE] transition-colors hover:bg-[var(--bp-surface-hover)] hover:text-[#F4F8FF]"
+          className="absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-lg text-[var(--bp-muted)] transition-colors hover:bg-[var(--bp-surface-hover)] hover:text-[#F4F8FF]"
         >
           <X className="h-5 w-5" aria-hidden="true" />
         </button>
@@ -77,7 +77,7 @@ export function RankUpModal({
         <h2 id="rank-up-title" className="text-2xl font-extrabold tracking-tight text-[#F4F8FF] sm:text-3xl">
           Congratulations!
         </h2>
-        <p className="mt-2 text-sm text-[#B8CAE4] sm:text-base">
+        <p className="mt-2 text-sm text-[var(--bp-muted-strong)] sm:text-base">
           You achieved the{' '}
           <strong className="bm-text-gradient text-lg font-extrabold">{rank.label}</strong>{' '}
           rank!
@@ -87,7 +87,7 @@ export function RankUpModal({
           <p className="text-base font-extrabold text-[#86EFAC]">
             +{bonusPoints} Bonus Points Earned!
           </p>
-          <p className="mt-0.5 text-xs text-[#B8CAE4]">
+          <p className="mt-0.5 text-xs text-[var(--bp-muted-strong)]">
             Total score: <strong className="tabular-nums text-[#F4F8FF]">{totalPoints} pts</strong>
             {nextRank ? ` · Next rank: ${nextRank.label}` : ' · Highest rank reached!'}
           </p>

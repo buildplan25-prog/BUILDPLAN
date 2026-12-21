@@ -23,7 +23,7 @@ export function InstallGuideModal({ isIOS, onClose }: InstallGuideModalProps) {
             <h2 id="install-guide-title" className="text-lg font-semibold text-[#F4F8FF]">
               Install BUILDPLAN
             </h2>
-            <p className="mt-1 text-sm text-[#8FA9CE]">
+            <p className="mt-1 text-sm text-[var(--bp-muted)]">
               Safe to install on PC, Android, and Apple devices for offline access.
             </p>
           </div>
@@ -31,7 +31,7 @@ export function InstallGuideModal({ isIOS, onClose }: InstallGuideModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Close install instructions"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#8FA9CE] transition-colors hover:bg-[var(--bp-surface-hover)] hover:text-[#F4F8FF]"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[var(--bp-muted)] transition-colors hover:bg-[var(--bp-surface-hover)] hover:text-[#F4F8FF]"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>

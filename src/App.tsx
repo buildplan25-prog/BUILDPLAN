@@ -986,9 +986,9 @@ export default function App() {
       <main className="mx-auto max-w-[1360px] px-4 py-5 sm:px-6 lg:px-8 lg:py-6">
         {/* Email Verification Notice */}
         {user && !user.emailVerified && (
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#7CC4F5]/45 bg-[#1E6FD9]/15 px-4 py-3 text-xs text-[#F2F6FA]">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--bp-accent)]/45 bg-[var(--bp-strong)]/15 px-4 py-3 text-xs text-[#F2F6FA]">
             <div className="flex items-center gap-2.5">
-              <MailCheck className="h-4 w-4 shrink-0 text-[#7CC4F5]" aria-hidden="true" />
+              <MailCheck className="h-4 w-4 shrink-0 text-[var(--bp-accent)]" aria-hidden="true" />
               <span>
                 Verify <strong>{user.email}</strong> to enable cloud sync across PC, Android, and Apple. Your data is safe locally in the meantime.
               </span>
@@ -1001,7 +1001,7 @@ export default function App() {
                     .then(() => showNotice('Verification email sent.'))
                     .catch(() => showNotice('Please wait a moment before resending.'));
                 }}
-                className="font-semibold text-[#7CC4F5] hover:underline"
+                className="font-semibold text-[var(--bp-accent)] hover:underline"
               >
                 Resend email
               </button>
@@ -1039,7 +1039,7 @@ export default function App() {
                       setShowProfileModal(true);
                     }}
                     aria-label="Edit profile and photo"
-                    className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[var(--bp-accent)]/65 bg-[#040F26] shadow-[0_0_12px_rgba(0,136,255,0.28)] transition-transform hover:scale-105"
+                    className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[var(--bp-accent)]/65 bg-[var(--bp-surface-2)] shadow-[0_0_12px_rgba(0,136,255,0.28)] transition-transform hover:scale-105"
                   >
                     {activeAvatarUrl ? (
                       <img
@@ -1059,7 +1059,7 @@ export default function App() {
                       {isSyncing ? ' · Syncing…' : ''}
                     </p>
                     {store.profile && (
-                      <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-[#8FA9CE]">
+                      <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-[var(--bp-muted)]">
                         <span className="text-[var(--bp-accent)]">
                           {(store.profile.goals && store.profile.goals.length > 0
                             ? store.profile.goals
@@ -1212,7 +1212,7 @@ export default function App() {
       </main>
 
       <footer className="mt-10 border-t border-[var(--bp-border)]/60 py-6">
-        <div className="mx-auto flex max-w-[1360px] flex-col items-start justify-between gap-2 px-4 text-xs text-[#8FA9CE] sm:flex-row sm:items-center sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-[1360px] flex-col items-start justify-between gap-2 px-4 text-xs text-[var(--bp-muted)] sm:flex-row sm:items-center sm:px-6 lg:px-8">
           <p className="flex flex-wrap items-center gap-x-2">
             <span>BUILDPLAN · Plan Smart. Build Stronger.</span>
             <span aria-hidden="true">·</span>
@@ -1307,7 +1307,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-4 right-4 z-40 max-w-sm rounded-xl border border-[#22C55E]/50 bg-[#08152E] px-4 py-3 text-sm font-medium text-[#F4F8FF] shadow-xl"
+          className="fixed bottom-4 right-4 z-40 max-w-sm rounded-xl border border-[#22C55E]/50 bg-[var(--bp-surface)] px-4 py-3 text-sm font-medium text-[#F4F8FF] shadow-xl"
         >
           {notice}
         </div>

@@ -54,7 +54,7 @@ export function NotificationLaunchPrompt({ userId, onEnable }: { userId: string 
         <h2 id="notification-launch-title" className="text-lg font-bold text-[#F4F8FF]">
           Allow notifications?
         </h2>
-        <p className="mt-2 text-sm text-[#8FA9CE]">
+        <p className="mt-2 text-sm text-[var(--bp-muted)]">
           Get workout and habit reminders while BUILDPLAN is open. You can change this anytime in notification settings.
         </p>
         <div className="mt-5 flex flex-wrap gap-3">

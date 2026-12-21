@@ -25,14 +25,14 @@ export function AboutModal({ onClose }: AboutModalProps) {
               <h2 id="about-title" className="text-lg font-extrabold text-[#F4F8FF]">
                 BUILD<span className="bm-text-gradient">PLAN</span>
               </h2>
-              <p className="text-xs font-medium text-[#8FA9CE]">Created by ARIF</p>
+              <p className="text-xs font-medium text-[var(--bp-muted)]">Created by ARIF</p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close about dialog"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#8FA9CE] hover:bg-[var(--bp-surface-hover)] hover:text-[#F4F8FF]"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[var(--bp-muted)] hover:bg-[var(--bp-surface-hover)] hover:text-[#F4F8FF]"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -41,11 +41,11 @@ export function AboutModal({ onClose }: AboutModalProps) {
         <p className="mt-4 text-sm font-semibold text-[var(--bp-accent-light)]">
           Plan Smart. Build Stronger.
         </p>
-        <p className="mt-2 text-xs leading-relaxed text-[#B8CAE4]">
+        <p className="mt-2 text-xs leading-relaxed text-[var(--bp-muted-strong)]">
           BUILDPLAN is your personal fitness planning platform for custom workouts, daily habits, routines, rest timers, weekly challenges, and rank progression from Bronze to Champion.
         </p>
 
-        <ul className="mt-4 space-y-2.5 text-xs text-[#B8CAE4]">
+        <ul className="mt-4 space-y-2.5 text-xs text-[var(--bp-muted-strong)]">
           <li className="flex items-start gap-2.5">
             <Trophy className="mt-0.5 h-4 w-4 shrink-0 text-[#FDE047]" aria-hidden="true" />
             <span>+20 pts per completed workout day, +5 pts per weekly challenge task, and +10 bonus pts for each rank unlocked.</span>

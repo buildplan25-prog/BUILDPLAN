@@ -51,7 +51,7 @@ export function HabitsPage({
         <h1 className="text-2xl font-bold tracking-tight text-[#F4F8FF] sm:text-3xl">
           Daily Habits
         </h1>
-        <p className="mt-1 text-sm text-[#8FA9CE]">
+        <p className="mt-1 text-sm text-[var(--bp-muted)]">
           Check off your daily habits, customize your checklist, and track weekly consistency.
         </p>
       </div>
@@ -59,7 +59,7 @@ export function HabitsPage({
       {/* KPI Strip */}
       <section aria-label="Habit statistics" className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <div className="bp-card rounded-2xl border p-3.5 sm:p-4">
-          <div className="flex items-center justify-between gap-1 text-[11px] text-[#8FA9CE] sm:text-xs">
+          <div className="flex items-center justify-between gap-1 text-[11px] text-[var(--bp-muted)] sm:text-xs">
             <span className="truncate">Selected day</span>
             <Target className="h-3.5 w-3.5 shrink-0 text-[var(--bp-accent)] sm:h-4 sm:w-4" aria-hidden="true" />
           </div>
@@ -70,36 +70,36 @@ export function HabitsPage({
         </div>
 
         <div className="bp-card rounded-2xl border p-3.5 sm:p-4">
-          <div className="flex items-center justify-between gap-1 text-[11px] text-[#8FA9CE] sm:text-xs">
+          <div className="flex items-center justify-between gap-1 text-[11px] text-[var(--bp-muted)] sm:text-xs">
             <span className="truncate">This week</span>
             <CalendarDays className="h-3.5 w-3.5 shrink-0 text-[var(--bp-accent)] sm:h-4 sm:w-4" aria-hidden="true" />
           </div>
           <p className="mt-1.5 text-xl font-extrabold tabular-nums text-[#F4F8FF] sm:mt-2 sm:text-2xl">{weekPct}%</p>
-          <p className="mt-0.5 text-[11px] tabular-nums text-[#8FA9CE] sm:text-xs">
+          <p className="mt-0.5 text-[11px] tabular-nums text-[var(--bp-muted)] sm:text-xs">
             {weekTotalChecks} of {weekPossible} check-offs
           </p>
         </div>
 
         <div className="bp-card rounded-2xl border p-3.5 sm:p-4">
-          <div className="flex items-center justify-between gap-1 text-[11px] text-[#8FA9CE] sm:text-xs">
+          <div className="flex items-center justify-between gap-1 text-[11px] text-[var(--bp-muted)] sm:text-xs">
             <span className="truncate">Perfect days</span>
             <Flame className="h-3.5 w-3.5 shrink-0 text-[#22C55E] sm:h-4 sm:w-4" aria-hidden="true" />
           </div>
           <p className="mt-1.5 text-xl font-extrabold tabular-nums text-[#F4F8FF] sm:mt-2 sm:text-2xl">
             {weekBonusDays}/7
           </p>
-          <p className="mt-0.5 text-[11px] text-[#8FA9CE] sm:text-xs">+20 bonus pts / day</p>
+          <p className="mt-0.5 text-[11px] text-[var(--bp-muted)] sm:text-xs">+20 bonus pts / day</p>
         </div>
 
         <div className="bp-card rounded-2xl border p-3.5 sm:p-4">
-          <div className="flex items-center justify-between gap-1 text-[11px] text-[#8FA9CE] sm:text-xs">
+          <div className="flex items-center justify-between gap-1 text-[11px] text-[var(--bp-muted)] sm:text-xs">
             <span className="truncate">Habit points</span>
             <Award className="h-3.5 w-3.5 shrink-0 text-[#FDE047] sm:h-4 sm:w-4" aria-hidden="true" />
           </div>
           <p className="mt-1.5 text-xl font-extrabold tabular-nums text-[var(--bp-accent)] sm:mt-2 sm:text-2xl">
             +{weekHabitPoints} pts
           </p>
-          <p className="mt-0.5 text-[11px] text-[#8FA9CE] sm:text-xs">Weekly rank points</p>
+          <p className="mt-0.5 text-[11px] text-[var(--bp-muted)] sm:text-xs">Weekly rank points</p>
         </div>
       </section>
 
@@ -122,7 +122,7 @@ export function HabitsPage({
           <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--bp-border)]/60 pb-4">
             <div>
               <h2 className="text-base font-semibold text-[#F4F8FF]">Weekly Habit Matrix</h2>
-              <p className="mt-0.5 text-xs text-[#8FA9CE]">
+              <p className="mt-0.5 text-xs text-[var(--bp-muted)]">
                 {weekLabel} · Tap any square to check off or undo
               </p>
             </div>
@@ -139,7 +139,7 @@ export function HabitsPage({
           >
             <table className="w-full min-w-[620px] border-separate border-spacing-y-2 text-left">
               <thead>
-                <tr className="text-[11px] font-medium text-[#8FA9CE]">
+                <tr className="text-[11px] font-medium text-[var(--bp-muted)]">
                   <th className="pb-1 pr-3 font-medium">Habit</th>
                   {weekCells.map((cell) => (
                     <th
@@ -183,8 +183,8 @@ export function HabitsPage({
                                 checked
                                   ? 'border-[#22C55E] bg-[#22C55E]/25 text-[#22C55E]'
                                   : cell.isToday
-                                    ? 'border-[var(--bp-accent)]/55 bg-[#030816] text-transparent hover:border-[var(--bp-accent)]'
-                                    : 'border-[var(--bp-border)] bg-[#030816]/80 text-transparent hover:border-[var(--bp-accent)]/60'
+                                    ? 'border-[var(--bp-accent)]/55 bg-[var(--bp-bg)] text-transparent hover:border-[var(--bp-accent)]'
+                                    : 'border-[var(--bp-border)] bg-[var(--bp-bg)]/80 text-transparent hover:border-[var(--bp-accent)]/60'
                               }`}
                             >
                               <Check className="h-4 w-4 stroke-[2.8]" aria-hidden="true" />
@@ -192,7 +192,7 @@ export function HabitsPage({
                           </td>
                         );
                       })}
-                      <td className="pl-2 text-right text-xs font-semibold tabular-nums text-[#8FA9CE]">
+                      <td className="pl-2 text-right text-xs font-semibold tabular-nums text-[var(--bp-muted)]">
                         {doneCount}/7
                       </td>
                     </tr>

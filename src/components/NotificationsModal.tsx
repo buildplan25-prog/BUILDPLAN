@@ -101,7 +101,7 @@ export function NotificationsModal({ settings, onSave, onClose }: NotificationsM
             <h2 id="notifications-title" className="text-lg font-bold text-[#F4F8FF]">
               Notifications &amp; Reminders
             </h2>
-            <p className="mt-0.5 text-xs text-[#8FA9CE]">
+            <p className="mt-0.5 text-xs text-[var(--bp-muted)]">
               Set gentle workout, habit, and timer reminders for your routine.
             </p>
           </div>
@@ -109,7 +109,7 @@ export function NotificationsModal({ settings, onSave, onClose }: NotificationsM
             type="button"
             onClick={onClose}
             aria-label="Close notifications modal"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#8FA9CE] hover:bg-[var(--bp-surface-hover)] hover:text-[#F4F8FF]"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[var(--bp-muted)] hover:bg-[var(--bp-surface-hover)] hover:text-[#F4F8FF]"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -122,7 +122,7 @@ export function NotificationsModal({ settings, onSave, onClose }: NotificationsM
               className={`flex items-start gap-2.5 rounded-xl border px-3.5 py-3 text-xs leading-relaxed ${
                 permission === 'granted' && draft.enabled
                   ? 'border-[#22C55E]/45 bg-[#15803D]/15 text-[#DCFCE7]'
-                  : 'border-[var(--bp-accent)]/35 bg-[#081C3E]/80 text-[#CBE3FF]'
+                  : 'border-[var(--bp-accent)]/35 bg-[var(--bp-surface)]/80 text-[var(--bp-tint-text)]'
               }`}
             >
               {permission === 'granted' && draft.enabled ? (
@@ -144,16 +144,16 @@ export function NotificationsModal({ settings, onSave, onClose }: NotificationsM
             </div>
 
             {/* Master Toggle */}
-            <div className="flex items-center justify-between gap-3 rounded-xl border border-[var(--bp-border)]/70 bg-[#030816]/70 px-4 py-3">
+            <div className="flex items-center justify-between gap-3 rounded-xl border border-[var(--bp-border)]/70 bg-[var(--bp-bg)]/70 px-4 py-3">
               <div className="flex items-center gap-3">
                 {draft.enabled ? (
                   <Bell className="h-5 w-5 shrink-0 text-[var(--bp-accent)]" aria-hidden="true" />
                 ) : (
-                  <BellOff className="h-5 w-5 shrink-0 text-[#8FA9CE]" aria-hidden="true" />
+                  <BellOff className="h-5 w-5 shrink-0 text-[var(--bp-muted)]" aria-hidden="true" />
                 )}
                 <div>
                   <p className="text-sm font-semibold text-[#F4F8FF]">Reminders</p>
-                  <p className="text-[11px] text-[#8FA9CE]">Workout &amp; daily habit alerts</p>
+                  <p className="text-[11px] text-[var(--bp-muted)]">Workout &amp; daily habit alerts</p>
                 </div>
               </div>
               <button
@@ -171,16 +171,16 @@ export function NotificationsModal({ settings, onSave, onClose }: NotificationsM
             </div>
 
             {/* Sound Toggle */}
-            <div className="flex items-center justify-between gap-3 rounded-xl border border-[var(--bp-border)]/70 bg-[#030816]/70 px-4 py-3">
+            <div className="flex items-center justify-between gap-3 rounded-xl border border-[var(--bp-border)]/70 bg-[var(--bp-bg)]/70 px-4 py-3">
               <div className="flex items-center gap-3">
                 {draft.soundEnabled ? (
                   <Volume2 className="h-5 w-5 shrink-0 text-[#22C55E]" aria-hidden="true" />
                 ) : (
-                  <VolumeX className="h-5 w-5 shrink-0 text-[#8FA9CE]" aria-hidden="true" />
+                  <VolumeX className="h-5 w-5 shrink-0 text-[var(--bp-muted)]" aria-hidden="true" />
                 )}
                 <div>
                   <p className="text-sm font-semibold text-[#F4F8FF]">Celebration &amp; alert sounds</p>
-                  <p className="text-[11px] text-[#8FA9CE]">Plays chime on rank-up and timer completion</p>
+                  <p className="text-[11px] text-[var(--bp-muted)]">Plays chime on rank-up and timer completion</p>
                 </div>
               </div>
               <input
@@ -193,7 +193,7 @@ export function NotificationsModal({ settings, onSave, onClose }: NotificationsM
             </div>
 
             {/* Workout Reminder Time */}
-            <div className="space-y-3 rounded-xl border border-[var(--bp-border)]/70 bg-[#030816]/70 p-4">
+            <div className="space-y-3 rounded-xl border border-[var(--bp-border)]/70 bg-[var(--bp-bg)]/70 p-4">
               <div className="flex items-center justify-between gap-3">
                 <label htmlFor="rem-workout-toggle" className="text-sm font-semibold text-[#F4F8FF]">
                   Daily workout reminder
@@ -215,12 +215,12 @@ export function NotificationsModal({ settings, onSave, onClose }: NotificationsM
                 onChange={(e) =>
                   setDraft((prev) => ({ ...prev, workoutReminderTime: e.target.value }))
                 }
-                className="w-full rounded-lg border border-[var(--bp-border)] bg-[#08152E] px-3 py-2 text-sm tabular-nums text-[#F4F8FF] focus:border-[var(--bp-accent)] focus:outline-none"
+                className="w-full rounded-lg border border-[var(--bp-border)] bg-[var(--bp-surface)] px-3 py-2 text-sm tabular-nums text-[#F4F8FF] focus:border-[var(--bp-accent)] focus:outline-none"
               />
             </div>
 
             {/* Habit Reminder Time */}
-            <div className="space-y-3 rounded-xl border border-[var(--bp-border)]/70 bg-[#030816]/70 p-4">
+            <div className="space-y-3 rounded-xl border border-[var(--bp-border)]/70 bg-[var(--bp-bg)]/70 p-4">
               <div className="flex items-center justify-between gap-3">
                 <label htmlFor="rem-habit-toggle" className="text-sm font-semibold text-[#F4F8FF]">
                   Daily habits reminder
@@ -242,7 +242,7 @@ export function NotificationsModal({ settings, onSave, onClose }: NotificationsM
                 onChange={(e) =>
                   setDraft((prev) => ({ ...prev, habitReminderTime: e.target.value }))
                 }
-                className="w-full rounded-lg border border-[var(--bp-border)] bg-[#08152E] px-3 py-2 text-sm tabular-nums text-[#F4F8FF] focus:border-[var(--bp-accent)] focus:outline-none"
+                className="w-full rounded-lg border border-[var(--bp-border)] bg-[var(--bp-surface)] px-3 py-2 text-sm tabular-nums text-[#F4F8FF] focus:border-[var(--bp-accent)] focus:outline-none"
               />
             </div>
 
@@ -264,7 +264,7 @@ export function NotificationsModal({ settings, onSave, onClose }: NotificationsM
             )}
           </div>
 
-          <div className="flex shrink-0 items-center gap-3 border-t border-[var(--bp-border)]/60 bg-[#050E22]/95 px-5 py-3.5 sm:px-6">
+          <div className="flex shrink-0 items-center gap-3 border-t border-[var(--bp-border)]/60 bg-[var(--bp-surface-2)]/95 px-5 py-3.5 sm:px-6">
             <button
               type="submit"
               className="bm-btn-primary inline-flex min-h-[44px] flex-1 items-center justify-center rounded-lg px-4 text-sm font-semibold"

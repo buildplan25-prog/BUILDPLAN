@@ -26,10 +26,10 @@ export class FirebaseErrorBoundary extends Component<Props, State> {
   render(): ReactNode {
     if (this.state.hasError) {
       return (
-        <div className="flex min-h-screen items-center justify-center bg-[#0B0F14] p-6 text-[#F2F6FA]">
-          <div className="w-full max-w-md rounded-2xl border border-[#222D3C] bg-[#141B24] p-6 text-center">
+        <div className="flex min-h-screen items-center justify-center bg-[var(--bp-bg)] p-6 text-[#F2F6FA]">
+          <div className="w-full max-w-md rounded-2xl border border-[var(--bp-border-soft)] bg-[var(--bp-surface)] p-6 text-center">
             <h1 className="text-xl font-bold">Something went wrong</h1>
-            <p className="mt-2 text-sm text-[#93A4B8]">
+            <p className="mt-2 text-sm text-[var(--bp-muted)]">
               Your locally saved workouts remain safe. Reload to continue.
             </p>
             <button

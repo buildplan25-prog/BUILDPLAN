@@ -169,7 +169,7 @@ export function ProfileOnboardingModal({
             <h2 id="onboarding-title" className="text-lg font-bold text-[#F4F8FF]">
               {isFirstTime ? 'Welcome to BUILDPLAN!' : 'Edit profile & goals'}
             </h2>
-            <p className="mt-1 text-xs text-[#8FA9CE]">
+            <p className="mt-1 text-xs text-[var(--bp-muted)]">
               Update your photo, details, and goals anytime. Earn points weekly from Bronze to Champion.
             </p>
           </div>
@@ -177,7 +177,7 @@ export function ProfileOnboardingModal({
             type="button"
             onClick={onClose}
             aria-label="Close profile dialog"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#8FA9CE] hover:bg-[var(--bp-surface-hover)] hover:text-[#F4F8FF]"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[var(--bp-muted)] hover:bg-[var(--bp-surface-hover)] hover:text-[#F4F8FF]"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -189,8 +189,8 @@ export function ProfileOnboardingModal({
           className="bp-scroll-touch min-h-0 flex-1 space-y-5 overflow-y-auto px-5 py-4 sm:px-6 sm:py-5"
         >
           {/* Profile picture editor */}
-          <div className="flex flex-wrap items-center gap-4 rounded-xl border border-[var(--bp-border)]/60 bg-[#030816]/70 p-3.5">
-            <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full border-2 border-[var(--bp-accent)]/65 bg-[#08152E] shadow-[0_0_16px_rgba(0,136,255,0.3)]">
+          <div className="flex flex-wrap items-center gap-4 rounded-xl border border-[var(--bp-border)]/60 bg-[var(--bp-bg)]/70 p-3.5">
+            <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full border-2 border-[var(--bp-accent)]/65 bg-[var(--bp-surface)] shadow-[0_0_16px_rgba(0,136,255,0.3)]">
               {avatarDataUrl ? (
                 <img
                   src={avatarDataUrl}
@@ -199,7 +199,7 @@ export function ProfileOnboardingModal({
                   className="h-full w-full object-cover"
                 />
               ) : (
-                <div className="flex h-full w-full items-center justify-center text-[#7CC4F5]">
+                <div className="flex h-full w-full items-center justify-center text-[var(--bp-accent)]">
                   <UserIcon className="h-7 w-7" aria-hidden="true" />
                 </div>
               )}
@@ -207,7 +207,7 @@ export function ProfileOnboardingModal({
 
             <div className="min-w-0 flex-1">
               <p className="text-xs font-semibold text-[#F4F8FF]">Profile picture</p>
-              <p className="mt-0.5 text-[11px] text-[#8FA9CE]">
+              <p className="mt-0.5 text-[11px] text-[var(--bp-muted)]">
                 PNG, JPG, or WebP. Resized securely on your device.
               </p>
               <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -235,7 +235,7 @@ export function ProfileOnboardingModal({
                       setAvatarDataUrl('');
                       setAvatarError('');
                     }}
-                    className="inline-flex min-h-[34px] items-center gap-1 rounded-lg border border-[var(--bp-border)]/70 px-2.5 text-xs font-medium text-[#8FA9CE] transition-colors hover:border-red-400/50 hover:text-red-300"
+                    className="inline-flex min-h-[34px] items-center gap-1 rounded-lg border border-[var(--bp-border)]/70 px-2.5 text-xs font-medium text-[var(--bp-muted)] transition-colors hover:border-red-400/50 hover:text-red-300"
                   >
                     <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Remove</span>
@@ -266,7 +266,7 @@ export function ProfileOnboardingModal({
                   if (error) setError('');
                 }}
                 placeholder="Your name"
-                className="mt-1.5 w-full rounded-lg border border-[var(--bp-border)] bg-[#030816] px-3.5 py-2.5 text-sm text-[#F4F8FF] placeholder:text-[#8FA9CE]/60 focus:border-[var(--bp-accent)] focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-[var(--bp-border)] bg-[var(--bp-bg)] px-3.5 py-2.5 text-sm text-[#F4F8FF] placeholder:text-[var(--bp-muted)]/60 focus:border-[var(--bp-accent)] focus:outline-none"
               />
             </div>
 
@@ -281,7 +281,7 @@ export function ProfileOnboardingModal({
                   setAge(e.target.value);
                   if (error) setError('');
                 }}
-                className="mt-1.5 w-full rounded-lg border border-[var(--bp-border)] bg-[#030816] px-3.5 py-2.5 text-sm tabular-nums text-[#F4F8FF] focus:border-[var(--bp-accent)] focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-[var(--bp-border)] bg-[var(--bp-bg)] px-3.5 py-2.5 text-sm tabular-nums text-[#F4F8FF] focus:border-[var(--bp-accent)] focus:outline-none"
               >
                 <option value="">Prefer not to say</option>
                 {AGE_OPTIONS.map((yr) => (
@@ -310,7 +310,7 @@ export function ProfileOnboardingModal({
                     setBodyWeight(e.target.value);
                   }
                 }}
-                className="mt-1.5 w-full rounded-lg border border-[var(--bp-border)] bg-[#030816] px-3 py-2 text-sm text-[#F4F8FF] focus:border-[var(--bp-accent)] focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-[var(--bp-border)] bg-[var(--bp-bg)] px-3 py-2 text-sm text-[#F4F8FF] focus:border-[var(--bp-accent)] focus:outline-none"
               >
                 <option value="">Prefer not to say</option>
                 {WEIGHT_OPTIONS.map((opt) => (
@@ -328,7 +328,7 @@ export function ProfileOnboardingModal({
                   value={bodyWeight}
                   onChange={(e) => setBodyWeight(e.target.value)}
                   placeholder="e.g. 68 kg"
-                  className="mt-2 w-full rounded-lg border border-[var(--bp-accent)]/60 bg-[#030816] px-3 py-2 text-xs text-[#F4F8FF] placeholder:text-[#8FA9CE]/60 focus:border-[var(--bp-accent)] focus:outline-none"
+                  className="mt-2 w-full rounded-lg border border-[var(--bp-accent)]/60 bg-[var(--bp-bg)] px-3 py-2 text-xs text-[#F4F8FF] placeholder:text-[var(--bp-muted)]/60 focus:border-[var(--bp-accent)] focus:outline-none"
                 />
               )}
             </div>
@@ -348,7 +348,7 @@ export function ProfileOnboardingModal({
                     setBodyHeight(e.target.value);
                   }
                 }}
-                className="mt-1.5 w-full rounded-lg border border-[var(--bp-border)] bg-[#030816] px-3 py-2 text-sm text-[#F4F8FF] focus:border-[var(--bp-accent)] focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-[var(--bp-border)] bg-[var(--bp-bg)] px-3 py-2 text-sm text-[#F4F8FF] focus:border-[var(--bp-accent)] focus:outline-none"
               >
                 <option value="">Prefer not to say</option>
                 {HEIGHT_OPTIONS.map((opt) => (
@@ -366,7 +366,7 @@ export function ProfileOnboardingModal({
                   value={bodyHeight}
                   onChange={(e) => setBodyHeight(e.target.value)}
                   placeholder="e.g. 174 cm"
-                  className="mt-2 w-full rounded-lg border border-[var(--bp-accent)]/60 bg-[#030816] px-3 py-2 text-xs text-[#F4F8FF] placeholder:text-[#8FA9CE]/60 focus:border-[var(--bp-accent)] focus:outline-none"
+                  className="mt-2 w-full rounded-lg border border-[var(--bp-accent)]/60 bg-[var(--bp-bg)] px-3 py-2 text-xs text-[#F4F8FF] placeholder:text-[var(--bp-muted)]/60 focus:border-[var(--bp-accent)] focus:outline-none"
                 />
               )}
             </div>
@@ -379,7 +379,7 @@ export function ProfileOnboardingModal({
                 id="pf-body"
                 value={bodyType}
                 onChange={(e) => setBodyType(e.target.value)}
-                className="mt-1.5 w-full rounded-lg border border-[var(--bp-border)] bg-[#030816] px-3 py-2 text-sm text-[#F4F8FF] focus:border-[var(--bp-accent)] focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-[var(--bp-border)] bg-[var(--bp-bg)] px-3 py-2 text-sm text-[#F4F8FF] focus:border-[var(--bp-accent)] focus:outline-none"
               >
                 <option value="">Prefer not to say</option>
                 <option value="Lean">Lean</option>
@@ -414,18 +414,18 @@ export function ProfileOnboardingModal({
                     className={`flex items-start gap-2.5 rounded-xl border p-3 text-left transition-all ${
                       selected
                         ? 'border-[var(--bp-accent)] bg-[var(--bp-strong)]/20 shadow-[0_0_16px_rgba(0,136,255,0.22)]'
-                        : 'border-[var(--bp-border)]/70 bg-[#030816]/80 hover:border-[var(--bp-accent)]/60'
+                        : 'border-[var(--bp-border)]/70 bg-[var(--bp-bg)]/80 hover:border-[var(--bp-accent)]/60'
                     }`}
                   >
                     <CheckCircle2
                       className={`mt-0.5 h-4 w-4 shrink-0 ${
-                        selected ? 'text-[var(--bp-accent)]' : 'text-[#284E8C]'
+                        selected ? 'text-[var(--bp-accent)]' : 'text-[var(--bp-border)]'
                       }`}
                       aria-hidden="true"
                     />
                     <span className="min-w-0">
                       <span className="block text-sm font-semibold text-[#F4F8FF]">{opt.label}</span>
-                      <span className="block text-xs text-[#8FA9CE]">{opt.desc}</span>
+                      <span className="block text-xs text-[var(--bp-muted)]">{opt.desc}</span>
                     </span>
                   </button>
                 );
@@ -450,7 +450,7 @@ export function ProfileOnboardingModal({
                   className={`min-h-[40px] whitespace-nowrap rounded-lg border px-3 text-xs font-semibold transition-all sm:text-sm ${
                     fitnessLevel === opt.id
                       ? 'border-[var(--bp-accent)] bg-[var(--bp-strong)]/30 text-[#F4F8FF] shadow-[0_0_14px_rgba(0,136,255,0.25)]'
-                      : 'border-[var(--bp-border)]/80 bg-[#030816] text-[#8FA9CE] hover:border-[var(--bp-accent)]/50 hover:text-[#F4F8FF]'
+                      : 'border-[var(--bp-border)]/80 bg-[var(--bp-bg)] text-[var(--bp-muted)] hover:border-[var(--bp-accent)]/50 hover:text-[#F4F8FF]'
                   }`}
                 >
                   {opt.label}
@@ -471,7 +471,7 @@ export function ProfileOnboardingModal({
               max={7}
               value={daysPerWeek}
               onChange={(e) => setDaysPerWeek(Number(e.target.value))}
-              className="mt-2.5 w-full cursor-pointer accent-[#00A8FF]"
+              className="mt-2.5 w-full cursor-pointer accent-[var(--bp-accent)]"
             />
           </div>
 
@@ -486,7 +486,7 @@ export function ProfileOnboardingModal({
               value={goalNote}
               onChange={(e) => setGoalNote(e.target.value)}
               placeholder="e.g. Home workouts, running, or aiming for Master rank every week."
-              className="mt-1.5 w-full resize-none rounded-lg border border-[var(--bp-border)] bg-[#030816] px-3.5 py-2 text-sm text-[#F4F8FF] placeholder:text-[#8FA9CE]/60 focus:border-[var(--bp-accent)] focus:outline-none"
+              className="mt-1.5 w-full resize-none rounded-lg border border-[var(--bp-border)] bg-[var(--bp-bg)] px-3.5 py-2 text-sm text-[#F4F8FF] placeholder:text-[var(--bp-muted)]/60 focus:border-[var(--bp-accent)] focus:outline-none"
             />
           </div>
 
@@ -494,7 +494,7 @@ export function ProfileOnboardingModal({
             <button
               type="button"
               onClick={onOpenPlanUpload}
-              className="flex min-h-[42px] w-full items-center justify-center gap-2 rounded-lg border border-dashed border-[#1E56B0] bg-[#030816]/60 px-4 text-xs font-semibold text-[var(--bp-accent)] transition-colors hover:border-[var(--bp-accent)]"
+              className="flex min-h-[42px] w-full items-center justify-center gap-2 rounded-lg border border-dashed border-[var(--bp-border)] bg-[var(--bp-bg)]/60 px-4 text-xs font-semibold text-[var(--bp-accent)] transition-colors hover:border-[var(--bp-accent)]"
             >
               <Upload className="h-4 w-4" aria-hidden="true" />
               <span>Already have a workout plan file? Upload it now</span>

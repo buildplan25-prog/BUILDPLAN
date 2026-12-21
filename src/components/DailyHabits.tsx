@@ -105,7 +105,7 @@ export function DailyHabits({
       <div className="flex items-start justify-between gap-2">
         <div>
           <h2 className="text-base font-semibold text-[#F4F8FF]">Daily habits</h2>
-          <p className="text-xs text-[#8FA9CE]">
+          <p className="text-xs text-[var(--bp-muted)]">
             {editing ? 'Customize your daily checklist' : `${dayLabel} · +10 pts each`}
           </p>
         </div>
@@ -123,7 +123,7 @@ export function DailyHabits({
             className={`inline-flex h-8 items-center gap-1 rounded-lg border px-2.5 text-xs font-semibold transition-colors ${
               editing
                 ? 'border-[var(--bp-accent)] bg-[var(--bp-strong)]/25 text-[#F4F8FF]'
-                : 'border-[var(--bp-border)] bg-[#030816]/70 text-[#8FA9CE] hover:border-[var(--bp-accent)] hover:text-[#F4F8FF]'
+                : 'border-[var(--bp-border)] bg-[var(--bp-bg)]/70 text-[var(--bp-muted)] hover:border-[var(--bp-accent)] hover:text-[#F4F8FF]'
             }`}
           >
             <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
@@ -135,12 +135,12 @@ export function DailyHabits({
       {!editing ? (
         <>
           {/* Day navigation */}
-          <div className="mt-3 flex items-center justify-between gap-2 rounded-lg border border-[var(--bp-border)]/70 bg-[#030816]/75 px-2 py-1">
+          <div className="mt-3 flex items-center justify-between gap-2 rounded-lg border border-[var(--bp-border)]/70 bg-[var(--bp-bg)]/75 px-2 py-1">
             <button
               type="button"
               onClick={() => shiftDay(-1)}
               aria-label="Previous day habits"
-              className="inline-flex h-7 w-7 items-center justify-center rounded-md text-[#8FA9CE] transition-colors hover:bg-[var(--bp-surface-hover)] hover:text-[#F4F8FF]"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-md text-[var(--bp-muted)] transition-colors hover:bg-[var(--bp-surface-hover)] hover:text-[#F4F8FF]"
             >
               <ChevronLeft className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -160,7 +160,7 @@ export function DailyHabits({
               type="button"
               onClick={() => shiftDay(1)}
               aria-label="Next day habits"
-              className="inline-flex h-7 w-7 items-center justify-center rounded-md text-[#8FA9CE] transition-colors hover:bg-[var(--bp-surface-hover)] hover:text-[#F4F8FF]"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-md text-[var(--bp-muted)] transition-colors hover:bg-[var(--bp-surface-hover)] hover:text-[#F4F8FF]"
             >
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -181,8 +181,8 @@ export function DailyHabits({
                       aria-hidden="true"
                       className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors ${
                         isChecked
-                          ? 'border-[#22C55E] bg-[#22C55E] text-[#030816]'
-                          : 'border-[#265094] bg-[#030816]'
+                          ? 'border-[#22C55E] bg-[#22C55E] text-[var(--bp-bg)]'
+                          : 'border-[var(--bp-border)] bg-[var(--bp-bg)]'
                       }`}
                     >
                       {isChecked && <Check className="h-3.5 w-3.5 stroke-[3]" />}
@@ -196,7 +196,7 @@ export function DailyHabits({
                         {habit.label}
                       </span>
                       {habit.detail && (
-                        <span className="mt-0.5 block text-xs leading-snug text-[#8FA9CE]">
+                        <span className="mt-0.5 block text-xs leading-snug text-[var(--bp-muted)]">
                           {habit.detail}
                         </span>
                       )}
@@ -235,7 +235,7 @@ export function DailyHabits({
             {habits.map((h, idx) => (
               <div
                 key={h.id}
-                className="space-y-1.5 rounded-xl border border-[var(--bp-border)]/70 bg-[#030816]/80 p-2.5"
+                className="space-y-1.5 rounded-xl border border-[var(--bp-border)]/70 bg-[var(--bp-bg)]/80 p-2.5"
               >
                 <div className="flex items-center gap-2">
                   <input
@@ -245,14 +245,14 @@ export function DailyHabits({
                     maxLength={60}
                     onChange={(e) => handleRename(h.id, 'label', e.target.value)}
                     placeholder="Habit name"
-                    className="min-w-0 flex-1 rounded-md border border-[var(--bp-border)] bg-[#08152E] px-2.5 py-1.5 text-xs font-medium text-[#F4F8FF] focus:border-[var(--bp-accent)] focus:outline-none"
+                    className="min-w-0 flex-1 rounded-md border border-[var(--bp-border)] bg-[var(--bp-surface)] px-2.5 py-1.5 text-xs font-medium text-[#F4F8FF] focus:border-[var(--bp-accent)] focus:outline-none"
                   />
                   <button
                     type="button"
                     disabled={habits.length <= 1}
                     onClick={() => handleDelete(h.id)}
                     aria-label={`Delete habit ${h.label}`}
-                    className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[#8FA9CE] hover:bg-red-500/15 hover:text-red-300 disabled:opacity-35"
+                    className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[var(--bp-muted)] hover:bg-red-500/15 hover:text-red-300 disabled:opacity-35"
                   >
                     <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
@@ -264,7 +264,7 @@ export function DailyHabits({
                   maxLength={140}
                   onChange={(e) => handleRename(h.id, 'detail', e.target.value)}
                   placeholder="Short description (optional)"
-                  className="w-full rounded-md border border-[var(--bp-border)]/60 bg-[#08152E]/70 px-2.5 py-1.5 text-[11px] text-[#8FA9CE] focus:border-[var(--bp-accent)] focus:outline-none focus:text-[#F4F8FF]"
+                  className="w-full rounded-md border border-[var(--bp-border)]/60 bg-[var(--bp-surface)]/70 px-2.5 py-1.5 text-[11px] text-[var(--bp-muted)] focus:border-[var(--bp-accent)] focus:outline-none focus:text-[#F4F8FF]"
                 />
               </div>
             ))}
@@ -280,7 +280,7 @@ export function DailyHabits({
               maxLength={60}
               onChange={(e) => setNewLabel(e.target.value)}
               placeholder="e.g. Drink 3L water"
-              className="w-full rounded-lg border border-[var(--bp-border)] bg-[#030816] px-3 py-2 text-xs text-[#F4F8FF] placeholder:text-[#8FA9CE]/60 focus:border-[var(--bp-accent)] focus:outline-none"
+              className="w-full rounded-lg border border-[var(--bp-border)] bg-[var(--bp-bg)] px-3 py-2 text-xs text-[#F4F8FF] placeholder:text-[var(--bp-muted)]/60 focus:border-[var(--bp-accent)] focus:outline-none"
             />
             <input
               type="text"
@@ -289,7 +289,7 @@ export function DailyHabits({
               maxLength={140}
               onChange={(e) => setNewDetail(e.target.value)}
               placeholder="Short tip (optional)"
-              className="w-full rounded-lg border border-[var(--bp-border)]/70 bg-[#030816] px-3 py-1.5 text-xs text-[#F4F8FF] placeholder:text-[#8FA9CE]/60 focus:border-[var(--bp-accent)] focus:outline-none"
+              className="w-full rounded-lg border border-[var(--bp-border)]/70 bg-[var(--bp-bg)] px-3 py-1.5 text-xs text-[#F4F8FF] placeholder:text-[var(--bp-muted)]/60 focus:border-[var(--bp-accent)] focus:outline-none"
             />
             <button
               type="submit"
@@ -303,7 +303,7 @@ export function DailyHabits({
 
           {/* Quick-add ideas */}
           <div className="border-t border-[var(--bp-border)]/50 pt-3">
-            <p className="mb-2 text-[11px] font-medium text-[#8FA9CE]">Quick ideas</p>
+            <p className="mb-2 text-[11px] font-medium text-[var(--bp-muted)]">Quick ideas</p>
             <div className="flex flex-wrap gap-1.5">
               {QUICK_HABIT_IDEAS.map((idea) => (
                 <button
@@ -311,7 +311,7 @@ export function DailyHabits({
                   type="button"
                   disabled={habits.length >= 12}
                   onClick={() => handleAddHabit(idea.label, idea.detail)}
-                  className="rounded-md border border-[var(--bp-border)] bg-[#030816] px-2 py-1 text-[11px] font-medium text-[var(--bp-accent)] transition-colors hover:border-[var(--bp-accent)] disabled:opacity-40"
+                  className="rounded-md border border-[var(--bp-border)] bg-[var(--bp-bg)] px-2 py-1 text-[11px] font-medium text-[var(--bp-accent)] transition-colors hover:border-[var(--bp-accent)] disabled:opacity-40"
                 >
                   + {idea.label}
                 </button>
@@ -322,7 +322,7 @@ export function DailyHabits({
           <button
             type="button"
             onClick={handleResetDefaults}
-            className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-[var(--bp-border)]/60 py-2 text-[11px] font-medium text-[#8FA9CE] hover:border-[var(--bp-accent)] hover:text-[#F4F8FF]"
+            className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-[var(--bp-border)]/60 py-2 text-[11px] font-medium text-[var(--bp-muted)] hover:border-[var(--bp-accent)] hover:text-[#F4F8FF]"
           >
             <RotateCcw className="h-3 w-3" aria-hidden="true" />
             <span>Reset to default habits</span>

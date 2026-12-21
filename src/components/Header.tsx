@@ -107,7 +107,7 @@ export function Header({
 
   return (
     <>
-      <header className="bm-animate-header sticky top-0 z-30 bg-[#030816]/82 px-3 pb-2 pt-2.5 backdrop-blur-md sm:px-6 sm:pb-3 sm:pt-3.5 lg:px-8">
+      <header className="bm-animate-header sticky top-0 z-30 bg-[var(--bp-bg)]/82 px-3 pb-2 pt-2.5 backdrop-blur-md sm:px-6 sm:pb-3 sm:pt-3.5 lg:px-8">
         <div className="relative mx-auto max-w-[1360px]" ref={menuRef}>
           {/* Chamfered neon-blue outer frame matching reference */}
           <div className="bp-nav-shell">
@@ -151,7 +151,7 @@ export function Header({
                           className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-2.5 py-2 text-[12.5px] font-semibold transition-all xl:gap-2 xl:px-3.5 xl:text-sm ${
                             isActive
                               ? 'bp-nav-item-active'
-                              : 'border border-transparent text-[#B8CAE4] hover:bg-[#0B224B]/55 hover:text-[#F4F8FF]'
+                              : 'border border-transparent text-[var(--bp-muted-strong)] hover:bg-[var(--bp-surface-hover)]/55 hover:text-[#F4F8FF]'
                           }`}
                         >
                           <Icon
@@ -175,7 +175,7 @@ export function Header({
                     onClick={onOpenNotifications}
                     aria-label="Notifications and reminders"
                     title="Notifications & reminders"
-                    className="relative inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--bp-border)] bg-[#040F26]/90 text-[#8FA9CE] transition-colors hover:border-[var(--bp-accent)]/65 hover:text-[#F4F8FF] sm:h-9 sm:w-9"
+                    className="relative inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--bp-border)] bg-[var(--bp-surface-2)]/90 text-[var(--bp-muted)] transition-colors hover:border-[var(--bp-accent)]/65 hover:text-[#F4F8FF] sm:h-9 sm:w-9"
                   >
                     <Bell className="h-4 w-4" aria-hidden="true" />
                     {notificationsEnabled && (
@@ -191,9 +191,9 @@ export function Header({
                     aria-expanded={menuOpen}
                     aria-haspopup="menu"
                     aria-label={isSignedIn ? 'Account and profile menu' : 'No account — open menu'}
-                    className="group inline-flex shrink-0 items-center gap-1 rounded-full py-0.5 pl-0.5 pr-1 transition-colors hover:bg-[#0B224B]/70 sm:gap-1.5 sm:pr-1.5"
+                    className="group inline-flex shrink-0 items-center gap-1 rounded-full py-0.5 pl-0.5 pr-1 transition-colors hover:bg-[var(--bp-surface-hover)]/70 sm:gap-1.5 sm:pr-1.5"
                   >
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[var(--bp-accent)]/65 bg-gradient-to-br from-[#0A2558] to-[#040F26] shadow-[0_0_12px_rgba(0,136,255,0.3)] transition-shadow group-hover:shadow-[0_0_16px_rgba(56,189,248,0.5)] sm:h-9 sm:w-9">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[var(--bp-accent)]/65 bg-gradient-to-br from-[var(--bp-surface-hover)] to-[var(--bp-surface-2)] shadow-[0_0_12px_rgba(0,136,255,0.3)] transition-shadow group-hover:shadow-[0_0_16px_rgba(56,189,248,0.5)] sm:h-9 sm:w-9">
                       {avatarDataUrl ? (
                         <img
                           src={avatarDataUrl}
@@ -207,12 +207,12 @@ export function Header({
                       )}
                     </span>
                     {!isSignedIn && (
-                      <span className="hidden whitespace-nowrap text-[10.5px] font-semibold text-[#8FA9CE] min-[380px]:inline sm:text-xs lg:hidden xl:inline">
+                      <span className="hidden whitespace-nowrap text-[10.5px] font-semibold text-[var(--bp-muted)] min-[380px]:inline sm:text-xs lg:hidden xl:inline">
                         No account
                       </span>
                     )}
                     <ChevronDown
-                      className={`h-3.5 w-3.5 shrink-0 text-[#8FA9CE] transition-transform duration-150 sm:h-4 sm:w-4 ${
+                      className={`h-3.5 w-3.5 shrink-0 text-[var(--bp-muted)] transition-transform duration-150 sm:h-4 sm:w-4 ${
                         menuOpen ? 'rotate-180 text-[var(--bp-accent)]' : 'group-hover:text-[#F4F8FF]'
                       }`}
                       aria-hidden="true"
@@ -238,7 +238,7 @@ export function Header({
                       className={`flex min-h-[38px] min-w-0 flex-col items-center justify-center gap-0.5 whitespace-nowrap rounded-lg px-0.5 text-[10px] font-semibold transition-all sm:flex-row sm:gap-1.5 sm:rounded-xl sm:px-2 sm:text-xs ${
                         isActive
                           ? 'bp-nav-item-active'
-                          : 'border border-transparent text-[#8FA9CE] hover:text-[#F4F8FF]'
+                          : 'border border-transparent text-[var(--bp-muted)] hover:text-[#F4F8FF]'
                       }`}
                     >
                       <Icon
@@ -263,7 +263,7 @@ export function Header({
               className="bp-card bp-modal-panel absolute right-0 mt-2 w-64 rounded-2xl border p-2 shadow-2xl"
             >
               <div className="flex items-center gap-2.5 border-b border-[var(--bp-border)]/60 px-3 py-2.5">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[var(--bp-accent)]/50 bg-[#040F26]">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[var(--bp-accent)]/50 bg-[var(--bp-surface-2)]">
                   {avatarDataUrl ? (
                     <img
                       src={avatarDataUrl}
@@ -280,7 +280,7 @@ export function Header({
                   <p className="truncate text-sm font-semibold text-[#F4F8FF]">
                     {isSignedIn ? userDisplayName || 'BUILDPLAN Athlete' : 'No account'}
                   </p>
-                  <p className="truncate text-xs text-[#8FA9CE]">
+                  <p className="truncate text-xs text-[var(--bp-muted)]">
                     {isSignedIn
                       ? userEmail || 'Signed in'
                       : 'Offline mode · Sign in to join Leaderboard'}
@@ -294,7 +294,7 @@ export function Header({
                   <select
                     value={theme}
                     onChange={(event) => onThemeChange(event.target.value as ColorTheme)}
-                    className="rounded-lg border border-[var(--bp-border)] bg-[#030816] px-2 py-1.5 text-[#F4F8FF]"
+                    className="rounded-lg border border-[var(--bp-border)] bg-[var(--bp-bg)] px-2 py-1.5 text-[#F4F8FF]"
                   >
                     {COLOR_THEMES.map((option) => (
                       <option key={option.id} value={option.id}>{option.label}</option>
@@ -345,7 +345,7 @@ export function Header({
                   </button>
                 )}
                 {showInstallHint && (isIOS || isAndroid) && (
-                  <p role="status" className="px-3 py-2 text-xs text-[#8FA9CE]">
+                  <p role="status" className="px-3 py-2 text-xs text-[var(--bp-muted)]">
                     {isAndroid
                       ? 'Open the browser menu and choose Install app or Add to Home screen.'
                       : 'In Safari, tap Share, then Add to Home Screen.'}
@@ -386,7 +386,7 @@ export function Header({
                     setMenuOpen(false);
                     onOpenAbout();
                   }}
-                  className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-xs font-medium text-[#8FA9CE] transition-colors hover:bg-[var(--bp-surface-hover)] hover:text-[#F4F8FF]"
+                  className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-xs font-medium text-[var(--bp-muted)] transition-colors hover:bg-[var(--bp-surface-hover)] hover:text-[#F4F8FF]"
                 >
                   <Info className="h-4 w-4 text-[var(--bp-accent)]" aria-hidden="true" />
                   <span>About BUILDPLAN</span>

@@ -155,7 +155,7 @@ export function WelcomeScreen({
   };
 
   return (
-    <div className="bm-welcome-shell relative flex min-h-screen flex-col overflow-x-hidden bg-[#030816] text-[#F4F8FF]">
+    <div className="bm-welcome-shell relative flex min-h-screen flex-col overflow-x-hidden bg-[var(--bp-bg)] text-[#F4F8FF]">
       {/* Animated cosmic background: grid, glowing blue particles & ambient orbs */}
       <div aria-hidden="true" className="bp-cosmic-grid pointer-events-none fixed inset-0 opacity-70" />
       <div aria-hidden="true" className="bp-particles-layer pointer-events-none fixed inset-0" />
@@ -178,25 +178,25 @@ export function WelcomeScreen({
                   Build Stronger.
                 </span>
               </h1>
-              <p className="mt-2.5 text-base leading-relaxed text-[#9DB4D3] sm:text-lg">
+              <p className="mt-2.5 text-base leading-relaxed text-[var(--bp-muted)] sm:text-lg">
                 Your fitness journey starts here. Plan workouts, build healthy habits, track progress, and become stronger every day.
               </p>
             </div>
 
             <ul className="bm-welcome-stagger-3 grid gap-3 pt-1 text-sm text-[#F4F8FF]/92 sm:grid-cols-2">
-              <li className="flex items-start gap-2.5 rounded-xl border border-[var(--bp-border)]/60 bg-[#051129]/60 px-3.5 py-2.5 backdrop-blur-sm">
+              <li className="flex items-start gap-2.5 rounded-xl border border-[var(--bp-border)]/60 bg-[var(--bp-surface-2)]/60 px-3.5 py-2.5 backdrop-blur-sm">
                 <Trophy className="mt-0.5 h-4 w-4 shrink-0 text-[var(--bp-accent)]" aria-hidden="true" />
                 <span>Earn points &amp; level up every week.</span>
               </li>
-              <li className="flex items-start gap-2.5 rounded-xl border border-[var(--bp-border)]/60 bg-[#051129]/60 px-3.5 py-2.5 backdrop-blur-sm">
+              <li className="flex items-start gap-2.5 rounded-xl border border-[var(--bp-border)]/60 bg-[var(--bp-surface-2)]/60 px-3.5 py-2.5 backdrop-blur-sm">
                 <Dumbbell className="mt-0.5 h-4 w-4 shrink-0 text-[var(--bp-accent-light)]" aria-hidden="true" />
                 <span>Customize your workout routines.</span>
               </li>
-              <li className="flex items-start gap-2.5 rounded-xl border border-[var(--bp-border)]/60 bg-[#051129]/60 px-3.5 py-2.5 backdrop-blur-sm">
+              <li className="flex items-start gap-2.5 rounded-xl border border-[var(--bp-border)]/60 bg-[var(--bp-surface-2)]/60 px-3.5 py-2.5 backdrop-blur-sm">
                 <Smartphone className="mt-0.5 h-4 w-4 shrink-0 text-[var(--bp-accent)]" aria-hidden="true" />
                 <span>Install BuildPlan as an app.</span>
               </li>
-              <li className="flex items-start gap-2.5 rounded-xl border border-[var(--bp-border)]/60 bg-[#051129]/60 px-3.5 py-2.5 backdrop-blur-sm">
+              <li className="flex items-start gap-2.5 rounded-xl border border-[var(--bp-border)]/60 bg-[var(--bp-surface-2)]/60 px-3.5 py-2.5 backdrop-blur-sm">
                 <BarChart3 className="mt-0.5 h-4 w-4 shrink-0 text-[#22C55E]" aria-hidden="true" />
                 <span>Track your progress and achievements.</span>
               </li>
@@ -231,7 +231,7 @@ export function WelcomeScreen({
               )}
             </div>
             {showInstallHint && (
-              <p role="status" className="mt-2 text-sm text-[#8FA9CE]">
+              <p role="status" className="mt-2 text-sm text-[var(--bp-muted)]">
                 {isAndroid
                   ? 'Open the browser menu and choose Install app or Add to Home screen.'
                   : 'In Safari, tap Share, then Add to Home Screen.'}
@@ -244,7 +244,7 @@ export function WelcomeScreen({
             <div
               role="tablist"
               aria-label="Account access"
-              className="grid grid-cols-2 rounded-lg border border-[var(--bp-border)] bg-[#030816]/85 p-1"
+              className="grid grid-cols-2 rounded-lg border border-[var(--bp-border)] bg-[var(--bp-bg)]/85 p-1"
             >
               <button
                 type="button"
@@ -257,8 +257,8 @@ export function WelcomeScreen({
                 }}
                 className={`min-h-[38px] rounded-md text-sm font-semibold transition-all duration-200 ${
                   authTab === 'signin'
-                    ? 'bg-[#1E6FD9] text-[#F2F6FA]'
-                    : 'text-[#93A4B8] hover:text-[#F2F6FA]'
+                    ? 'bg-[var(--bp-strong)] text-[#F2F6FA]'
+                    : 'text-[var(--bp-muted)] hover:text-[#F2F6FA]'
                 }`}
               >
                 Sign in
@@ -274,8 +274,8 @@ export function WelcomeScreen({
                 }}
                 className={`min-h-[38px] rounded-md text-sm font-semibold transition-all duration-200 ${
                   authTab === 'signup'
-                    ? 'bg-[#1E6FD9] text-[#F2F6FA]'
-                    : 'text-[#93A4B8] hover:text-[#F2F6FA]'
+                    ? 'bg-[var(--bp-strong)] text-[#F2F6FA]'
+                    : 'text-[var(--bp-muted)] hover:text-[#F2F6FA]'
                 }`}
               >
                 Sign up
@@ -324,7 +324,7 @@ export function WelcomeScreen({
                   <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                     <path fill="#F25022" d="M2 2h9.5v9.5H2z" />
                     <path fill="#7FBA00" d="M12.5 2H22v9.5h-9.5z" />
-                    <path fill="#00A4EF" d="M2 12.5h9.5V22H2z" />
+                    <path fill="var(--bp-accent)" d="M2 12.5h9.5V22H2z" />
                     <path fill="#FFB900" d="M12.5 12.5H22V22h-9.5z" />
                   </svg>
                   <span>{busyProvider === 'microsoft' ? '…' : 'Windows'}</span>
@@ -332,10 +332,10 @@ export function WelcomeScreen({
               </div>
             </div>
 
-            <div className="my-5 flex items-center gap-3 text-xs text-[#93A4B8]">
-              <span className="h-px flex-1 bg-[#222D3C]" aria-hidden="true" />
+            <div className="my-5 flex items-center gap-3 text-xs text-[var(--bp-muted)]">
+              <span className="h-px flex-1 bg-[var(--bp-border-soft)]" aria-hidden="true" />
               <span>or use email</span>
-              <span className="h-px flex-1 bg-[#222D3C]" aria-hidden="true" />
+              <span className="h-px flex-1 bg-[var(--bp-border-soft)]" aria-hidden="true" />
             </div>
 
             <form
@@ -345,7 +345,7 @@ export function WelcomeScreen({
             >
               {authTab === 'signup' && (
                 <div>
-                  <label htmlFor="auth-name" className="block text-xs font-medium text-[#93A4B8]">
+                  <label htmlFor="auth-name" className="block text-xs font-medium text-[var(--bp-muted)]">
                     Your name
                   </label>
                   <input
@@ -356,13 +356,13 @@ export function WelcomeScreen({
                     autoComplete="name"
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Alex Morgan"
-                    className="mt-1 w-full rounded-lg border border-[#2A384B] bg-[#0B0F14] px-3.5 py-2.5 text-sm text-[#F2F6FA] placeholder:text-[#93A4B8]/60 focus:border-[#7CC4F5] focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-[var(--bp-border-soft)] bg-[var(--bp-bg)] px-3.5 py-2.5 text-sm text-[#F2F6FA] placeholder:text-[var(--bp-muted)]/60 focus:border-[var(--bp-accent)] focus:outline-none"
                   />
                 </div>
               )}
 
               <div>
-                <label htmlFor="auth-email" className="block text-xs font-medium text-[#93A4B8]">
+                <label htmlFor="auth-email" className="block text-xs font-medium text-[var(--bp-muted)]">
                   Email address
                 </label>
                 <input
@@ -372,13 +372,13 @@ export function WelcomeScreen({
                   autoComplete="email"
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="mt-1 w-full rounded-lg border border-[#2A384B] bg-[#0B0F14] px-3.5 py-2.5 text-sm text-[#F2F6FA] placeholder:text-[#93A4B8]/60 focus:border-[#7CC4F5] focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-[var(--bp-border-soft)] bg-[var(--bp-bg)] px-3.5 py-2.5 text-sm text-[#F2F6FA] placeholder:text-[var(--bp-muted)]/60 focus:border-[var(--bp-accent)] focus:outline-none"
                 />
               </div>
 
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <label htmlFor="auth-password" className="block text-xs font-medium text-[#93A4B8]">
+                  <label htmlFor="auth-password" className="block text-xs font-medium text-[var(--bp-muted)]">
                     Password
                   </label>
                   {authTab === 'signin' && (
@@ -400,13 +400,13 @@ export function WelcomeScreen({
                     autoComplete={authTab === 'signup' ? 'new-password' : 'current-password'}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="At least 6 characters"
-                    className="w-full rounded-lg border border-[#2A384B] bg-[#0B0F14] py-2.5 pl-3.5 pr-10 text-sm text-[#F2F6FA] placeholder:text-[#93A4B8]/60 transition-colors focus:border-[var(--bp-accent)] focus:outline-none"
+                    className="w-full rounded-lg border border-[var(--bp-border-soft)] bg-[var(--bp-bg)] py-2.5 pl-3.5 pr-10 text-sm text-[#F2F6FA] placeholder:text-[var(--bp-muted)]/60 transition-colors focus:border-[var(--bp-accent)] focus:outline-none"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((v) => !v)}
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-[#93A4B8] hover:text-[#F2F6FA]"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-[var(--bp-muted)] hover:text-[#F2F6FA]"
                   >
                     {showPassword ? <EyeOff className="h-4 w-4" aria-hidden="true" /> : <Eye className="h-4 w-4" aria-hidden="true" />}
                   </button>
@@ -459,7 +459,7 @@ export function WelcomeScreen({
         {/* Elegant Creator Credit */}
         <footer className="mt-10 flex items-center justify-center gap-4">
           <span className="bp-credit-line w-16 sm:w-28" aria-hidden="true" />
-          <p className="whitespace-nowrap text-center text-xs font-medium tracking-wide text-[#8FA9CE]">
+          <p className="whitespace-nowrap text-center text-xs font-medium tracking-wide text-[var(--bp-muted)]">
             Designed &amp; Created by{' '}
             ARIF
           </p>

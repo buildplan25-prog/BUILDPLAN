@@ -284,7 +284,7 @@ export function TimerPage({
           <h1 className="text-2xl font-bold tracking-tight text-[#F4F8FF] sm:text-3xl">
             Rest Timer
           </h1>
-          <p className="mt-1 text-sm text-[#8FA9CE]">
+          <p className="mt-1 text-sm text-[var(--bp-muted)]">
             Customizable countdown and break timer with a 5-second finish alarm.
           </p>
         </div>
@@ -301,7 +301,7 @@ export function TimerPage({
             </>
           ) : (
             <>
-              <VolumeX className="h-4 w-4 text-[#8FA9CE]" aria-hidden="true" />
+              <VolumeX className="h-4 w-4 text-[var(--bp-muted)]" aria-hidden="true" />
               <span>Alarm muted</span>
             </>
           )}
@@ -324,7 +324,7 @@ export function TimerPage({
           <div
             role="tablist"
             aria-label="Timer mode"
-            className="mx-auto grid max-w-lg grid-cols-3 gap-1.5 rounded-xl border border-[var(--bp-border)] bg-[#030816] p-1"
+            className="mx-auto grid max-w-lg grid-cols-3 gap-1.5 rounded-xl border border-[var(--bp-border)] bg-[var(--bp-bg)] p-1"
           >
             {MODE_CONFIG.map((cfg) => {
               const Icon = cfg.icon;
@@ -338,8 +338,8 @@ export function TimerPage({
                   onClick={() => handleSwitchMode(cfg.id)}
                   className={`inline-flex min-h-[42px] flex-col items-center justify-center gap-0.5 whitespace-nowrap rounded-lg px-1 py-1 text-[11px] font-semibold transition-all sm:min-h-[40px] sm:flex-row sm:gap-1.5 sm:px-2 sm:py-0 sm:text-sm ${
                     active
-                      ? 'bg-[var(--bp-strong)] text-[#F4F8FF] shadow-[0_0_16px_rgba(0,114,255,0.4)]'
-                      : 'text-[#8FA9CE] hover:text-[#F4F8FF]'
+                      ? 'bg-[var(--bp-strong)] text-[#F4F8FF] shadow-[0_0_16px_rgba(var(--bp-strong-rgb),0.4)]'
+                      : 'text-[var(--bp-muted)] hover:text-[#F4F8FF]'
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -355,12 +355,12 @@ export function TimerPage({
               <svg className="h-full w-full -rotate-90" viewBox="0 0 200 200" aria-hidden="true">
                 <defs>
                   <linearGradient id="bp-big-timer-grad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stopColor="#0066FF" />
-                    <stop offset="55%" stopColor="#00C6FF" />
+                    <stop offset="0%" stopColor="var(--bp-strong)" />
+                    <stop offset="55%" stopColor="var(--bp-accent)" />
                     <stop offset="100%" stopColor="#22C55E" />
                   </linearGradient>
                 </defs>
-                <circle cx="100" cy="100" r={radius} fill="none" stroke="#030816" strokeWidth="12" />
+                <circle cx="100" cy="100" r={radius} fill="none" stroke="var(--bp-bg)" strokeWidth="12" />
                 <circle
                   className="bm-timer-ring-progress"
                   cx="100"
@@ -383,7 +383,7 @@ export function TimerPage({
                 >
                   {formatTimerSeconds(remaining)}
                 </span>
-                <span className="mt-1.5 text-xs font-medium text-[#8FA9CE]">
+                <span className="mt-1.5 text-xs font-medium text-[var(--bp-muted)]">
                   {isAlarmActive
                     ? `Finish alarm · ${alarmSecondsLeft}s left`
                     : remaining === 0
@@ -441,7 +441,7 @@ export function TimerPage({
 
             {/* Quick Presets */}
             <div className="mt-6 w-full max-w-lg">
-              <p className="mb-2 text-center text-xs font-medium text-[#8FA9CE]">Quick durations</p>
+              <p className="mb-2 text-center text-xs font-medium text-[var(--bp-muted)]">Quick durations</p>
               <div className="grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-9" role="group" aria-label="Timer presets">
                 {QUICK_PRESETS.map((secs) => (
                   <button
@@ -452,7 +452,7 @@ export function TimerPage({
                     className={`min-h-[38px] rounded-lg border text-xs font-semibold tabular-nums transition-colors ${
                       duration === secs
                         ? 'border-[var(--bp-accent)] bg-[var(--bp-strong)]/25 text-[#F4F8FF]'
-                        : 'border-[var(--bp-border)] bg-[#030816] text-[#8FA9CE] hover:border-[var(--bp-accent)]/60 hover:text-[#F4F8FF]'
+                        : 'border-[var(--bp-border)] bg-[var(--bp-bg)] text-[var(--bp-muted)] hover:border-[var(--bp-accent)]/60 hover:text-[#F4F8FF]'
                     }`}
                   >
                     {formatPreset(secs)}
@@ -470,9 +470,9 @@ export function TimerPage({
                 value={customMinutes}
                 onChange={(e) => setCustomMinutes(e.target.value)}
                 aria-label="Custom minutes"
-                className="w-full min-w-0 rounded-lg border border-[var(--bp-border)] bg-[#030816] px-3 py-2 text-center text-sm tabular-nums text-[#F4F8FF] focus:border-[var(--bp-accent)] focus:outline-none"
+                className="w-full min-w-0 rounded-lg border border-[var(--bp-border)] bg-[var(--bp-bg)] px-3 py-2 text-center text-sm tabular-nums text-[#F4F8FF] focus:border-[var(--bp-accent)] focus:outline-none"
               />
-              <span className="text-xs font-medium text-[#8FA9CE]">min</span>
+              <span className="text-xs font-medium text-[var(--bp-muted)]">min</span>
               <input
                 type="number"
                 min={0}
@@ -480,9 +480,9 @@ export function TimerPage({
                 value={customSeconds}
                 onChange={(e) => setCustomSeconds(e.target.value)}
                 aria-label="Custom seconds"
-                className="w-full min-w-0 rounded-lg border border-[var(--bp-border)] bg-[#030816] px-3 py-2 text-center text-sm tabular-nums text-[#F4F8FF] focus:border-[var(--bp-accent)] focus:outline-none"
+                className="w-full min-w-0 rounded-lg border border-[var(--bp-border)] bg-[var(--bp-bg)] px-3 py-2 text-center text-sm tabular-nums text-[#F4F8FF] focus:border-[var(--bp-accent)] focus:outline-none"
               />
-              <span className="text-xs font-medium text-[#8FA9CE]">sec</span>
+              <span className="text-xs font-medium text-[var(--bp-muted)]">sec</span>
               <button
                 type="submit"
                 className="bm-btn-secondary min-h-[38px] shrink-0 whitespace-nowrap rounded-lg px-4 text-xs font-semibold"
@@ -498,9 +498,9 @@ export function TimerPage({
           {/* Round / Set Tracker */}
           <section className="bp-card rounded-2xl border p-5" aria-label="Set and round counter">
             <h2 className="text-base font-semibold text-[#F4F8FF]">Round counter</h2>
-            <p className="mt-0.5 text-xs text-[#8FA9CE]">Track sets or work intervals easily</p>
+            <p className="mt-0.5 text-xs text-[var(--bp-muted)]">Track sets or work intervals easily</p>
 
-            <div className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-[var(--bp-border)]/70 bg-[#030816]/80 p-3">
+            <div className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-[var(--bp-border)]/70 bg-[var(--bp-bg)]/80 p-3">
               <button
                 type="button"
                 onClick={() => setRound((r) => Math.max(1, r - 1))}
@@ -510,7 +510,7 @@ export function TimerPage({
                 <Minus className="h-4 w-4" aria-hidden="true" />
               </button>
               <div className="text-center">
-                <span className="block text-[11px] font-medium text-[#8FA9CE]">Current round</span>
+                <span className="block text-[11px] font-medium text-[var(--bp-muted)]">Current round</span>
                 <span className="text-3xl font-extrabold tabular-nums text-[var(--bp-accent)]">{round}</span>
               </div>
               <button
@@ -524,12 +524,12 @@ export function TimerPage({
             </div>
 
             <div className="mt-3 flex items-center justify-between gap-3">
-              <label className="flex cursor-pointer items-center gap-2 text-xs text-[#8FA9CE]">
+              <label className="flex cursor-pointer items-center gap-2 text-xs text-[var(--bp-muted)]">
                 <input
                   type="checkbox"
                   checked={autoAdvanceRound}
                   onChange={(e) => setAutoAdvanceRound(e.target.checked)}
-                  className="h-4 w-4 accent-[#00A8FF]"
+                  className="h-4 w-4 accent-[var(--bp-accent)]"
                 />
                 <span>Auto-advance when timer ends</span>
               </label>
@@ -544,13 +544,13 @@ export function TimerPage({
 
             <div className="mt-4 grid grid-cols-2 gap-3 border-t border-[var(--bp-border)]/50 pt-4 text-xs">
               <div>
-                <span className="block text-[#8FA9CE]">Completed today</span>
+                <span className="block text-[var(--bp-muted)]">Completed today</span>
                 <span className="mt-0.5 block text-lg font-bold tabular-nums text-[#F4F8FF]">
                   {completedTodayCount}
                 </span>
               </div>
               <div>
-                <span className="block text-[#8FA9CE]">Total timed today</span>
+                <span className="block text-[var(--bp-muted)]">Total timed today</span>
                 <span className="mt-0.5 block text-lg font-bold tabular-nums text-[#22C55E]">
                   {formatTimerSeconds(totalSecondsToday)}
                 </span>
@@ -567,7 +567,7 @@ export function TimerPage({
                   type="button"
                   onClick={onClearHistory}
                   aria-label="Clear timer history"
-                  className="inline-flex items-center gap-1 text-xs font-medium text-[#8FA9CE] hover:text-red-300"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-[var(--bp-muted)] hover:text-red-300"
                 >
                   <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Clear</span>
@@ -576,9 +576,9 @@ export function TimerPage({
             </div>
 
             {history.length === 0 ? (
-              <div className="mt-4 rounded-xl border border-dashed border-[#1E4585] bg-[#030816]/60 px-4 py-6 text-center">
+              <div className="mt-4 rounded-xl border border-dashed border-[var(--bp-border)] bg-[var(--bp-bg)]/60 px-4 py-6 text-center">
                 <Clock className="mx-auto h-6 w-6 text-[var(--bp-accent)]/65" aria-hidden="true" />
-                <p className="mt-2 text-xs text-[#8FA9CE]">
+                <p className="mt-2 text-xs text-[var(--bp-muted)]">
                   Completed rests and breaks will be logged here automatically.
                 </p>
               </div>
@@ -595,7 +595,7 @@ export function TimerPage({
                     <li key={item.id} className="flex items-center justify-between gap-2 py-2.5 text-xs">
                       <div>
                         <span className="font-semibold text-[#F4F8FF]">{label}</span>
-                        <span className="ml-2 text-[#8FA9CE]">{formatTimeOfDay(item.completedAt)}</span>
+                        <span className="ml-2 text-[var(--bp-muted)]">{formatTimeOfDay(item.completedAt)}</span>
                       </div>
                       <div className="flex shrink-0 items-center gap-2">
                         <span className="font-semibold tabular-nums text-[var(--bp-accent)]">

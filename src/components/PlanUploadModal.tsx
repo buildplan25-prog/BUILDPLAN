@@ -92,15 +92,15 @@ export function PlanUploadModal({
       onClick={onClose}
     >
       <div
-        className="bm-drawer-panel flex max-h-[90vh] w-full max-w-xl flex-col rounded-2xl border border-[#222D3C] bg-[#141B24]"
+        className="bm-drawer-panel flex max-h-[90vh] w-full max-w-xl flex-col rounded-2xl border border-[var(--bp-border-soft)] bg-[var(--bp-surface)]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-[#222D3C] px-6 py-5">
+        <div className="flex items-start justify-between gap-4 border-b border-[var(--bp-border-soft)] px-6 py-5">
           <div>
             <h2 id="upload-plan-title" className="text-lg font-bold text-[#F2F6FA]">
               Upload a workout plan
             </h2>
-            <p className="mt-1 text-xs text-[#93A4B8]">
+            <p className="mt-1 text-xs text-[var(--bp-muted)]">
               Import a planned routine from a coach, friend, or your own notes (.json, .csv, .txt, .md · max 256 KB).
             </p>
           </div>
@@ -108,7 +108,7 @@ export function PlanUploadModal({
             type="button"
             onClick={onClose}
             aria-label="Close upload dialog"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#93A4B8] hover:bg-[#1A2330] hover:text-[#F2F6FA]"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[var(--bp-muted)] hover:bg-[#1A2330] hover:text-[#F2F6FA]"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -116,12 +116,12 @@ export function PlanUploadModal({
 
         <div className="flex-1 space-y-4 overflow-y-auto px-6 py-5">
           {/* File Drop / Pick Area */}
-          <div className="rounded-xl border border-dashed border-[#33445B] bg-[#0B0F14]/70 p-6 text-center">
-            <Upload className="mx-auto h-7 w-7 text-[#7CC4F5]" aria-hidden="true" />
+          <div className="rounded-xl border border-dashed border-[var(--bp-border-soft)] bg-[var(--bp-bg)]/70 p-6 text-center">
+            <Upload className="mx-auto h-7 w-7 text-[var(--bp-accent)]" aria-hidden="true" />
             <p className="mt-2 text-sm font-medium text-[#F2F6FA]">
               Select a workout plan file from your PC or phone
             </p>
-            <p className="mt-1 text-xs text-[#93A4B8]">
+            <p className="mt-1 text-xs text-[var(--bp-muted)]">
               Supports weekly schedules (Monday–Sunday) or dated entries (YYYY-MM-DD).
             </p>
             <input
@@ -185,7 +185,7 @@ export function PlanUploadModal({
 
               {parsed.days.length > 0 && (
                 <div>
-                  <label htmlFor="plan-name-input" className="block text-xs font-medium text-[#93A4B8]">
+                  <label htmlFor="plan-name-input" className="block text-xs font-medium text-[var(--bp-muted)]">
                     Plan name
                   </label>
                   <input
@@ -194,29 +194,29 @@ export function PlanUploadModal({
                     maxLength={100}
                     value={planNameOverride}
                     onChange={(e) => setPlanNameOverride(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-[#2A384B] bg-[#0B0F14] px-3 py-2 text-sm text-[#F2F6FA] focus:border-[#7CC4F5] focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-[var(--bp-border-soft)] bg-[var(--bp-bg)] px-3 py-2 text-sm text-[#F2F6FA] focus:border-[var(--bp-accent)] focus:outline-none"
                   />
                 </div>
               )}
 
               <ul className="max-h-44 space-y-2 overflow-y-auto pr-1 text-xs">
                 {parsed.days.map((day) => (
-                  <li key={day.weekdayIndex} className="rounded-lg border border-[#222D3C] bg-[#0B0F14]/70 px-3 py-2">
+                  <li key={day.weekdayIndex} className="rounded-lg border border-[var(--bp-border-soft)] bg-[var(--bp-bg)]/70 px-3 py-2">
                     <div className="flex items-baseline justify-between gap-2">
-                      <span className="font-semibold text-[#7CC4F5]">{day.dayName}</span>
+                      <span className="font-semibold text-[var(--bp-accent)]">{day.dayName}</span>
                       <span className="font-medium text-[#F2F6FA]">{day.title}</span>
                     </div>
                     {day.exercises.length > 0 && (
-                      <p className="mt-1 text-[#93A4B8]">
+                      <p className="mt-1 text-[var(--bp-muted)]">
                         {day.exercises.map((ex) => `${ex.name}${ex.setsReps ? ` ${ex.setsReps}` : ''}`).join(' · ')}
                       </p>
                     )}
                   </li>
                 ))}
                 {parsed.datedEntries.slice(0, 10).map((entry, idx) => (
-                  <li key={`${entry.date}-${idx}`} className="rounded-lg border border-[#222D3C] bg-[#0B0F14]/70 px-3 py-2">
+                  <li key={`${entry.date}-${idx}`} className="rounded-lg border border-[var(--bp-border-soft)] bg-[var(--bp-bg)]/70 px-3 py-2">
                     <div className="flex items-baseline justify-between gap-2">
-                      <span className="font-semibold tabular-nums text-[#7CC4F5]">{entry.date}</span>
+                      <span className="font-semibold tabular-nums text-[var(--bp-accent)]">{entry.date}</span>
                       <span className="font-medium text-[#F2F6FA]">{entry.title}</span>
                     </div>
                   </li>
@@ -226,7 +226,7 @@ export function PlanUploadModal({
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5 border-t border-[#222D3C] px-6 py-4">
+        <div className="flex flex-wrap items-center gap-2.5 border-t border-[var(--bp-border-soft)] px-6 py-4">
           {hasParsedContent ? (
             <>
               <button
