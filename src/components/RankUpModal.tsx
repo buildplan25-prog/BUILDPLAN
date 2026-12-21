@@ -41,14 +41,14 @@ export function RankUpModal({
       onClick={onClose}
     >
       <div
-        className="bp-card bp-rankup-modal relative w-full max-w-md overflow-hidden rounded-3xl border border-[#38BDF8]/60 p-6 text-center shadow-[0_0_60px_rgba(0,140,255,0.4)] sm:p-8"
+        className="bp-card bp-rankup-modal relative w-full max-w-md overflow-hidden rounded-3xl border border-[var(--bp-accent)]/60 p-6 text-center shadow-[0_0_60px_rgba(0,140,255,0.4)] sm:p-8"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           onClick={onClose}
           aria-label="Close celebration modal"
-          className="absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#8FA9CE] transition-colors hover:bg-[#0E2247] hover:text-[#F4F8FF]"
+          className="absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#8FA9CE] transition-colors hover:bg-[var(--bp-surface-hover)] hover:text-[#F4F8FF]"
         >
           <X className="h-5 w-5" aria-hidden="true" />
         </button>
@@ -61,7 +61,7 @@ export function RankUpModal({
         <div className="relative mx-auto my-5 flex h-28 w-28 items-center justify-center">
           <span
             aria-hidden="true"
-            className="bp-rankup-ring absolute inset-0 rounded-full border-2 border-[#38BDF8]/60"
+            className="bp-rankup-ring absolute inset-0 rounded-full border-2 border-[var(--bp-accent)]/60"
           />
           <span
             aria-hidden="true"
@@ -101,7 +101,7 @@ export function RankUpModal({
             title="Play sound"
             className="bm-btn-secondary inline-flex min-h-[46px] shrink-0 items-center justify-center gap-1.5 rounded-xl px-4 text-xs font-semibold"
           >
-            <Volume2 className="h-4 w-4 text-[#38BDF8]" aria-hidden="true" />
+            <Volume2 className="h-4 w-4 text-[var(--bp-accent)]" aria-hidden="true" />
             <span>Play sound</span>
           </button>
           <button

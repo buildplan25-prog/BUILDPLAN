@@ -31,7 +31,7 @@ export function InstallGuideModal({ isIOS, onClose }: InstallGuideModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Close install instructions"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#8FA9CE] transition-colors hover:bg-[#0E2247] hover:text-[#F4F8FF]"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#8FA9CE] transition-colors hover:bg-[var(--bp-surface-hover)] hover:text-[#F4F8FF]"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -40,7 +40,7 @@ export function InstallGuideModal({ isIOS, onClose }: InstallGuideModalProps) {
         {isIOS ? (
           <ol className="mt-5 space-y-3 text-sm text-[#F4F8FF]">
             <li className="flex items-start gap-3">
-              <Share className="mt-0.5 h-4 w-4 shrink-0 text-[#38BDF8]" aria-hidden="true" />
+              <Share className="mt-0.5 h-4 w-4 shrink-0 text-[var(--bp-accent)]" aria-hidden="true" />
               <span>Tap the Share button in Safari&apos;s toolbar.</span>
             </li>
             <li className="flex items-start gap-3">
@@ -55,7 +55,7 @@ export function InstallGuideModal({ isIOS, onClose }: InstallGuideModalProps) {
         ) : (
           <ol className="mt-5 space-y-3 text-sm text-[#F4F8FF]">
             <li className="flex items-start gap-3">
-              <span className="mt-0.5 font-semibold tabular-nums text-[#38BDF8]">1.</span>
+              <span className="mt-0.5 font-semibold tabular-nums text-[var(--bp-accent)]">1.</span>
               <span>Open your browser&apos;s install icon in the address bar (Chrome, Edge, or Brave on PC/Android).</span>
             </li>
             <li className="flex items-start gap-3">

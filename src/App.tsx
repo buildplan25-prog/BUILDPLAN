@@ -14,6 +14,7 @@ import { PlanUploadModal } from './components/PlanUploadModal';
 import { RankUpModal } from './components/RankUpModal';
 import { NotificationsModal } from './components/NotificationsModal';
 import { NotificationLaunchPrompt } from './components/NotificationLaunchPrompt';
+import { useColorTheme } from './hooks/useColorTheme';
 import { AboutModal } from './components/AboutModal';
 import { TimerPage } from './pages/TimerPage';
 import { HabitsPage } from './pages/HabitsPage';
@@ -107,6 +108,7 @@ const ROUTE_TITLES: Record<AppRoute, string> = {
 };
 
 export default function App() {
+  const { theme, setTheme } = useColorTheme();
   const [store, setStore] = useState<BuildModeState>(() => loadState());
   const [activeRoute, setActiveRoute] = useState<AppRoute>(() =>
     typeof window !== 'undefined' ? parseAppRoute(window.location.pathname) : '/calendar',
@@ -434,7 +436,7 @@ export default function App() {
 
   // Publish verified signed-in user's public non-PII Leaderboard score (debounced, skips no-ops)
   useEffect(() => {
-    if (!canCloudSync || !user || !isOnline) return;
+    if (!canCloudSync || !user || !isOnline || leaderboardMetrics.totalPoints <= 0) return;
     const displayName = (activeDisplayName || 'Athlete').trim().slice(0, 80);
     const avatar = activeAvatarUrl || '';
     const key = [
@@ -921,6 +923,7 @@ export default function App() {
 
   const launchPrompt = (
     <NotificationLaunchPrompt
+      userId={authReady ? user?.uid ?? null : null}
       onEnable={() => {
         setStore((prev) => ({
           ...prev,
@@ -956,12 +959,15 @@ export default function App() {
       {launchPrompt}
       <ConfettiCanvas trigger={confettiTrigger} />
       <Header
+        theme={theme}
+        onThemeChange={setTheme}
         activeRoute={activeRoute}
         onNavigate={navigateTo}
         userDisplayName={activeDisplayName}
         userEmail={user?.email ?? null}
         avatarDataUrl={activeAvatarUrl}
         isSignedIn={Boolean(user)}
+        showLeaderboard={Boolean(user && leaderboardMetrics.totalPoints > 0)}
         notificationsEnabled={notificationSettings.enabled}
         onOpenProfile={() => {
           setIsFirstTimeOnboarding(false);
@@ -1033,7 +1039,7 @@ export default function App() {
                       setShowProfileModal(true);
                     }}
                     aria-label="Edit profile and photo"
-                    className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#38BDF8]/65 bg-[#040F26] shadow-[0_0_12px_rgba(0,136,255,0.28)] transition-transform hover:scale-105"
+                    className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[var(--bp-accent)]/65 bg-[#040F26] shadow-[0_0_12px_rgba(0,136,255,0.28)] transition-transform hover:scale-105"
                   >
                     {activeAvatarUrl ? (
                       <img
@@ -1044,7 +1050,7 @@ export default function App() {
                         className="h-full w-full object-cover"
                       />
                     ) : (
-                      <UserIcon className="h-5 w-5 text-[#67E8F9]" aria-hidden="true" />
+                      <UserIcon className="h-5 w-5 text-[var(--bp-accent-light)]" aria-hidden="true" />
                     )}
                   </button>
                   <div className="min-w-0">
@@ -1054,7 +1060,7 @@ export default function App() {
                     </p>
                     {store.profile && (
                       <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-[#8FA9CE]">
-                        <span className="text-[#38BDF8]">
+                        <span className="text-[var(--bp-accent)]">
                           {(store.profile.goals && store.profile.goals.length > 0
                             ? store.profile.goals
                             : [store.profile.goal]
@@ -1092,7 +1098,7 @@ export default function App() {
                     onClick={() => setShowUploadModal(true)}
                     className="bm-btn-secondary inline-flex min-h-[36px] items-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-xs font-semibold"
                   >
-                    <Upload className="h-3.5 w-3.5 text-[#38BDF8]" aria-hidden="true" />
+                    <Upload className="h-3.5 w-3.5 text-[var(--bp-accent)]" aria-hidden="true" />
                     <span>Upload plan</span>
                   </button>
                   <button
@@ -1103,7 +1109,7 @@ export default function App() {
                     }}
                     className="bm-btn-secondary inline-flex min-h-[36px] items-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-xs font-semibold"
                   >
-                    <UserIcon className="h-3.5 w-3.5 text-[#00C6FF]" aria-hidden="true" />
+                    <UserIcon className="h-3.5 w-3.5 text-[var(--bp-accent)]" aria-hidden="true" />
                     <span>Edit profile</span>
                   </button>
                 </div>
@@ -1205,7 +1211,7 @@ export default function App() {
         )}
       </main>
 
-      <footer className="mt-10 border-t border-[#1A3A70]/60 py-6">
+      <footer className="mt-10 border-t border-[var(--bp-border)]/60 py-6">
         <div className="mx-auto flex max-w-[1360px] flex-col items-start justify-between gap-2 px-4 text-xs text-[#8FA9CE] sm:flex-row sm:items-center sm:px-6 lg:px-8">
           <p className="flex flex-wrap items-center gap-x-2">
             <span>BUILDPLAN · Plan Smart. Build Stronger.</span>
@@ -1215,7 +1221,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setShowAboutModal(true)}
-              className="font-semibold text-[#38BDF8] hover:underline"
+              className="font-semibold text-[var(--bp-accent)] hover:underline"
             >
               About
             </button>

@@ -32,13 +32,13 @@ export function AboutModal({ onClose }: AboutModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Close about dialog"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#8FA9CE] hover:bg-[#0E2247] hover:text-[#F4F8FF]"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#8FA9CE] hover:bg-[var(--bp-surface-hover)] hover:text-[#F4F8FF]"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
 
-        <p className="mt-4 text-sm font-semibold text-[#67E8F9]">
+        <p className="mt-4 text-sm font-semibold text-[var(--bp-accent-light)]">
           Plan Smart. Build Stronger.
         </p>
         <p className="mt-2 text-xs leading-relaxed text-[#B8CAE4]">
@@ -51,7 +51,7 @@ export function AboutModal({ onClose }: AboutModalProps) {
             <span>+20 pts per completed workout day, +5 pts per weekly challenge task, and +10 bonus pts for each rank unlocked.</span>
           </li>
           <li className="flex items-start gap-2.5">
-            <Smartphone className="mt-0.5 h-4 w-4 shrink-0 text-[#38BDF8]" aria-hidden="true" />
+            <Smartphone className="mt-0.5 h-4 w-4 shrink-0 text-[var(--bp-accent)]" aria-hidden="true" />
             <span>Install directly from your browser on Windows PC, Android, iPhone, and iPad for standalone offline access. Native app store packages are not published separately yet.</span>
           </li>
           <li className="flex items-start gap-2.5">

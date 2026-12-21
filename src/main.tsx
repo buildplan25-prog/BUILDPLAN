@@ -1,6 +1,7 @@
 import { createRoot } from 'react-dom/client';
 import { registerSW } from 'virtual:pwa-register';
 import { FirebaseErrorBoundary } from './components/FirebaseErrorBoundary';
+import './hooks/usePWAInstall';
 import './index.css';
 
 if (import.meta.env.PROD) {

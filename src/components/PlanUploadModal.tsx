@@ -147,7 +147,7 @@ export function PlanUploadModal({
             <button
               type="button"
               onClick={() => triggerDownload(buildSamplePlanJson(), 'buildplan-sample-plan.json')}
-              className="inline-flex items-center gap-1.5 font-medium text-[#38BDF8] hover:underline"
+              className="inline-flex items-center gap-1.5 font-medium text-[var(--bp-accent)] hover:underline"
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
               Download sample template (.json)

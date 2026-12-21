@@ -23,8 +23,8 @@ interface RoutinePageProps {
 }
 
 const CATEGORY_OPTIONS: Array<{ id: RoutineCategory; label: string; colorClass: string }> = [
-  { id: 'morning', label: 'Morning', colorClass: 'text-[#67E8F9]' },
-  { id: 'workout', label: 'Workout', colorClass: 'text-[#38BDF8]' },
+  { id: 'morning', label: 'Morning', colorClass: 'text-[var(--bp-accent-light)]' },
+  { id: 'workout', label: 'Workout', colorClass: 'text-[var(--bp-accent)]' },
   { id: 'work', label: 'Focus', colorClass: 'text-[#C4B5FD]' },
   { id: 'recovery', label: 'Recovery', colorClass: 'text-[#22C55E]' },
   { id: 'evening', label: 'Evening', colorClass: 'text-[#FDE047]' },
@@ -179,7 +179,7 @@ export function RoutinePage({
             onClick={handleResetChecks}
             className="bm-btn-secondary inline-flex min-h-[38px] items-center gap-1.5 rounded-lg px-3.5 text-xs font-semibold"
           >
-            <RotateCcw className="h-3.5 w-3.5 text-[#38BDF8]" aria-hidden="true" />
+            <RotateCcw className="h-3.5 w-3.5 text-[var(--bp-accent)]" aria-hidden="true" />
             <span>Reset day checks</span>
           </button>
         )}
@@ -200,7 +200,7 @@ export function RoutinePage({
               {completedCount}/{sortedTasks.length} tasks done
             </p>
           </div>
-          <span className="text-2xl font-extrabold tabular-nums text-[#38BDF8]">
+          <span className="text-2xl font-extrabold tabular-nums text-[var(--bp-accent)]">
             {progressPct}%
           </span>
         </div>
@@ -242,11 +242,11 @@ export function RoutinePage({
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
         {/* Daily Schedule Timeline */}
         <section className="bp-card rounded-2xl border p-5" aria-label="Scheduled daily tasks">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1A3A70]/60 pb-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--bp-border)]/60 pb-4">
             <div
               role="group"
               aria-label="Filter routine tasks by status"
-              className="inline-flex rounded-lg border border-[#1A3A70] bg-[#030816] p-1"
+              className="inline-flex rounded-lg border border-[var(--bp-border)] bg-[#030816] p-1"
             >
               {(['all', 'todo', 'done'] as const).map((status) => (
                 <button
@@ -256,7 +256,7 @@ export function RoutinePage({
                   aria-pressed={statusFilter === status}
                   className={`rounded-md px-3 py-1 text-xs font-semibold capitalize transition-colors ${
                     statusFilter === status
-                      ? 'bg-[#0072FF] text-[#F4F8FF]'
+                      ? 'bg-[var(--bp-strong)] text-[#F4F8FF]'
                       : 'text-[#8FA9CE] hover:text-[#F4F8FF]'
                   }`}
                 >
@@ -269,7 +269,7 @@ export function RoutinePage({
               aria-label="Filter by category"
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value as 'all' | RoutineCategory)}
-              className="rounded-lg border border-[#1A3A70] bg-[#030816] px-3 py-1.5 text-xs font-medium text-[#F4F8FF] focus:border-[#38BDF8] focus:outline-none"
+              className="min-h-[44px] min-w-[160px] max-w-full cursor-pointer rounded-lg border border-[var(--bp-border)] bg-[#030816] px-3 py-2 text-sm font-semibold text-[#F4F8FF] focus:border-[var(--bp-accent)] focus:outline-none"
             >
               <option value="all">All categories</option>
               {CATEGORY_OPTIONS.map((c) => (
@@ -282,7 +282,7 @@ export function RoutinePage({
 
           {sortedTasks.length === 0 ? (
             <div className="mt-5 rounded-2xl border border-dashed border-[#1E4585] bg-[#030816]/60 px-5 py-10 text-center">
-              <Clock className="mx-auto h-9 w-9 text-[#38BDF8]/70" aria-hidden="true" />
+              <Clock className="mx-auto h-9 w-9 text-[var(--bp-accent)]/70" aria-hidden="true" />
               <h2 className="mt-3 text-base font-semibold text-[#F4F8FF]">
                 Your daily schedule is empty
               </h2>
@@ -294,7 +294,7 @@ export function RoutinePage({
                 onClick={handleLoadStarter}
                 className="bm-btn-secondary mt-5 inline-flex min-h-[40px] items-center gap-2 rounded-lg px-4 text-xs font-semibold"
               >
-                <Sparkles className="h-3.5 w-3.5 text-[#38BDF8]" aria-hidden="true" />
+                <Sparkles className="h-3.5 w-3.5 text-[var(--bp-accent)]" aria-hidden="true" />
                 <span>Add balanced starter schedule</span>
               </button>
             </div>
@@ -303,7 +303,7 @@ export function RoutinePage({
               No tasks match the current filters.
             </p>
           ) : (
-            <ul className="mt-4 divide-y divide-[#1A3A70]/50">
+            <ul className="mt-4 divide-y divide-[var(--bp-border)]/50">
               {filteredTasks.map((task) => {
                 const cat = CATEGORY_OPTIONS.find((c) => c.id === task.category);
                 return (
@@ -316,14 +316,14 @@ export function RoutinePage({
                       className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors ${
                         task.completed
                           ? 'border-[#22C55E] bg-[#22C55E] text-[#030816]'
-                          : 'border-[#265094] bg-[#030816] hover:border-[#38BDF8]'
+                          : 'border-[#265094] bg-[#030816] hover:border-[var(--bp-accent)]'
                       }`}
                     >
                       {task.completed && <Check className="h-3.5 w-3.5 stroke-[3]" aria-hidden="true" />}
                     </button>
 
                     <div className="w-[74px] shrink-0 pt-0.5">
-                      <span className="text-xs font-bold tabular-nums text-[#67E8F9]">
+                      <span className="text-xs font-bold tabular-nums text-[var(--bp-accent-light)]">
                         {formatClockTime(task.time)}
                       </span>
                       {task.durationMin && (
@@ -357,7 +357,7 @@ export function RoutinePage({
                         type="button"
                         onClick={() => handleStartEdit(task)}
                         aria-label={`Edit task ${task.title}`}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#8FA9CE] hover:bg-[#0E2247] hover:text-[#F4F8FF]"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#8FA9CE] hover:bg-[var(--bp-surface-hover)] hover:text-[#F4F8FF]"
                       >
                         <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
@@ -394,7 +394,7 @@ export function RoutinePage({
                     type="time"
                     value={time}
                     onChange={(e) => setTime(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-[#1A3A70] bg-[#030816] px-3 py-2 text-sm tabular-nums text-[#F4F8FF] focus:border-[#38BDF8] focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-[var(--bp-border)] bg-[#030816] px-3 py-2 text-sm tabular-nums text-[#F4F8FF] focus:border-[var(--bp-accent)] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -409,7 +409,7 @@ export function RoutinePage({
                     value={durationMin}
                     onChange={(e) => setDurationMin(e.target.value)}
                     placeholder="30"
-                    className="mt-1 w-full rounded-lg border border-[#1A3A70] bg-[#030816] px-3 py-2 text-sm tabular-nums text-[#F4F8FF] focus:border-[#38BDF8] focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-[var(--bp-border)] bg-[#030816] px-3 py-2 text-sm tabular-nums text-[#F4F8FF] focus:border-[var(--bp-accent)] focus:outline-none"
                   />
                 </div>
               </div>
@@ -425,7 +425,7 @@ export function RoutinePage({
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="e.g. Morning run or study session"
-                  className="mt-1 w-full rounded-lg border border-[#1A3A70] bg-[#030816] px-3 py-2 text-sm text-[#F4F8FF] placeholder:text-[#8FA9CE]/60 focus:border-[#38BDF8] focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-[var(--bp-border)] bg-[#030816] px-3 py-2 text-sm text-[#F4F8FF] placeholder:text-[#8FA9CE]/60 focus:border-[var(--bp-accent)] focus:outline-none"
                 />
               </div>
 
@@ -437,7 +437,7 @@ export function RoutinePage({
                   id="rt-cat"
                   value={category}
                   onChange={(e) => setCategory(e.target.value as RoutineCategory)}
-                  className="mt-1 w-full rounded-lg border border-[#1A3A70] bg-[#030816] px-3 py-2 text-sm text-[#F4F8FF] focus:border-[#38BDF8] focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-[var(--bp-border)] bg-[#030816] px-3 py-2 text-sm text-[#F4F8FF] focus:border-[var(--bp-accent)] focus:outline-none"
                 >
                   {CATEGORY_OPTIONS.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -458,7 +458,7 @@ export function RoutinePage({
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Short reminder"
-                  className="mt-1 w-full rounded-lg border border-[#1A3A70] bg-[#030816] px-3 py-2 text-sm text-[#F4F8FF] placeholder:text-[#8FA9CE]/60 focus:border-[#38BDF8] focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-[var(--bp-border)] bg-[#030816] px-3 py-2 text-sm text-[#F4F8FF] placeholder:text-[#8FA9CE]/60 focus:border-[var(--bp-accent)] focus:outline-none"
                 />
               </div>
 

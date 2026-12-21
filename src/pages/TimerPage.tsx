@@ -15,7 +15,7 @@ import {
   Clock,
 } from 'lucide-react';
 import type { TimerMode, TimerSessionLog } from '../types/workout';
-import { formatTimerSeconds } from '../utils/calendar';
+import { formatDateKey, formatTimerSeconds } from '../utils/calendar';
 
 interface TimerPageProps {
   defaultSeconds: number;
@@ -48,7 +48,9 @@ function formatPreset(seconds: number): string {
 
 function formatTimeOfDay(iso: string): string {
   try {
-    return new Date(iso).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    return new Date(iso).toLocaleString(undefined, {
+      month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit',
+    });
   } catch {
     return '';
   }
@@ -69,6 +71,7 @@ export function TimerPage({
   const [customMinutes, setCustomMinutes] = useState<string>(String(Math.floor(safeDefault / 60)));
   const [customSeconds, setCustomSeconds] = useState<string>(String(safeDefault % 60));
   const [isRunning, setIsRunning] = useState(false);
+  const [runVersion, setRunVersion] = useState(0);
   const [isAlarmActive, setIsAlarmActive] = useState(false);
   const [alarmSecondsLeft, setAlarmSecondsLeft] = useState(0);
   const [soundEnabled, setSoundEnabled] = useState(true);
@@ -76,6 +79,8 @@ export function TimerPage({
   const [autoAdvanceRound, setAutoAdvanceRound] = useState(true);
 
   const soundRef = useRef(soundEnabled);
+  const remainingRef = useRef(remaining);
+  remainingRef.current = remaining;
   soundRef.current = soundEnabled;
   const modeRef = useRef(mode);
   modeRef.current = mode;
@@ -174,26 +179,32 @@ export function TimerPage({
     setCustomMinutes(String(Math.floor(clamped / 60)));
     setCustomSeconds(String(clamped % 60));
     setIsRunning(true);
+    setRunVersion((v) => v + 1);
   }, [externalTrigger]);
 
   useEffect(() => {
     if (!isRunning) return;
-    const interval = window.setInterval(() => {
-      setRemaining((prev) => {
-        if (prev <= 1) {
-          setIsRunning(false);
-          startFiveSecondAlarm();
-          onLogSessionRef.current(modeRef.current, durationRef.current);
-          if (autoAdvanceRef.current) {
-            setRound((r) => r + 1);
-          }
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-    return () => window.clearInterval(interval);
-  }, [isRunning]);
+    const endAt = Date.now() + remainingRef.current * 1000;
+    let finished = false;
+    const tick = () => {
+      if (finished) return;
+      const secondsLeft = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
+      setRemaining(secondsLeft);
+      if (secondsLeft > 0) return;
+      finished = true;
+      window.clearInterval(interval);
+      setIsRunning(false);
+      startFiveSecondAlarm();
+      onLogSessionRef.current(modeRef.current, durationRef.current);
+      if (autoAdvanceRef.current) setRound((r) => r + 1);
+    };
+    const interval = window.setInterval(tick, 200);
+    document.addEventListener('visibilitychange', tick);
+    return () => {
+      window.clearInterval(interval);
+      document.removeEventListener('visibilitychange', tick);
+    };
+  }, [isRunning, runVersion]);
 
   const applyDuration = (seconds: number, persistDefault = true) => {
     const clamped = Math.max(5, Math.min(3600, Math.round(seconds)));
@@ -243,15 +254,27 @@ export function TimerPage({
     setRemaining(duration);
   };
 
+  const replaySession = (item: TimerSessionLog) => {
+    const seconds = Math.max(5, Math.min(3600, Math.round(item.durationSeconds)));
+    stopAlarm();
+    setMode(item.mode);
+    setDuration(seconds);
+    setRemaining(seconds);
+    setCustomMinutes(String(Math.floor(seconds / 60)));
+    setCustomSeconds(String(seconds % 60));
+    setIsRunning(true);
+    setRunVersion((v) => v + 1);
+  };
+
   const radius = 84;
   const circumference = 2 * Math.PI * radius;
   const fraction = duration > 0 ? remaining / duration : 0;
   const dashOffset = circumference * (1 - fraction);
 
-  const todayPrefix = new Date().toISOString().slice(0, 10);
-  const completedTodayCount = history.filter((h) => h.completedAt.startsWith(todayPrefix)).length;
-  const totalSecondsToday = history
-    .filter((h) => h.completedAt.startsWith(todayPrefix))
+  const todayPrefix = formatDateKey(new Date());
+  const todayHistory = history.filter((h) => formatDateKey(new Date(h.completedAt)) === todayPrefix);
+  const completedTodayCount = todayHistory.length;
+  const totalSecondsToday = todayHistory
     .reduce((sum, item) => sum + item.durationSeconds, 0);
 
   return (
@@ -273,7 +296,7 @@ export function TimerPage({
         >
           {soundEnabled ? (
             <>
-              <Volume2 className="h-4 w-4 text-[#38BDF8]" aria-hidden="true" />
+              <Volume2 className="h-4 w-4 text-[var(--bp-accent)]" aria-hidden="true" />
               <span>Alarm sound on</span>
             </>
           ) : (
@@ -301,7 +324,7 @@ export function TimerPage({
           <div
             role="tablist"
             aria-label="Timer mode"
-            className="mx-auto grid max-w-lg grid-cols-3 gap-1.5 rounded-xl border border-[#1A3A70] bg-[#030816] p-1"
+            className="mx-auto grid max-w-lg grid-cols-3 gap-1.5 rounded-xl border border-[var(--bp-border)] bg-[#030816] p-1"
           >
             {MODE_CONFIG.map((cfg) => {
               const Icon = cfg.icon;
@@ -315,7 +338,7 @@ export function TimerPage({
                   onClick={() => handleSwitchMode(cfg.id)}
                   className={`inline-flex min-h-[42px] flex-col items-center justify-center gap-0.5 whitespace-nowrap rounded-lg px-1 py-1 text-[11px] font-semibold transition-all sm:min-h-[40px] sm:flex-row sm:gap-1.5 sm:px-2 sm:py-0 sm:text-sm ${
                     active
-                      ? 'bg-[#0072FF] text-[#F4F8FF] shadow-[0_0_16px_rgba(0,114,255,0.4)]'
+                      ? 'bg-[var(--bp-strong)] text-[#F4F8FF] shadow-[0_0_16px_rgba(0,114,255,0.4)]'
                       : 'text-[#8FA9CE] hover:text-[#F4F8FF]'
                   }`}
                 >
@@ -428,8 +451,8 @@ export function TimerPage({
                     aria-pressed={duration === secs}
                     className={`min-h-[38px] rounded-lg border text-xs font-semibold tabular-nums transition-colors ${
                       duration === secs
-                        ? 'border-[#38BDF8] bg-[#0072FF]/25 text-[#F4F8FF]'
-                        : 'border-[#1A3A70] bg-[#030816] text-[#8FA9CE] hover:border-[#38BDF8]/60 hover:text-[#F4F8FF]'
+                        ? 'border-[var(--bp-accent)] bg-[var(--bp-strong)]/25 text-[#F4F8FF]'
+                        : 'border-[var(--bp-border)] bg-[#030816] text-[#8FA9CE] hover:border-[var(--bp-accent)]/60 hover:text-[#F4F8FF]'
                     }`}
                   >
                     {formatPreset(secs)}
@@ -447,7 +470,7 @@ export function TimerPage({
                 value={customMinutes}
                 onChange={(e) => setCustomMinutes(e.target.value)}
                 aria-label="Custom minutes"
-                className="w-full min-w-0 rounded-lg border border-[#1A3A70] bg-[#030816] px-3 py-2 text-center text-sm tabular-nums text-[#F4F8FF] focus:border-[#38BDF8] focus:outline-none"
+                className="w-full min-w-0 rounded-lg border border-[var(--bp-border)] bg-[#030816] px-3 py-2 text-center text-sm tabular-nums text-[#F4F8FF] focus:border-[var(--bp-accent)] focus:outline-none"
               />
               <span className="text-xs font-medium text-[#8FA9CE]">min</span>
               <input
@@ -457,7 +480,7 @@ export function TimerPage({
                 value={customSeconds}
                 onChange={(e) => setCustomSeconds(e.target.value)}
                 aria-label="Custom seconds"
-                className="w-full min-w-0 rounded-lg border border-[#1A3A70] bg-[#030816] px-3 py-2 text-center text-sm tabular-nums text-[#F4F8FF] focus:border-[#38BDF8] focus:outline-none"
+                className="w-full min-w-0 rounded-lg border border-[var(--bp-border)] bg-[#030816] px-3 py-2 text-center text-sm tabular-nums text-[#F4F8FF] focus:border-[var(--bp-accent)] focus:outline-none"
               />
               <span className="text-xs font-medium text-[#8FA9CE]">sec</span>
               <button
@@ -477,7 +500,7 @@ export function TimerPage({
             <h2 className="text-base font-semibold text-[#F4F8FF]">Round counter</h2>
             <p className="mt-0.5 text-xs text-[#8FA9CE]">Track sets or work intervals easily</p>
 
-            <div className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-[#1A3A70]/70 bg-[#030816]/80 p-3">
+            <div className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-[var(--bp-border)]/70 bg-[#030816]/80 p-3">
               <button
                 type="button"
                 onClick={() => setRound((r) => Math.max(1, r - 1))}
@@ -488,7 +511,7 @@ export function TimerPage({
               </button>
               <div className="text-center">
                 <span className="block text-[11px] font-medium text-[#8FA9CE]">Current round</span>
-                <span className="text-3xl font-extrabold tabular-nums text-[#38BDF8]">{round}</span>
+                <span className="text-3xl font-extrabold tabular-nums text-[var(--bp-accent)]">{round}</span>
               </div>
               <button
                 type="button"
@@ -513,13 +536,13 @@ export function TimerPage({
               <button
                 type="button"
                 onClick={() => setRound(1)}
-                className="text-xs font-medium text-[#38BDF8] hover:underline"
+                className="text-xs font-medium text-[var(--bp-accent)] hover:underline"
               >
                 Reset
               </button>
             </div>
 
-            <div className="mt-4 grid grid-cols-2 gap-3 border-t border-[#1A3A70]/50 pt-4 text-xs">
+            <div className="mt-4 grid grid-cols-2 gap-3 border-t border-[var(--bp-border)]/50 pt-4 text-xs">
               <div>
                 <span className="block text-[#8FA9CE]">Completed today</span>
                 <span className="mt-0.5 block text-lg font-bold tabular-nums text-[#F4F8FF]">
@@ -554,14 +577,14 @@ export function TimerPage({
 
             {history.length === 0 ? (
               <div className="mt-4 rounded-xl border border-dashed border-[#1E4585] bg-[#030816]/60 px-4 py-6 text-center">
-                <Clock className="mx-auto h-6 w-6 text-[#38BDF8]/65" aria-hidden="true" />
+                <Clock className="mx-auto h-6 w-6 text-[var(--bp-accent)]/65" aria-hidden="true" />
                 <p className="mt-2 text-xs text-[#8FA9CE]">
                   Completed rests and breaks will be logged here automatically.
                 </p>
               </div>
             ) : (
-              <ul className="mt-3 max-h-64 divide-y divide-[#1A3A70]/50 overflow-y-auto pr-1 bp-scroll-touch">
-                {history.slice(0, 12).map((item) => {
+              <ul className="mt-3 max-h-64 divide-y divide-[var(--bp-border)]/50 overflow-y-auto pr-1 bp-scroll-touch">
+                {[...history].sort((a, b) => Date.parse(b.completedAt) - Date.parse(a.completedAt)).slice(0, 12).map((item) => {
                   const label =
                     item.mode === 'rest'
                       ? 'Rest Set'
@@ -574,9 +597,19 @@ export function TimerPage({
                         <span className="font-semibold text-[#F4F8FF]">{label}</span>
                         <span className="ml-2 text-[#8FA9CE]">{formatTimeOfDay(item.completedAt)}</span>
                       </div>
-                      <span className="font-semibold tabular-nums text-[#38BDF8]">
-                        {formatTimerSeconds(item.durationSeconds)}
-                      </span>
+                      <div className="flex shrink-0 items-center gap-2">
+                        <span className="font-semibold tabular-nums text-[var(--bp-accent)]">
+                          {formatTimerSeconds(item.durationSeconds)}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => replaySession(item)}
+                          aria-label={`Replay ${label} for ${formatTimerSeconds(item.durationSeconds)}`}
+                          className="bm-btn-secondary min-h-[40px] rounded-lg px-3 text-xs font-semibold"
+                        >
+                          Replay
+                        </button>
+                      </div>
                     </li>
                   );
                 })}

@@ -23,7 +23,6 @@ import {
 } from '../firebase/dataService';
 import { usePWAInstall } from '../hooks/usePWAInstall';
 import { BrandLogo } from './BrandLogo';
-import { InstallGuideModal } from './InstallGuideModal';
 
 const LAST_EMAIL_KEY = 'bp_last_email';
 
@@ -59,8 +58,8 @@ export function WelcomeScreen({
   returnLabel = 'Back to Calendar',
   initialMode = 'welcome',
 }: WelcomeScreenProps) {
-  const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
-  const [showInstallGuide, setShowInstallGuide] = useState(false);
+  const { isInstallable, isInstalled, isIOS, isAndroid, install } = usePWAInstall();
+  const [showInstallHint, setShowInstallHint] = useState(false);
   const [authTab, setAuthTab] = useState<'signin' | 'signup'>(
     initialMode === 'signup' ? 'signup' : 'signin',
   );
@@ -77,7 +76,7 @@ export function WelcomeScreen({
       await install();
       return;
     }
-    setShowInstallGuide(true);
+    if (isIOS || isAndroid) setShowInstallHint(true);
   };
 
   const handleOAuth = async (
@@ -185,19 +184,19 @@ export function WelcomeScreen({
             </div>
 
             <ul className="bm-welcome-stagger-3 grid gap-3 pt-1 text-sm text-[#F4F8FF]/92 sm:grid-cols-2">
-              <li className="flex items-start gap-2.5 rounded-xl border border-[#1A3A70]/60 bg-[#051129]/60 px-3.5 py-2.5 backdrop-blur-sm">
-                <Trophy className="mt-0.5 h-4 w-4 shrink-0 text-[#38BDF8]" aria-hidden="true" />
+              <li className="flex items-start gap-2.5 rounded-xl border border-[var(--bp-border)]/60 bg-[#051129]/60 px-3.5 py-2.5 backdrop-blur-sm">
+                <Trophy className="mt-0.5 h-4 w-4 shrink-0 text-[var(--bp-accent)]" aria-hidden="true" />
                 <span>Earn points &amp; level up every week.</span>
               </li>
-              <li className="flex items-start gap-2.5 rounded-xl border border-[#1A3A70]/60 bg-[#051129]/60 px-3.5 py-2.5 backdrop-blur-sm">
-                <Dumbbell className="mt-0.5 h-4 w-4 shrink-0 text-[#67E8F9]" aria-hidden="true" />
+              <li className="flex items-start gap-2.5 rounded-xl border border-[var(--bp-border)]/60 bg-[#051129]/60 px-3.5 py-2.5 backdrop-blur-sm">
+                <Dumbbell className="mt-0.5 h-4 w-4 shrink-0 text-[var(--bp-accent-light)]" aria-hidden="true" />
                 <span>Customize your workout routines.</span>
               </li>
-              <li className="flex items-start gap-2.5 rounded-xl border border-[#1A3A70]/60 bg-[#051129]/60 px-3.5 py-2.5 backdrop-blur-sm">
-                <Smartphone className="mt-0.5 h-4 w-4 shrink-0 text-[#00C6FF]" aria-hidden="true" />
+              <li className="flex items-start gap-2.5 rounded-xl border border-[var(--bp-border)]/60 bg-[#051129]/60 px-3.5 py-2.5 backdrop-blur-sm">
+                <Smartphone className="mt-0.5 h-4 w-4 shrink-0 text-[var(--bp-accent)]" aria-hidden="true" />
                 <span>Install BuildPlan as an app.</span>
               </li>
-              <li className="flex items-start gap-2.5 rounded-xl border border-[#1A3A70]/60 bg-[#051129]/60 px-3.5 py-2.5 backdrop-blur-sm">
+              <li className="flex items-start gap-2.5 rounded-xl border border-[var(--bp-border)]/60 bg-[#051129]/60 px-3.5 py-2.5 backdrop-blur-sm">
                 <BarChart3 className="mt-0.5 h-4 w-4 shrink-0 text-[#22C55E]" aria-hidden="true" />
                 <span>Track your progress and achievements.</span>
               </li>
@@ -220,17 +219,24 @@ export function WelcomeScreen({
                   <CheckCircle2 className="h-4 w-4 text-[#22C55E]" aria-hidden="true" />
                   <span>App installed</span>
                 </span>
-              ) : (
+              ) : (isInstallable || isIOS || isAndroid) && (
                 <button
                   type="button"
                   onClick={() => void handleInstallClick()}
                   className="bm-btn-secondary inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold"
                 >
-                  <Download className="h-4 w-4 text-[#67E8F9]" aria-hidden="true" />
+                  <Download className="h-4 w-4 text-[var(--bp-accent-light)]" aria-hidden="true" />
                   <span>Install app</span>
                 </button>
               )}
             </div>
+            {showInstallHint && (
+              <p role="status" className="mt-2 text-sm text-[#8FA9CE]">
+                {isAndroid
+                  ? 'Open the browser menu and choose Install app or Add to Home screen.'
+                  : 'In Safari, tap Share, then Add to Home Screen.'}
+              </p>
+            )}
           </div>
 
           {/* Auth Card */}
@@ -238,7 +244,7 @@ export function WelcomeScreen({
             <div
               role="tablist"
               aria-label="Account access"
-              className="grid grid-cols-2 rounded-lg border border-[#1A3A70] bg-[#030816]/85 p-1"
+              className="grid grid-cols-2 rounded-lg border border-[var(--bp-border)] bg-[#030816]/85 p-1"
             >
               <button
                 type="button"
@@ -284,7 +290,7 @@ export function WelcomeScreen({
                 className="bm-btn-secondary flex min-h-[44px] w-full items-center justify-center gap-3 rounded-lg px-4 text-sm font-semibold disabled:opacity-60"
               >
                 {busyProvider === 'google' ? (
-                  <Loader2 className="h-4 w-4 shrink-0 animate-spin text-[#67E8F9]" aria-hidden="true" />
+                  <Loader2 className="h-4 w-4 shrink-0 animate-spin text-[var(--bp-accent-light)]" aria-hidden="true" />
                 ) : (
                   <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                     <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
@@ -380,7 +386,7 @@ export function WelcomeScreen({
                       type="button"
                       disabled={busyProvider !== null}
                       onClick={() => void handleForgotPassword()}
-                      className="text-xs font-semibold text-[#38BDF8] transition-colors hover:text-[#67E8F9] hover:underline disabled:opacity-50"
+                      className="text-xs font-semibold text-[var(--bp-accent)] transition-colors hover:text-[var(--bp-accent-light)] hover:underline disabled:opacity-50"
                     >
                       {busyProvider === 'reset' ? 'Sending…' : 'Forgot password?'}
                     </button>
@@ -394,7 +400,7 @@ export function WelcomeScreen({
                     autoComplete={authTab === 'signup' ? 'new-password' : 'current-password'}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="At least 6 characters"
-                    className="w-full rounded-lg border border-[#2A384B] bg-[#0B0F14] py-2.5 pl-3.5 pr-10 text-sm text-[#F2F6FA] placeholder:text-[#93A4B8]/60 transition-colors focus:border-[#38BDF8] focus:outline-none"
+                    className="w-full rounded-lg border border-[#2A384B] bg-[#0B0F14] py-2.5 pl-3.5 pr-10 text-sm text-[#F2F6FA] placeholder:text-[#93A4B8]/60 transition-colors focus:border-[var(--bp-accent)] focus:outline-none"
                   />
                   <button
                     type="button"
@@ -437,7 +443,7 @@ export function WelcomeScreen({
               </button>
             </form>
 
-            <div className="mt-5 border-t border-[#1A3A70]/70 pt-4">
+            <div className="mt-5 border-t border-[var(--bp-border)]/70 pt-4">
               <button
                 type="button"
                 onClick={onContinueOffline}
@@ -461,9 +467,6 @@ export function WelcomeScreen({
         </footer>
       </div>
 
-      {showInstallGuide && (
-        <InstallGuideModal isIOS={isIOS} onClose={() => setShowInstallGuide(false)} />
-      )}
     </div>
   );
 }

@@ -1,32 +1,31 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Bell } from 'lucide-react';
 import {
   getNotificationPermissionStatus,
   requestBrowserNotificationPermission,
 } from '../utils/notifications';
 
-const PROMPT_SEEN_KEY = 'bp_notification_launch_prompt_seen';
-
-function shouldShowLaunchPrompt(): boolean {
-  if (typeof window === 'undefined') return false;
-  const installed =
-    window.matchMedia('(display-mode: standalone)').matches ||
-    (window.navigator as Navigator & { standalone?: boolean }).standalone === true;
-  if (!installed || getNotificationPermissionStatus() !== 'default') return false;
+function shouldShowLaunchPrompt(userId: string | null): boolean {
+  if (typeof window === 'undefined' || !userId) return false;
+  if (getNotificationPermissionStatus() !== 'default') return false;
   try {
-    return window.localStorage.getItem(PROMPT_SEEN_KEY) !== 'true';
+    return window.localStorage.getItem(`bp_notification_prompt_seen_${userId}`) !== 'true';
   } catch {
     return true;
   }
 }
 
-export function NotificationLaunchPrompt({ onEnable }: { onEnable: () => void }) {
-  const [visible, setVisible] = useState(shouldShowLaunchPrompt);
+export function NotificationLaunchPrompt({ userId, onEnable }: { userId: string | null; onEnable: () => void }) {
+  const [visible, setVisible] = useState(false);
   const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    setVisible(shouldShowLaunchPrompt(userId));
+  }, [userId]);
 
   const dismiss = () => {
     try {
-      window.localStorage.setItem(PROMPT_SEEN_KEY, 'true');
+      if (userId) window.localStorage.setItem(`bp_notification_prompt_seen_${userId}`, 'true');
     } catch {
       // The prompt can still be dismissed for this session.
     }
@@ -51,7 +50,7 @@ export function NotificationLaunchPrompt({ onEnable }: { onEnable: () => void })
       aria-labelledby="notification-launch-title"
     >
       <div className="bp-card bp-modal-panel w-full max-w-sm rounded-2xl border p-6">
-        <Bell className="mb-3 h-6 w-6 text-[#38BDF8]" aria-hidden="true" />
+        <Bell className="mb-3 h-6 w-6 text-[var(--bp-accent)]" aria-hidden="true" />
         <h2 id="notification-launch-title" className="text-lg font-bold text-[#F4F8FF]">
           Allow notifications?
         </h2>

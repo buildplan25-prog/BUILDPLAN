@@ -66,7 +66,7 @@ export function RankCard({
               <h2 className="text-xl font-extrabold tracking-tight text-[#F4F8FF]">
                 {summary.rank.label}
               </h2>
-              <span className="text-sm font-bold tabular-nums text-[#38BDF8]">
+              <span className="text-sm font-bold tabular-nums text-[var(--bp-accent)]">
                 {summary.totalPoints} total pts
               </span>
             </div>
@@ -75,7 +75,7 @@ export function RankCard({
 
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#8FA9CE]">
           <span className="inline-flex items-center gap-1.5" title="20 pts per completed workout day">
-            <Dumbbell className="h-3.5 w-3.5 text-[#38BDF8]" aria-hidden="true" />
+            <Dumbbell className="h-3.5 w-3.5 text-[var(--bp-accent)]" aria-hidden="true" />
             <span>
               Days (+{POINTS_PER_COMPLETED_DAY}):{' '}
               <strong className="tabular-nums text-[#F4F8FF]">+{summary.completedDayPoints}</strong>
@@ -105,14 +105,14 @@ export function RankCard({
             {summary.nextRank ? (
               <>
                 <strong className="tabular-nums text-[#F4F8FF]">{summary.pointsToNext} pts</strong>{' '}
-                to <strong className="text-[#38BDF8]">{summary.nextRank.label}</strong>{' '}
+                to <strong className="text-[var(--bp-accent)]">{summary.nextRank.label}</strong>{' '}
                 <span className="tabular-nums text-[#8FA9CE]">({summary.nextRank.minPoints} pts)</span>
               </>
             ) : (
               <strong className="text-[#FEF08A]">Champion rank reached — maximum tier!</strong>
             )}
           </span>
-          <span className="font-semibold tabular-nums text-[#38BDF8]">
+          <span className="font-semibold tabular-nums text-[var(--bp-accent)]">
             {summary.progressPercent}%
           </span>
         </div>
@@ -164,7 +164,7 @@ export function RankCard({
                   isCurrent
                     ? RANK_STYLE_CLASS[tier.id]
                     : unlocked
-                      ? 'border-[#1A3A70] bg-[#0B224B]/60 text-[#F4F8FF]'
+                      ? 'border-[var(--bp-border)] bg-[#0B224B]/60 text-[#F4F8FF]'
                       : 'border-[#12264A] bg-[#030816]/60 text-[#6F89AE]'
                 }`}
               >
@@ -177,7 +177,7 @@ export function RankCard({
       </div>
 
       {/* Weekly Challenge Tasks (+5 pts each) */}
-      <div className="border-t border-[#1A3A70]/60 pt-4">
+      <div className="border-t border-[var(--bp-border)]/60 pt-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 className="flex items-center gap-2 text-sm font-bold text-[#F4F8FF]">
@@ -192,7 +192,7 @@ export function RankCard({
           <div
             role="group"
             aria-label="Challenge difficulty"
-            className="inline-flex rounded-lg border border-[#1A3A70] bg-[#030816]/85 p-0.5"
+            className="inline-flex rounded-lg border border-[var(--bp-border)] bg-[#030816]/85 p-0.5"
           >
             {DIFFICULTY_OPTIONS.map((opt) => (
               <button
@@ -202,7 +202,7 @@ export function RankCard({
                 onClick={() => onChangeDifficulty(opt.id)}
                 className={`rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                   challengeDifficulty === opt.id
-                    ? 'bg-[#0072FF] text-[#F4F8FF]'
+                    ? 'bg-[var(--bp-strong)] text-[#F4F8FF]'
                     : 'text-[#8FA9CE] hover:text-[#F4F8FF]'
                 }`}
               >
@@ -224,7 +224,7 @@ export function RankCard({
                 className={`group flex flex-col justify-between rounded-xl border p-3 text-left transition-all ${
                   ch.completed
                     ? 'border-[#22C55E]/55 bg-[#15803D]/20'
-                    : 'border-[#1A3A70]/70 bg-[#030816]/65 hover:border-[#38BDF8]/55 hover:bg-[#08152E]'
+                    : 'border-[var(--bp-border)]/70 bg-[#030816]/65 hover:border-[var(--bp-accent)]/55 hover:bg-[#08152E]'
                 }`}
               >
                 <div className="flex w-full items-start justify-between gap-2">
@@ -233,7 +233,7 @@ export function RankCard({
                       className={`mt-0.5 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded border ${
                         ch.completed
                           ? 'border-[#22C55E] bg-[#22C55E] text-[#03150A]'
-                          : 'border-[#38BDF8]/55 bg-[#08152E]'
+                          : 'border-[var(--bp-accent)]/55 bg-[#08152E]'
                       }`}
                     >
                       {ch.completed && <Check className="h-3 w-3 stroke-[3]" aria-hidden="true" />}
@@ -255,7 +255,7 @@ export function RankCard({
                     className={`shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-bold tabular-nums ${
                       ch.completed
                         ? 'bg-[#22C55E]/25 text-[#86EFAC]'
-                        : 'bg-[#0072FF]/25 text-[#7DD3FC]'
+                        : 'bg-[var(--bp-strong)]/25 text-[#7DD3FC]'
                     }`}
                   >
                     +{ch.points} pts

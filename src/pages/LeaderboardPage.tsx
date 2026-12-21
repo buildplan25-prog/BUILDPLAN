@@ -94,7 +94,8 @@ export function LeaderboardPage({
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const canViewGlobal = isSignedIn && isOnline;
+  const hasEarnedPoints = myMetrics.totalPoints > 0;
+  const canViewGlobal = isSignedIn && isOnline && hasEarnedPoints;
 
   const fetchStandings = useCallback(async () => {
     if (!canViewGlobal) return;
@@ -116,6 +117,7 @@ export function LeaderboardPage({
 
   const rankedEntries = useMemo(() => {
     const filtered = entries.filter((entry) => {
+      if (entry.totalPoints <= 0 || scoreForFilter(entry, filter) <= 0) return false;
       if (filter === 'weekly') return !entry.weekKey || entry.weekKey === myMetrics.weekKey;
       if (filter === 'monthly') return !entry.monthKey || entry.monthKey === myMetrics.monthKey;
       return true;
@@ -144,12 +146,29 @@ export function LeaderboardPage({
         ? myMetrics.monthlyPoints
         : myMetrics.totalPoints;
 
+  if (!hasEarnedPoints) {
+    return (
+      <section className="bp-card rounded-2xl border p-8 text-center">
+        <Trophy className="mx-auto h-9 w-9 text-[var(--bp-accent)]" aria-hidden="true" />
+        <h1 className="mt-3 text-lg font-bold text-[#F4F8FF]">Leaderboard</h1>
+        <p className="mt-2 text-sm text-[#8FA9CE]">
+          Earn your first points to unlock the leaderboard.
+        </p>
+        {!isSignedIn && (
+          <button type="button" onClick={onOpenSignIn} className="bm-btn-primary mt-4 rounded-lg px-4 py-2">
+            Sign in / Sign up
+          </button>
+        )}
+      </section>
+    );
+  }
+
   return (
     <div className="space-y-5">
       {/* Page Title & Filter Bar */}
       <section className="bm-animate-header bp-card flex flex-col gap-4 rounded-2xl border p-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3.5">
-          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#38BDF8]/55 bg-[#081C3E] text-[#67E8F9] shadow-[0_0_20px_rgba(0,136,255,0.28)]">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[var(--bp-accent)]/55 bg-[#081C3E] text-[var(--bp-accent-light)] shadow-[0_0_20px_rgba(0,136,255,0.28)]">
             <Crown className="h-6 w-6" aria-hidden="true" />
           </span>
           <div>
@@ -166,7 +185,7 @@ export function LeaderboardPage({
           <div
             role="tablist"
             aria-label="Leaderboard timeframe"
-            className="inline-flex shrink-0 flex-nowrap items-center rounded-xl border border-[#1A3A70] bg-[#030816]/90 p-1"
+            className="inline-flex shrink-0 flex-nowrap items-center rounded-xl border border-[var(--bp-border)] bg-[#030816]/90 p-1"
           >
             {FILTER_OPTIONS.map((opt) => (
               <button
@@ -195,7 +214,7 @@ export function LeaderboardPage({
               className="bm-btn-secondary inline-flex min-h-[38px] items-center gap-1.5 rounded-xl px-3.5 text-xs font-semibold disabled:opacity-60"
             >
               <RefreshCw
-                className={`h-3.5 w-3.5 text-[#38BDF8] ${loading ? 'animate-spin' : ''}`}
+                className={`h-3.5 w-3.5 text-[var(--bp-accent)] ${loading ? 'animate-spin' : ''}`}
                 aria-hidden="true"
               />
               <span>Refresh</span>
@@ -211,7 +230,7 @@ export function LeaderboardPage({
       >
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-center gap-3.5">
-            <div className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-[#38BDF8]/80 bg-[#040F26] shadow-[0_0_20px_rgba(56,189,248,0.35)]">
+            <div className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-[var(--bp-accent)]/80 bg-[#040F26] shadow-[0_0_20px_rgba(56,189,248,0.35)]">
               {myAvatarUrl ? (
                 <img
                   src={myAvatarUrl}
@@ -221,12 +240,12 @@ export function LeaderboardPage({
                   className="h-full w-full object-cover"
                 />
               ) : (
-                <UserIcon className="h-6 w-6 text-[#67E8F9]" aria-hidden="true" />
+                <UserIcon className="h-6 w-6 text-[var(--bp-accent-light)]" aria-hidden="true" />
               )}
             </div>
 
             <div className="min-w-0">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-[#67E8F9]">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--bp-accent-light)]">
                 My Position · {FILTER_OPTIONS.find((f) => f.id === filter)?.label}
               </p>
               <div className="mt-0.5 flex flex-wrap items-center gap-2">
@@ -241,26 +260,26 @@ export function LeaderboardPage({
           </div>
 
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <div className="rounded-xl border border-[#38BDF8]/35 bg-[#030816]/75 px-3.5 py-2.5">
+            <div className="rounded-xl border border-[var(--bp-accent)]/35 bg-[#030816]/75 px-3.5 py-2.5">
               <p className="text-[10px] font-semibold uppercase tracking-wide text-[#8FA9CE]">My Rank</p>
-              <p className="mt-0.5 text-lg font-extrabold tabular-nums text-[#67E8F9]">{myPositionLabel}</p>
+              <p className="mt-0.5 text-lg font-extrabold tabular-nums text-[var(--bp-accent-light)]">{myPositionLabel}</p>
             </div>
-            <div className="rounded-xl border border-[#1A3A70] bg-[#030816]/75 px-3.5 py-2.5">
+            <div className="rounded-xl border border-[var(--bp-border)] bg-[#030816]/75 px-3.5 py-2.5">
               <p className="text-[10px] font-semibold uppercase tracking-wide text-[#8FA9CE]">
                 {filter === 'weekly' ? 'Week Pts' : filter === 'monthly' ? 'Month Pts' : 'Total Pts'}
               </p>
               <p className="mt-0.5 text-lg font-extrabold tabular-nums text-[#F4F8FF]">{myFilterPoints}</p>
             </div>
-            <div className="rounded-xl border border-[#1A3A70] bg-[#030816]/75 px-3.5 py-2.5">
+            <div className="rounded-xl border border-[var(--bp-border)] bg-[#030816]/75 px-3.5 py-2.5">
               <p className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide text-[#8FA9CE]">
-                <Dumbbell className="h-3 w-3 text-[#38BDF8]" aria-hidden="true" />
+                <Dumbbell className="h-3 w-3 text-[var(--bp-accent)]" aria-hidden="true" />
                 Workouts
               </p>
               <p className="mt-0.5 text-lg font-extrabold tabular-nums text-[#F4F8FF]">
                 {myMetrics.completedWorkouts}
               </p>
             </div>
-            <div className="rounded-xl border border-[#1A3A70] bg-[#030816]/75 px-3.5 py-2.5">
+            <div className="rounded-xl border border-[var(--bp-border)] bg-[#030816]/75 px-3.5 py-2.5">
               <p className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide text-[#8FA9CE]">
                 <Flame className="h-3 w-3 text-[#F59E0B]" aria-hidden="true" />
                 Streak
@@ -274,9 +293,9 @@ export function LeaderboardPage({
       </section>
 
       {/* Offline / Guest Gate — zero fake rankings, zero private account exposure */}
-      {!canViewGlobal && (
+      {!canViewGlobal && (!isSignedIn || !isOnline) && (
         <section className="bp-card rounded-2xl border p-8 text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#38BDF8]/40 bg-[#081C3E] text-[#38BDF8]">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--bp-accent)]/40 bg-[#081C3E] text-[var(--bp-accent)]">
             <WifiOff className="h-7 w-7" aria-hidden="true" />
           </div>
           <h2 className="mt-4 text-lg font-extrabold text-[#F4F8FF]">
@@ -304,8 +323,8 @@ export function LeaderboardPage({
       {canViewGlobal && (
         <>
           {!isEmailVerified && (
-            <div className="flex items-start gap-2.5 rounded-xl border border-[#38BDF8]/35 bg-[#081C3E]/75 px-4 py-3 text-xs text-[#CBE3FF]">
-              <MailCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#38BDF8]" aria-hidden="true" />
+            <div className="flex items-start gap-2.5 rounded-xl border border-[var(--bp-accent)]/35 bg-[#081C3E]/75 px-4 py-3 text-xs text-[#CBE3FF]">
+              <MailCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--bp-accent)]" aria-hidden="true" />
               <span>
                 Verify your email address to publish your points and appear on the global Leaderboard.
               </span>
@@ -313,7 +332,7 @@ export function LeaderboardPage({
           )}
 
           {errorMsg && (
-            <div className="bp-card rounded-2xl border border-[#38BDF8]/35 px-5 py-4 text-sm text-[#CBE3FF]">
+            <div className="bp-card rounded-2xl border border-[var(--bp-accent)]/35 px-5 py-4 text-sm text-[#CBE3FF]">
               {errorMsg}
             </div>
           )}
@@ -323,15 +342,15 @@ export function LeaderboardPage({
               {[0, 1, 2].map((i) => (
                 <div
                   key={i}
-                  className="h-40 animate-pulse rounded-2xl border border-[#1A3A70]/60 bg-[#040F26]/70"
+                  className="h-40 animate-pulse rounded-2xl border border-[var(--bp-border)]/60 bg-[#040F26]/70"
                 />
               ))}
             </div>
           )}
 
           {!errorMsg && !loading && rankedEntries.length === 0 && (
-            <div className="bp-card rounded-2xl border border-dashed border-[#1A3A70] px-6 py-10 text-center">
-              <Trophy className="mx-auto h-9 w-9 text-[#38BDF8]/75" aria-hidden="true" />
+            <div className="bp-card rounded-2xl border border-dashed border-[var(--bp-border)] px-6 py-10 text-center">
+              <Trophy className="mx-auto h-9 w-9 text-[var(--bp-accent)]/75" aria-hidden="true" />
               <h2 className="mt-3 text-base font-bold text-[#F4F8FF]">
                 No ranked athletes for this period yet
               </h2>
@@ -365,7 +384,7 @@ export function LeaderboardPage({
                     </div>
 
                     <div className="mt-4 flex items-center gap-3">
-                      <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#38BDF8]/55 bg-[#040F26]">
+                      <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[var(--bp-accent)]/55 bg-[#040F26]">
                         {entry.avatarDataUrl ? (
                           <img
                             src={entry.avatarDataUrl}
@@ -375,15 +394,15 @@ export function LeaderboardPage({
                             className="h-full w-full object-cover"
                           />
                         ) : (
-                          <UserIcon className="h-5 w-5 text-[#67E8F9]" aria-hidden="true" />
+                          <UserIcon className="h-5 w-5 text-[var(--bp-accent-light)]" aria-hidden="true" />
                         )}
                       </span>
                       <div className="min-w-0">
                         <p className="truncate text-base font-extrabold text-[#F4F8FF]">
                           {entry.displayName}
-                          {isMe && <span className="ml-1.5 text-xs font-semibold text-[#38BDF8]">(You)</span>}
+                          {isMe && <span className="ml-1.5 text-xs font-semibold text-[var(--bp-accent)]">(You)</span>}
                         </p>
-                        <p className="text-xl font-black tabular-nums text-[#67E8F9]">
+                        <p className="text-xl font-black tabular-nums text-[var(--bp-accent-light)]">
                           {scoreForFilter(entry, filter)}{' '}
                           <span className="text-xs font-semibold uppercase text-[#8FA9CE]">pts</span>
                         </p>
@@ -413,7 +432,7 @@ export function LeaderboardPage({
           {/* Full Standings Table */}
           {!errorMsg && rankedEntries.length > 0 && (
             <section aria-label="Full Standings" className="bp-card overflow-hidden rounded-2xl border">
-              <div className="flex items-center justify-between border-b border-[#1A3A70]/60 px-5 py-3.5">
+              <div className="flex items-center justify-between border-b border-[var(--bp-border)]/60 px-5 py-3.5">
                 <h2 className="text-sm font-extrabold text-[#F4F8FF]">
                   {FILTER_OPTIONS.find((f) => f.id === filter)?.label} Standings ({rankedEntries.length})
                 </h2>
@@ -425,7 +444,7 @@ export function LeaderboardPage({
 
               <div className="overflow-x-auto bp-scroll-touch">
                 <table className="w-full min-w-[600px] text-left text-sm">
-                  <thead className="border-b border-[#1A3A70]/60 bg-[#030816]/65 text-[11px] font-semibold uppercase tracking-wider text-[#8FA9CE]">
+                  <thead className="border-b border-[var(--bp-border)]/60 bg-[#030816]/65 text-[11px] font-semibold uppercase tracking-wider text-[#8FA9CE]">
                     <tr>
                       <th className="px-4 py-3">Pos</th>
                       <th className="px-4 py-3">Athlete</th>
@@ -436,7 +455,7 @@ export function LeaderboardPage({
                       <th className="px-4 py-3 text-right">Streak</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#1A3A70]/45">
+                  <tbody className="divide-y divide-[var(--bp-border)]/45">
                     {rankedEntries.map((entry, idx) => {
                       const place = idx + 1;
                       const isMe = entry.userId === currentUserId;
@@ -461,7 +480,7 @@ export function LeaderboardPage({
                           </td>
                           <td className="px-4 py-3">
                             <div className="flex items-center gap-2.5">
-                              <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#38BDF8]/40 bg-[#040F26]">
+                              <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[var(--bp-accent)]/40 bg-[#040F26]">
                                 {entry.avatarDataUrl ? (
                                   <img
                                     src={entry.avatarDataUrl}
@@ -471,12 +490,12 @@ export function LeaderboardPage({
                                     className="h-full w-full object-cover"
                                   />
                                 ) : (
-                                  <UserIcon className="h-4 w-4 text-[#67E8F9]" aria-hidden="true" />
+                                  <UserIcon className="h-4 w-4 text-[var(--bp-accent-light)]" aria-hidden="true" />
                                 )}
                               </span>
                               <span className="truncate font-semibold text-[#F4F8FF]">
                                 {entry.displayName}
-                                {isMe && <span className="ml-1.5 text-xs text-[#38BDF8]">(You)</span>}
+                                {isMe && <span className="ml-1.5 text-xs text-[var(--bp-accent)]">(You)</span>}
                               </span>
                             </div>
                           </td>
@@ -485,7 +504,7 @@ export function LeaderboardPage({
                               {entry.rankLabel}
                             </span>
                           </td>
-                          <td className="px-4 py-3 text-right font-extrabold tabular-nums text-[#67E8F9]">
+                          <td className="px-4 py-3 text-right font-extrabold tabular-nums text-[var(--bp-accent-light)]">
                             {scoreForFilter(entry, filter)}
                           </td>
                           <td className="px-4 py-3 text-right tabular-nums text-[#F4F8FF]">

@@ -34,7 +34,7 @@ export function ProgressSummary({
         <div className="min-w-0">
           <div className="flex items-baseline justify-between gap-3">
             <h2 className="text-sm font-semibold text-[#F4F8FF]">Weekly progress</h2>
-            <span className="text-sm font-semibold tabular-nums text-[#38BDF8]">
+            <span className="text-sm font-semibold tabular-nums text-[var(--bp-accent)]">
               {weekPct}%
             </span>
           </div>
@@ -95,7 +95,7 @@ export function ProgressSummary({
         </div>
 
         {/* Monthly Completion */}
-        <div className="flex items-center gap-4 border-t border-[#1A3A70]/60 pt-4 md:border-t-0 md:border-l md:pl-6 md:pt-0">
+        <div className="flex items-center gap-4 border-t border-[var(--bp-border)]/60 pt-4 md:border-t-0 md:border-l md:pl-6 md:pt-0">
           <div className="relative h-14 w-14 shrink-0">
             <svg className="h-14 w-14 -rotate-90" viewBox="0 0 56 56" aria-hidden="true">
               <defs>

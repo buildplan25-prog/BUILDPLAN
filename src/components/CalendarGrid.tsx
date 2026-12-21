@@ -92,7 +92,7 @@ export function CalendarGrid({
       className="bm-animate-grid bp-card rounded-2xl border p-4 sm:p-6"
     >
       {/* Calendar Toolbar */}
-      <div className="flex flex-col gap-4 border-b border-[#1A3A70]/60 pb-5 lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-col gap-4 border-b border-[var(--bp-border)]/60 pb-5 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-wrap items-center gap-3">
           <h1 className="text-xl font-bold tracking-tight text-[#F4F8FF] sm:text-2xl">
             {heading}
@@ -128,7 +128,7 @@ export function CalendarGrid({
           <div
             role="group"
             aria-label="Calendar view toggle"
-            className="inline-flex rounded-lg border border-[#1A3A70] bg-[#030816] p-1"
+            className="inline-flex rounded-lg border border-[var(--bp-border)] bg-[#030816] p-1"
           >
             <button
               type="button"
@@ -136,7 +136,7 @@ export function CalendarGrid({
               aria-pressed={viewMode === 'month'}
               className={`inline-flex min-h-[34px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-3 text-xs font-semibold transition-colors ${
                 viewMode === 'month'
-                  ? 'bg-[#0072FF] text-[#F4F8FF]'
+                  ? 'bg-[var(--bp-strong)] text-[#F4F8FF]'
                   : 'text-[#8FA9CE] hover:text-[#F4F8FF]'
               }`}
             >
@@ -149,7 +149,7 @@ export function CalendarGrid({
               aria-pressed={viewMode === 'week'}
               className={`inline-flex min-h-[34px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-3 text-xs font-semibold transition-colors ${
                 viewMode === 'week'
-                  ? 'bg-[#0072FF] text-[#F4F8FF]'
+                  ? 'bg-[var(--bp-strong)] text-[#F4F8FF]'
                   : 'text-[#8FA9CE] hover:text-[#F4F8FF]'
               }`}
             >
@@ -162,7 +162,7 @@ export function CalendarGrid({
               aria-pressed={viewMode === 'day'}
               className={`inline-flex min-h-[34px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-3 text-xs font-semibold transition-colors ${
                 viewMode === 'day'
-                  ? 'bg-[#0072FF] text-[#F4F8FF]'
+                  ? 'bg-[var(--bp-strong)] text-[#F4F8FF]'
                   : 'text-[#8FA9CE] hover:text-[#F4F8FF]'
               }`}
             >
@@ -225,7 +225,7 @@ export function CalendarGrid({
                         ? 'bm-day-cell-rest-completed'
                         : status === 'rest'
                           ? 'bm-day-cell-rest'
-                          : 'border-[#152E5B] bg-[#030816]/75 hover:border-[#38BDF8]/55';
+                          : 'border-[#152E5B] bg-[#030816]/75 hover:border-[var(--bp-accent)]/55';
 
                 const firstTitle = dayEntries[0]?.title;
                 const statusLabel =
@@ -255,7 +255,7 @@ export function CalendarGrid({
                     <div className="flex w-full items-center justify-between gap-1">
                       <span
                         className={`text-xs font-semibold tabular-nums sm:text-sm ${
-                          cell.isToday ? 'text-[#67E8F9]' : 'text-[#F4F8FF]'
+                          cell.isToday ? 'text-[var(--bp-accent-light)]' : 'text-[#F4F8FF]'
                         }`}
                       >
                         {cell.day}
@@ -276,7 +276,7 @@ export function CalendarGrid({
                               status === 'completed'
                                 ? 'text-[#22C55E]'
                                 : status === 'planned'
-                                  ? 'text-[#38BDF8]'
+                                  ? 'text-[var(--bp-accent)]'
                                   : 'text-[#8FA9CE]'
                             }`}
                           >
@@ -341,7 +341,7 @@ export function CalendarGrid({
                   <button
                     type="button"
                     onClick={() => onSelectDay(cell.dateKey)}
-                    className="flex shrink-0 items-center justify-between gap-3 border-b border-[#1A3A70]/60 pb-2 text-left sm:w-20 sm:flex-col sm:items-start sm:justify-start sm:gap-0.5 sm:border-b-0 sm:border-r sm:pb-0 sm:pr-4"
+                    className="flex shrink-0 items-center justify-between gap-3 border-b border-[var(--bp-border)]/60 pb-2 text-left sm:w-20 sm:flex-col sm:items-start sm:justify-start sm:gap-0.5 sm:border-b-0 sm:border-r sm:pb-0 sm:pr-4"
                   >
                     <div className="flex items-baseline gap-2 sm:block">
                       <span className="text-xs font-medium text-[#8FA9CE]">
@@ -349,14 +349,14 @@ export function CalendarGrid({
                       </span>
                       <span
                         className={`block text-xl font-bold tabular-nums leading-tight ${
-                          cell.isToday ? 'text-[#67E8F9]' : 'text-[#F4F8FF]'
+                          cell.isToday ? 'text-[var(--bp-accent-light)]' : 'text-[#F4F8FF]'
                         }`}
                       >
                         {cell.day}
                       </span>
                     </div>
                     {cell.isToday && (
-                      <span className="text-[11px] font-semibold text-[#67E8F9]">Today</span>
+                      <span className="text-[11px] font-semibold text-[var(--bp-accent-light)]">Today</span>
                     )}
                   </button>
 
@@ -365,7 +365,7 @@ export function CalendarGrid({
                       <button
                         type="button"
                         onClick={() => onSelectDay(cell.dateKey)}
-                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-dashed border-[#1E4585] px-3.5 text-xs font-medium text-[#8FA9CE] transition-colors hover:border-[#38BDF8] hover:text-[#F4F8FF]"
+                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-dashed border-[#1E4585] px-3.5 text-xs font-medium text-[#8FA9CE] transition-colors hover:border-[var(--bp-accent)] hover:text-[#F4F8FF]"
                       >
                         <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                         Add workout
@@ -430,7 +430,7 @@ export function CalendarGrid({
           <div className="space-y-4">
             {dayAgendaEntries.length === 0 ? (
               <div className="rounded-2xl border border-dashed border-[#1E4585] bg-[#030816]/60 px-6 py-12 text-center">
-                <CalendarIcon className="mx-auto h-10 w-10 text-[#38BDF8]/70" aria-hidden="true" />
+                <CalendarIcon className="mx-auto h-10 w-10 text-[var(--bp-accent)]/70" aria-hidden="true" />
                 <h2 className="mt-3 text-base font-semibold text-[#F4F8FF]">
                   No workouts scheduled for this day
                 </h2>
@@ -453,7 +453,7 @@ export function CalendarGrid({
                   className={`rounded-2xl border p-5 transition-colors ${
                     entry.completed
                       ? 'border-[#22C55E]/55 bg-[#15803D]/15'
-                      : 'border-[#1A3A70] bg-[#030816]/75'
+                      : 'border-[var(--bp-border)] bg-[#030816]/75'
                   }`}
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
@@ -488,7 +488,7 @@ export function CalendarGrid({
                           onClick={() => onStartTimer(60)}
                           className="bm-btn-secondary inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-3 text-xs font-semibold"
                         >
-                          <Timer className="h-3.5 w-3.5 text-[#38BDF8]" aria-hidden="true" />
+                          <Timer className="h-3.5 w-3.5 text-[var(--bp-accent)]" aria-hidden="true" />
                           <span>Rest 60s</span>
                         </button>
                       )}
@@ -505,7 +505,7 @@ export function CalendarGrid({
                           type="button"
                           onClick={() => onDeleteEntry(entry.id)}
                           aria-label={`Delete ${entry.title}`}
-                          className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#1A3A70] bg-[#030816] text-[#8FA9CE] hover:border-red-400/60 hover:text-red-300"
+                          className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--bp-border)] bg-[#030816] text-[#8FA9CE] hover:border-red-400/60 hover:text-red-300"
                         >
                           <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                         </button>
@@ -514,7 +514,7 @@ export function CalendarGrid({
                   </div>
 
                   {entry.exercises.length > 0 && (
-                    <ul className="mt-4 divide-y divide-[#1A3A70]/50 border-t border-[#1A3A70]/50 pt-2">
+                    <ul className="mt-4 divide-y divide-[var(--bp-border)]/50 border-t border-[var(--bp-border)]/50 pt-2">
                       {entry.exercises.map((ex) => (
                         <li
                           key={ex.id}
@@ -522,7 +522,7 @@ export function CalendarGrid({
                         >
                           <span className="font-medium text-[#F4F8FF]">{ex.name}</span>
                           <span className="flex items-center gap-2 text-xs text-[#8FA9CE]">
-                            {ex.level && <span className="capitalize text-[#38BDF8]">{ex.level}</span>}
+                            {ex.level && <span className="capitalize text-[var(--bp-accent)]">{ex.level}</span>}
                             {ex.level && ex.setsReps && <span aria-hidden="true">·</span>}
                             {ex.setsReps && <span className="tabular-nums">{ex.setsReps}</span>}
                           </span>
@@ -532,7 +532,7 @@ export function CalendarGrid({
                   )}
 
                   {entry.notes && (
-                    <p className="mt-3 border-t border-[#1A3A70]/50 pt-3 text-xs leading-relaxed text-[#8FA9CE]">
+                    <p className="mt-3 border-t border-[var(--bp-border)]/50 pt-3 text-xs leading-relaxed text-[#8FA9CE]">
                       {entry.notes}
                     </p>
                   )}
@@ -545,9 +545,9 @@ export function CalendarGrid({
 
       {/* Legend (Month & Week views) */}
       {viewMode !== 'day' && (
-        <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[#1A3A70]/60 pt-4 text-xs text-[#8FA9CE]">
+        <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[var(--bp-border)]/60 pt-4 text-xs text-[#8FA9CE]">
           <span className="inline-flex items-center gap-2">
-            <span className="h-3 w-3 rounded-sm border border-[#0072FF] bg-[#0072FF]/30" aria-hidden="true" />
+            <span className="h-3 w-3 rounded-sm border border-[var(--bp-strong)] bg-[var(--bp-strong)]/30" aria-hidden="true" />
             Planned workout
           </span>
           <span className="inline-flex items-center gap-2">
@@ -555,7 +555,7 @@ export function CalendarGrid({
             Completed workout
           </span>
           <span className="inline-flex items-center gap-2">
-            <span className="h-3 w-3 rounded-sm border-2 border-[#38BDF8] bg-transparent" aria-hidden="true" />
+            <span className="h-3 w-3 rounded-sm border-2 border-[var(--bp-accent)] bg-transparent" aria-hidden="true" />
             Today
           </span>
           <span className="inline-flex items-center gap-2">

@@ -603,7 +603,7 @@ export function DayPanel({
 
                 {/* Categorized & Searchable Exercise Library */}
                 {showLibrary && (
-                  <div className="mt-2.5 rounded-xl border border-[#1A3A70] bg-[#061024]/90 p-3">
+                  <div className="mt-2.5 rounded-xl border border-[var(--bp-border)] bg-[#061024]/90 p-3">
                     <div className="relative">
                       <Search
                         className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#8FA9CE]"
@@ -615,7 +615,7 @@ export function DayPanel({
                         onChange={(e) => setLibQuery(e.target.value)}
                         aria-label="Search exercises"
                         placeholder="Search 150+ exercises (e.g. bench, squat, curl, plank)…"
-                        className="w-full rounded-lg border border-[#1A3A70] bg-[#030816] py-2 pl-8 pr-3 text-xs text-[#F4F8FF] placeholder:text-[#8FA9CE]/70 focus:border-[#38BDF8] focus:outline-none"
+                        className="w-full rounded-lg border border-[var(--bp-border)] bg-[#030816] py-2 pl-8 pr-3 text-xs text-[#F4F8FF] placeholder:text-[#8FA9CE]/70 focus:border-[var(--bp-accent)] focus:outline-none"
                       />
                     </div>
 
@@ -632,8 +632,8 @@ export function DayPanel({
                         onClick={() => setLibCategory('all')}
                         className={`shrink-0 whitespace-nowrap rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                           libCategory === 'all'
-                            ? 'border-[#38BDF8] bg-[#0072FF]/30 text-[#F4F8FF]'
-                            : 'border-[#1A3A70] bg-[#030816]/80 text-[#8FA9CE] hover:text-[#F4F8FF]'
+                            ? 'border-[var(--bp-accent)] bg-[var(--bp-strong)]/30 text-[#F4F8FF]'
+                            : 'border-[var(--bp-border)] bg-[#030816]/80 text-[#8FA9CE] hover:text-[#F4F8FF]'
                         }`}
                       >
                         All ({ALL_EXERCISES.length})
@@ -647,8 +647,8 @@ export function DayPanel({
                           onClick={() => setLibCategory(group.id)}
                           className={`shrink-0 whitespace-nowrap rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                             libCategory === group.id
-                              ? 'border-[#38BDF8] bg-[#0072FF]/30 text-[#F4F8FF]'
-                              : 'border-[#1A3A70] bg-[#030816]/80 text-[#8FA9CE] hover:text-[#F4F8FF]'
+                              ? 'border-[var(--bp-accent)] bg-[var(--bp-strong)]/30 text-[#F4F8FF]'
+                              : 'border-[var(--bp-border)] bg-[#030816]/80 text-[#8FA9CE] hover:text-[#F4F8FF]'
                           }`}
                         >
                           {group.category} ({group.items.length})
@@ -657,7 +657,7 @@ export function DayPanel({
                     </div>
 
                     {/* Equipment Filter Row */}
-                    <div className="mt-2 flex flex-wrap items-center gap-1.5 border-t border-[#1A3A70]/50 pt-2">
+                    <div className="mt-2 flex flex-wrap items-center gap-1.5 border-t border-[var(--bp-border)]/50 pt-2">
                       {EQUIPMENT_FILTERS.map((eq) => (
                         <button
                           key={eq}
@@ -694,7 +694,7 @@ export function DayPanel({
                               className={`flex w-full items-center justify-between gap-2 rounded-lg border px-2.5 py-2 text-left transition-colors ${
                                 isAdded
                                   ? 'border-[#22C55E]/55 bg-[#15803D]/20'
-                                  : 'border-transparent bg-[#0A1833]/70 hover:border-[#38BDF8]/40 hover:bg-[#0E2247]'
+                                  : 'border-transparent bg-[#0A1833]/70 hover:border-[var(--bp-accent)]/40 hover:bg-[var(--bp-surface-hover)]'
                               }`}
                             >
                               <div className="min-w-0">
@@ -709,7 +709,7 @@ export function DayPanel({
                                 className={`inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-1 text-[10px] font-bold ${
                                   isAdded
                                     ? 'bg-[#22C55E] text-[#03150A]'
-                                    : 'bg-[#0072FF]/25 text-[#7DD3FC]'
+                                    : 'bg-[var(--bp-strong)]/25 text-[#7DD3FC]'
                                 }`}
                               >
                                 {isAdded ? (
