@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs>
+ <linearGradient id="wall" x2=".8" y2="1"><stop stop-color="#101c2d"/><stop offset=".48" stop-color="#1d3c58"/><stop offset="1" stop-color="#08111e"/></linearGradient>
+ <linearGradient id="window" x2=".2" y2="1"><stop stop-color="#233d59"/><stop offset=".42" stop-color="#386784"/><stop offset=".72" stop-color="#1c354c"/><stop offset="1" stop-color="#101d2c"/></linearGradient>
+ <linearGradient id="floor" x2=".2" y2="1"><stop stop-color="#17283a"/><stop offset="1" stop-color="#070e19"/></linearGradient>
+ <linearGradient id="metal" x2="1" y2="0"><stop stop-color="#0b1624"/><stop offset=".35" stop-color="#35495a"/><stop offset=".55" stop-color="#182a3e"/><stop offset="1" stop-color="#0a1523"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#addefb" stop-opacity=".85"/><stop offset=".15" stop-color="#5daee5" stop-opacity=".55"/><stop offset=".55" stop-color="#207cb6" stop-opacity=".18"/><stop offset="1" stop-color="#0e4c83" stop-opacity="0"/></radialGradient>
+ <radialGradient id="lamp"><stop stop-color="#e1f4ff"/><stop offset=".35" stop-color="#89c5ee"/><stop offset=".8" stop-color="#467eae"/><stop offset="1" stop-color="#214661"/></radialGradient>
+ <radialGradient id="vignette"><stop offset=".3" stop-color="#07101c" stop-opacity="0"/><stop offset="1" stop-color="#030913" stop-opacity=".43"/></radialGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="13"/></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
+ <filter id="shine"><feGaussianBlur stdDeviation="7"/></filter>
+ <pattern id="mesh" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 0 7 7M7 0 0 7" stroke="#c5e7ff" stroke-opacity=".28" stroke-width=".6"/></pattern>
+ <clipPath id="globe"><circle cx="832" cy="47" r="87"/></clipPath>
+</defs>
+<rect width="1600" height="1000" fill="url(#wall)"/>
+<!-- Studio glazing and the distant evening skyline -->
+<path d="M0 87 1600 32v527L0 657z" fill="url(#window)"/>
+<g filter="url(#blur)" opacity=".8">
+ <path d="M-30 390 25 356 68 373 94 330 132 353 158 313 203 330 226 281 265 310 288 358 337 334 383 373 425 325 468 352 493 296 524 315 558 346 600 300 651 329 680 287 718 306 761 272 806 310 852 260 894 300 947 265 982 304 1013 258 1059 286 1090 249 1133 282 1174 227 1216 260 1258 235 1297 259 1344 216 1390 243 1444 205 1496 248 1551 202 1620 229v358H-30z" fill="#18344b"/>
+ <g fill="#8dc6ed"><rect x="22" y="392" width="24" height="11"/><rect x="103" y="363" width="18" height="9"/><rect x="166" y="415" width="26" height="10"/><rect x="1305" y="327" width="20" height="12"/><rect x="1410" y="368" width="28" height="9"/><rect x="1510" y="290" width="15" height="12"/></g>
+</g>
+<ellipse cx="190" cy="315" rx="320" ry="270" fill="url(#glow)" opacity=".48"/>
+<ellipse cx="1458" cy="250" rx="315" ry="260" fill="url(#glow)" opacity=".52"/>
+<g fill="url(#metal)">
+ <path d="M0 68 1600 15v20L0 101z"/><path d="M0 112 1600 55v8L0 126z"/>
+ <path d="M0 512 1600 429v12L0 530z"/><path d="M0 606 1600 513v22L0 632z"/>
+ <path d="M65 89 84 88l15 520-25 3z"/><path d="M275 81 289 80l12 515-20 3z"/>
+ <path d="M533 70 547 69l6 510-19 2z"/><path d="M1065 48 1079 47l-8 500-18 2z"/>
+ <path d="M1324 38 1340 37l-16 498-22 2z"/><path d="M1514 28 1535 27l-21 495-26 2z"/>
+</g>
+<g stroke="#80b9e3" stroke-opacity=".26" fill="none">
+ <path d="M0 102 1600 36M0 529 1600 440M0 634 1600 537"/>
+ <path d="M86 94 99 605M290 84 301 592M548 72 554 578M1079 51 1071 542M1340 40 1324 529M1536 30 1516 518"/>
+</g>
+<!-- Pendant light with a softly lit woven shade -->
+<path d="M832 0v18" stroke="#344b60" stroke-width="5"/>
+<circle cx="832" cy="47" r="110" fill="url(#glow)" opacity=".7"/>
+<circle cx="832" cy="47" r="87" fill="url(#lamp)" opacity=".74"/>
+<rect x="740" y="-40" width="185" height="175" fill="url(#mesh)" clip-path="url(#globe)" opacity=".85"/>
+<ellipse cx="832" cy="122" rx="34" ry="5" fill="#b6def8" opacity=".42" filter="url(#soft)"/>
+<!-- Floor and reflections -->
+<path d="M0 633 1600 536v464H0z" fill="url(#floor)"/>
+<g stroke="#55758e" stroke-opacity=".18" fill="none">
+ <path d="M0 735 1600 602M0 837 1600 691M0 965 1600 800"/>
+ <path d="M70 1000 490 603M390 1000 690 591M750 1000 920 578M1120 1000 1140 562M1480 1000 1380 550"/>
+</g>
+<g filter="url(#blur)" opacity=".3" fill="#66b9f0">
+ <path d="m75 650 44-6 100 356H73z"/><path d="m1360 590 37-5 180 415h-115z"/>
+ <ellipse cx="814" cy="752" rx="220" ry="24"/>
+</g>
+<!-- Side lamps and foliage, kept behind the interface -->
+<g opacity=".9">
+ <path d="M155 351 155 599" stroke="#28394c" stroke-width="8"/>
+ <ellipse cx="155" cy="606" rx="42" ry="8" fill="#0c1724"/>
+ <circle cx="155" cy="333" r="66" fill="url(#glow)"/>
+ <circle cx="155" cy="333" r="17" fill="url(#lamp)"/>
+ <path d="M146 351h18l-4 9h-10z" fill="#49657a"/>
+ <circle cx="1471" cy="290" r="65" fill="url(#glow)"/>
+ <circle cx="1471" cy="290" r="18" fill="url(#lamp)"/>
+</g>
+<g fill="none" stroke="#1d3945" stroke-width="5" opacity=".8">
+ <path d="M39 704Q50 530 21 422M40 683Q68 512 108 444M42 664Q26 523 0 480M41 685Q87 567 124 520"/>
+</g>
+<g fill="#274753" opacity=".86">
+ <path d="M28 487Q-14 469 5 421 35 439 28 487z"/><path d="M36 530Q5 508 0 476 38 484 36 530z"/>
+ <path d="M63 553Q66 495 114 459 114 507 63 553z"/><path d="M81 509Q82 463 116 431 123 466 81 509z"/>
+ <path d="M39 579Q4 561 0 528 31 530 39 579z"/><path d="M59 623Q82 565 129 540 120 586 59 623z"/>
+ <path d="M45 628Q12 615 0 575 33 584 45 628z"/>
+</g>
+<path d="M13 674q28-10 60 0l-9 64q-23 16-42 0z" fill="#172638"/>
+<path d="M0 784q32-48 99-44l82 30q28 14 24 42l-16 83H0z" fill="#142d40"/>
+<path d="M0 784q38-40 99-37l72 27q23 13 27 26-89-19-198 15z" fill="#24475c"/>
+<path d="M0 816q89-31 194-10" fill="none" stroke="#36566a" stroke-width="3" opacity=".6"/>
+<rect width="1600" height="1000" fill="url(#vignette)"/>
+<rect width="1600" height="1000" fill="#071323" opacity=".06"/>
+</svg>
