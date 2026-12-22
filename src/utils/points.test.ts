@@ -168,7 +168,7 @@ test('calculateGamificationSummary combines 20pt days, 5pt challenges, and 10pt 
   // Easy difficulty: wk_workouts (2/2), wk_mobility (manual) => at least 2 challenges done (10 pts)
   assert.ok(summary.challengePoints >= 10);
   assert.equal(summary.rank.id, 'rookie');
-  assert.equal(summary.totalPoints, summary.completedDayPoints + summary.challengePoints + summary.rankBonusPoints);
+  assert.equal(summary.totalPoints, summary.completedDayPoints + summary.challengePoints + summary.habitPoints + summary.rankBonusPoints);
 });
 
 test('isSafeAvatarDataUrl allows bounded image data URLs and blocks unsafe schemes', () => {
@@ -208,4 +208,20 @@ test('computeLeaderboardMetrics ignores incomplete workouts and computes week/mo
   assert.equal(metrics.monthKey, '2026-12');
   assert.ok(metrics.weeklyPoints >= 24);
   assert.ok(metrics.monthlyPoints >= 24);
+});
+
+test('completed habits earn leaderboard points once per day', () => {
+  const today = parseDateKey('2026-12-20');
+  const habitsByDate = { '2026-12-20': ['water', 'water', 'unknown'] };
+  const summary = calculateGamificationSummary({
+    entries: [], habitsByDate, activeHabits: HABITS, anchorDate: today,
+  });
+  assert.equal(summary.habitPoints, 2);
+  const metrics = computeLeaderboardMetrics({
+    entries: [], habitsByDate, activeHabits: HABITS, weeklyPoints: summary,
+    currentStreak: 0, todayDate: today,
+  });
+  assert.ok(metrics.totalPoints >= 2);
+  assert.ok(metrics.weeklyPoints >= 2);
+  assert.ok(metrics.monthlyPoints >= 2);
 });

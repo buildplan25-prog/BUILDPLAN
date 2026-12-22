@@ -21,7 +21,7 @@ import { HabitsPage } from './pages/HabitsPage';
 import { RoutinePage } from './pages/RoutinePage';
 import { LeaderboardPage } from './pages/LeaderboardPage';
 import { DAILY_HABITS } from './data/routineTemplate';
-import { isBaseRootPathname, parseAppRoute, toAppHref } from './utils/paths';
+import { parseAppRoute, toAppHref } from './utils/paths';
 import { auth } from './firebase/config';
 import {
   batchUpsertWorkouts,
@@ -125,7 +125,7 @@ export default function App() {
 
   const [authReady, setAuthReady] = useState(false);
   const [user, setUser] = useState<User | null>(null);
-  const [showWelcome, setShowWelcome] = useState<boolean>(() => !loadState().welcomeDismissed);
+  const [showWelcome, setShowWelcome] = useState(true);
   const [welcomeMode, setWelcomeMode] = useState<'welcome' | 'signin' | 'signup'>('welcome');
   const [showProfileModal, setShowProfileModal] = useState(false);
   const [isFirstTimeOnboarding, setIsFirstTimeOnboarding] = useState(false);
@@ -156,9 +156,6 @@ export default function App() {
   // Sync URL on mount and browser back/forward navigation
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    if (isBaseRootPathname(window.location.pathname)) {
-      window.history.replaceState({}, '', toAppHref('/calendar'));
-    }
     const onPopState = () => {
       setActiveRoute(parseAppRoute(window.location.pathname));
     };
@@ -207,10 +204,7 @@ export default function App() {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
       setAuthReady(true);
-      if (currentUser) {
-        setShowWelcome(false);
-        setStore((prev) => ({ ...prev, welcomeDismissed: true }));
-      } else {
+      if (!currentUser) {
         syncedUidRef.current = null;
         lastLeaderboardKeyRef.current = null;
       }
@@ -373,7 +367,7 @@ export default function App() {
 
   // Persist newly unlocked ranks (+10 bonus points ONCE per tier) and show cool Rank-Up celebration!
   useEffect(() => {
-    const basePoints = weeklyPoints.completedDayPoints + weeklyPoints.challengePoints;
+    const basePoints = weeklyPoints.completedDayPoints + weeklyPoints.challengePoints + weeklyPoints.habitPoints;
     const prevUnlocked = store.unlockedRanks ?? [];
     const { unlockedRankIds, newlyUnlocked } = resolveUnlockedRanks(basePoints, prevUnlocked);
     if (newlyUnlocked.length === 0) return;
@@ -416,10 +410,23 @@ export default function App() {
   }, [
     weeklyPoints.completedDayPoints,
     weeklyPoints.challengePoints,
+    weeklyPoints.habitPoints,
     store.unlockedRanks,
     notificationSettings.enabled,
     notificationSettings.soundEnabled,
   ]);
+
+  const leaderboardWeekPoints = useMemo(() => calculateGamificationSummary({
+    entries: store.entries,
+    habitsByDate: store.habitsByDate,
+    activeHabits: activeHabitsList,
+    timerHistory,
+    completedChallengesByWeek: store.completedChallengesByWeek ?? {},
+    unlockedRanks: store.unlockedRanks ?? [],
+    challengeDifficulty,
+    anchorDate: parseDateKey(todayKey),
+  }), [store.entries, store.habitsByDate, activeHabitsList, timerHistory,
+    store.completedChallengesByWeek, store.unlockedRanks, challengeDifficulty, todayKey]);
 
   const leaderboardMetrics = useMemo(
     () =>
@@ -427,11 +434,11 @@ export default function App() {
         entries: store.entries,
         habitsByDate: store.habitsByDate,
         activeHabits: activeHabitsList,
-        weeklyPoints,
+        weeklyPoints: leaderboardWeekPoints,
         currentStreak: streakDays,
         todayDate: parseDateKey(todayKey),
       }),
-    [store.entries, store.habitsByDate, activeHabitsList, weeklyPoints, streakDays, todayKey],
+    [store.entries, store.habitsByDate, activeHabitsList, leaderboardWeekPoints, streakDays, todayKey],
   );
 
   // Publish verified signed-in user's public non-PII Leaderboard score (debounced, skips no-ops)
@@ -443,7 +450,7 @@ export default function App() {
       user.uid,
       displayName,
       avatar.length,
-      weeklyPoints.rank.id,
+      leaderboardWeekPoints.rank.id,
       leaderboardMetrics.totalPoints,
       leaderboardMetrics.weeklyPoints,
       leaderboardMetrics.monthlyPoints,
@@ -460,8 +467,8 @@ export default function App() {
       void upsertLeaderboardEntry(user.uid, {
         displayName,
         avatarDataUrl: avatar,
-        rankId: weeklyPoints.rank.id,
-        rankLabel: weeklyPoints.rank.label,
+        rankId: leaderboardWeekPoints.rank.id,
+        rankLabel: leaderboardWeekPoints.rank.label,
         ...leaderboardMetrics,
       })
         .then(() => {
@@ -479,8 +486,8 @@ export default function App() {
     isOnline,
     activeDisplayName,
     activeAvatarUrl,
-    weeklyPoints.rank.id,
-    weeklyPoints.rank.label,
+    leaderboardWeekPoints.rank.id,
+    leaderboardWeekPoints.rank.label,
     leaderboardMetrics,
   ]);
 
@@ -947,7 +954,7 @@ export default function App() {
               }
             : undefined
         }
-        returnLabel={returnLabels[activeRoute]}
+        returnLabel={activeRoute === '/calendar' ? 'Continue to BUILDPLAN' : returnLabels[activeRoute]}
       />
       {launchPrompt}
       </>
@@ -967,7 +974,7 @@ export default function App() {
         userEmail={user?.email ?? null}
         avatarDataUrl={activeAvatarUrl}
         isSignedIn={Boolean(user)}
-        showLeaderboard={Boolean(user && leaderboardMetrics.totalPoints > 0)}
+        showLeaderboard
         notificationsEnabled={notificationSettings.enabled}
         onOpenProfile={() => {
           setIsFirstTimeOnboarding(false);
@@ -1199,8 +1206,8 @@ export default function App() {
             currentUserId={user?.uid ?? null}
             myDisplayName={activeDisplayName || 'BUILDPLAN Athlete'}
             myAvatarUrl={activeAvatarUrl}
-            myRankId={weeklyPoints.rank.id}
-            myRankLabel={weeklyPoints.rank.label}
+            myRankId={leaderboardWeekPoints.rank.id}
+            myRankLabel={leaderboardWeekPoints.rank.label}
             myMetrics={leaderboardMetrics}
             syncVersion={leaderboardSyncVersion}
             onOpenSignIn={() => {

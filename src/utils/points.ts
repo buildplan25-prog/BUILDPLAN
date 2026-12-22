@@ -12,6 +12,7 @@ import { buildWeekGrid, getWeekId } from './calendar';
 
 export const POINTS_PER_COMPLETED_DAY = 20;
 export const POINTS_PER_CHALLENGE_TASK = 5;
+export const POINTS_PER_HABIT = 2;
 export const RANK_UP_BONUS_POINTS = 10;
 
 export const RANK_TIERS: RankTierInfo[] = [
@@ -353,13 +354,20 @@ export function calculateGamificationSummary(params: {
 
   const weekCompletedChallengesCount = activeWeekSet.size;
   const challengePoints = totalChallengeCount * POINTS_PER_CHALLENGE_TASK;
-  const basePoints = completedDayPoints + challengePoints;
+  const habitIds = new Set(activeHabits.map((habit) => habit.id));
+  const habitCounts = Object.entries(habitsByDate).map(([date, ids]) => ({
+    date, count: new Set(ids.filter((id) => habitIds.has(id))).size,
+  }));
+  const habitPoints = habitCounts.reduce((sum, day) => sum + day.count, 0) * POINTS_PER_HABIT;
+  const weekHabitPoints = habitCounts.filter((day) => weekKeys.has(day.date))
+    .reduce((sum, day) => sum + day.count, 0) * POINTS_PER_HABIT;
+  const basePoints = completedDayPoints + challengePoints + habitPoints;
 
   const { unlockedRankIds, rankBonusPoints } = resolveUnlockedRanks(basePoints, unlockedRanks);
   const totalPoints = basePoints + rankBonusPoints;
   const weekPoints =
     weekCompletedDaysCount * POINTS_PER_COMPLETED_DAY +
-    weekCompletedChallengesCount * POINTS_PER_CHALLENGE_TASK;
+    weekCompletedChallengesCount * POINTS_PER_CHALLENGE_TASK + weekHabitPoints;
 
   const { rank, nextRank, pointsToNext, progressPercent } = getRankForPoints(totalPoints);
 
@@ -368,6 +376,7 @@ export function calculateGamificationSummary(params: {
     weekPoints,
     completedDayPoints,
     challengePoints,
+    habitPoints,
     rankBonusPoints,
     completedWorkoutDaysCount,
     weekCompletedDaysCount,
@@ -410,15 +419,12 @@ export function computeLeaderboardMetrics(params: {
   const activeHabitIds = new Set(activeHabits.map((h) => h.id));
   let habitCompletions = 0;
   let monthlyHabitCount = 0;
-  const weekKeys = new Set(buildWeekGrid(todayDate).map((c) => c.dateKey));
-  let weeklyHabitCount = 0;
 
   for (const [dateKey, ids] of Object.entries(habitsByDate)) {
     const uniqueValid = new Set(ids.filter((id) => activeHabitIds.has(id)));
     const count = uniqueValid.size;
     habitCompletions += count;
     if (dateKey.startsWith(monthKey)) monthlyHabitCount += count;
-    if (weekKeys.has(dateKey)) weeklyHabitCount += count;
   }
 
   let monthlyWorkoutDays = 0;
@@ -429,7 +435,7 @@ export function computeLeaderboardMetrics(params: {
   // Monthly & weekly score reflect completed workout days (20 pts), weekly challenges, and habit activity (bounded safely).
   const safeWeeklyPoints = Math.max(
     0,
-    Math.min(2000, weeklyPoints.weekPoints + Math.min(200, weeklyHabitCount * 2)),
+    Math.min(2000, weeklyPoints.weekPoints),
   );
   const safeMonthlyPoints = Math.max(
     0,
@@ -437,7 +443,7 @@ export function computeLeaderboardMetrics(params: {
       10000,
       monthlyWorkoutDays * POINTS_PER_COMPLETED_DAY +
         weeklyPoints.weekCompletedChallengesCount * POINTS_PER_CHALLENGE_TASK +
-        Math.min(600, monthlyHabitCount * 2),
+        Math.min(600, monthlyHabitCount * POINTS_PER_HABIT),
     ),
   );
 

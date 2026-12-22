@@ -121,6 +121,7 @@ export interface WeeklyPointsSummary {
   weekPoints: number;
   completedDayPoints: number;
   challengePoints: number;
+  habitPoints: number;
   rankBonusPoints: number;
   completedWorkoutDaysCount: number;
   weekCompletedDaysCount: number;

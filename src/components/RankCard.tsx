@@ -2,6 +2,7 @@ import { Trophy, Zap, CheckCircle2, Dumbbell, Target, Check } from 'lucide-react
 import {
   POINTS_PER_CHALLENGE_TASK,
   POINTS_PER_COMPLETED_DAY,
+  POINTS_PER_HABIT,
   RANK_TIERS,
   RANK_UP_BONUS_POINTS,
 } from '../utils/points';
@@ -80,6 +81,10 @@ export function RankCard({
               Days (+{POINTS_PER_COMPLETED_DAY}):{' '}
               <strong className="tabular-nums text-[#F4F8FF]">+{summary.completedDayPoints}</strong>
             </span>
+          </span>
+          <span className="inline-flex items-center gap-1.5" title="2 pts per completed daily habit">
+            <CheckCircle2 className="h-3.5 w-3.5 text-[#22C55E]" aria-hidden="true" />
+            <span>Habits (+{POINTS_PER_HABIT}): {' '}<strong className="tabular-nums text-[#F4F8FF]">+{summary.habitPoints}</strong></span>
           </span>
           <span className="inline-flex items-center gap-1.5" title="5 pts per weekly challenge task">
             <Target className="h-3.5 w-3.5 text-[#22C55E]" aria-hidden="true" />
