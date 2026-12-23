@@ -1,3 +1,4 @@
+import { AvatarImage } from './AvatarImage';
 import { useEffect, useRef, useState } from 'react';
 import {
   CalendarDays,
@@ -29,6 +30,7 @@ interface HeaderProps {
   userDisplayName: string | null;
   userEmail: string | null;
   avatarDataUrl?: string;
+  avatarFallbackUrl?: string;
   isSignedIn: boolean;
   showLeaderboard: boolean;
   notificationsEnabled?: boolean;
@@ -56,6 +58,7 @@ export function Header({
   userDisplayName,
   userEmail,
   avatarDataUrl,
+  avatarFallbackUrl,
   isSignedIn,
   showLeaderboard,
   notificationsEnabled = false,
@@ -193,17 +196,7 @@ export function Header({
                     className="group inline-flex shrink-0 items-center gap-1 rounded-full py-0.5 pl-0.5 pr-1 transition-colors hover:bg-[var(--bp-surface-hover)]/70 sm:gap-1.5 sm:pr-1.5"
                   >
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[var(--bp-accent)]/65 bg-gradient-to-br from-[var(--bp-surface-hover)] to-[var(--bp-surface-2)] shadow-[0_0_12px_rgba(0,136,255,0.3)] transition-shadow group-hover:shadow-[0_0_16px_rgba(56,189,248,0.5)] sm:h-9 sm:w-9">
-                      {avatarDataUrl ? (
-                        <img
-                          src={avatarDataUrl}
-                          alt=""
-                          aria-hidden="true"
-                          referrerPolicy="no-referrer"
-                          className="h-full w-full object-cover"
-                        />
-                      ) : (
-                        <UserIcon className="h-4 w-4 text-[var(--bp-accent-light)] sm:h-4.5 sm:w-4.5" aria-hidden="true" />
-                      )}
+                      <AvatarImage src={avatarDataUrl} fallbackSrc={avatarFallbackUrl} fallback={<UserIcon className="h-4 w-4 text-[var(--bp-accent-light)] sm:h-4.5 sm:w-4.5" aria-hidden="true" />} />
                     </span>
                     {!isSignedIn && (
                       <span className="hidden whitespace-nowrap text-[10.5px] font-semibold text-[var(--bp-muted)] min-[380px]:inline sm:text-xs lg:hidden xl:inline">
@@ -263,17 +256,7 @@ export function Header({
             >
               <div className="flex items-center gap-2.5 border-b border-[var(--bp-border)]/60 px-3 py-2.5">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[var(--bp-accent)]/50 bg-[var(--bp-surface-2)]">
-                  {avatarDataUrl ? (
-                    <img
-                      src={avatarDataUrl}
-                      alt=""
-                      aria-hidden="true"
-                      referrerPolicy="no-referrer"
-                      className="h-full w-full object-cover"
-                    />
-                  ) : (
-                    <UserIcon className="h-4 w-4 text-[var(--bp-accent-light)]" aria-hidden="true" />
-                  )}
+                  <AvatarImage src={avatarDataUrl} fallbackSrc={avatarFallbackUrl} fallback={<UserIcon className="h-4 w-4 text-[var(--bp-accent-light)]" aria-hidden="true" />} />
                 </span>
                 <div className="min-w-0">
                   <p className="truncate text-sm font-semibold text-[#F4F8FF]">

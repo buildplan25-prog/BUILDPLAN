@@ -1,3 +1,4 @@
+import { AvatarImage } from '../components/AvatarImage';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Crown,
@@ -22,6 +23,7 @@ interface LeaderboardPageProps {
   currentUserId: string | null;
   myDisplayName: string;
   myAvatarUrl?: string;
+  myAvatarFallbackUrl?: string;
   myRankId: RankTierId;
   myRankLabel: string;
   myMetrics: {
@@ -83,6 +85,7 @@ export function LeaderboardPage({
   currentUserId,
   myDisplayName,
   myAvatarUrl,
+  myAvatarFallbackUrl,
   myRankId,
   myRankLabel,
   myMetrics,
@@ -231,17 +234,7 @@ export function LeaderboardPage({
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-center gap-3.5">
             <div className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-[var(--bp-accent)]/80 bg-[var(--bp-surface-2)] shadow-[0_0_20px_rgba(56,189,248,0.35)]">
-              {myAvatarUrl ? (
-                <img
-                  src={myAvatarUrl}
-                  alt=""
-                  aria-hidden="true"
-                  referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover"
-                />
-              ) : (
-                <UserIcon className="h-6 w-6 text-[var(--bp-accent-light)]" aria-hidden="true" />
-              )}
+              <AvatarImage src={myAvatarUrl} fallbackSrc={myAvatarFallbackUrl} fallback={<UserIcon className="h-6 w-6 text-[var(--bp-accent-light)]" aria-hidden="true" />} />
             </div>
 
             <div className="min-w-0">
@@ -385,17 +378,7 @@ export function LeaderboardPage({
 
                     <div className="mt-4 flex items-center gap-3">
                       <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[var(--bp-accent)]/55 bg-[var(--bp-surface-2)]">
-                        {entry.avatarDataUrl ? (
-                          <img
-                            src={entry.avatarDataUrl}
-                            alt=""
-                            aria-hidden="true"
-                            referrerPolicy="no-referrer"
-                            className="h-full w-full object-cover"
-                          />
-                        ) : (
-                          <UserIcon className="h-5 w-5 text-[var(--bp-accent-light)]" aria-hidden="true" />
-                        )}
+                        <AvatarImage src={entry.avatarDataUrl} fallbackSrc={entry.userId === currentUserId ? myAvatarUrl || myAvatarFallbackUrl : undefined} fallback={<UserIcon className="h-5 w-5 text-[var(--bp-accent-light)]" aria-hidden="true" />} />
                       </span>
                       <div className="min-w-0">
                         <p className="truncate text-base font-extrabold text-[#F4F8FF]">
@@ -481,17 +464,7 @@ export function LeaderboardPage({
                           <td className="px-4 py-3">
                             <div className="flex items-center gap-2.5">
                               <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[var(--bp-accent)]/40 bg-[var(--bp-surface-2)]">
-                                {entry.avatarDataUrl ? (
-                                  <img
-                                    src={entry.avatarDataUrl}
-                                    alt=""
-                                    aria-hidden="true"
-                                    referrerPolicy="no-referrer"
-                                    className="h-full w-full object-cover"
-                                  />
-                                ) : (
-                                  <UserIcon className="h-4 w-4 text-[var(--bp-accent-light)]" aria-hidden="true" />
-                                )}
+                                <AvatarImage src={entry.avatarDataUrl} fallbackSrc={entry.userId === currentUserId ? myAvatarUrl || myAvatarFallbackUrl : undefined} fallback={<UserIcon className="h-4 w-4 text-[var(--bp-accent-light)]" aria-hidden="true" />} />
                               </span>
                               <span className="truncate font-semibold text-[#F4F8FF]">
                                 {entry.displayName}

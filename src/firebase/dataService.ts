@@ -19,6 +19,7 @@ import {
   limit,
   orderBy,
   query,
+  runTransaction,
   serverTimestamp,
   setDoc,
   where,
@@ -443,6 +444,19 @@ export async function loadLeaderboard(maxCount = 50): Promise<LeaderboardEntry[]
   }
 }
 
+export async function loadOwnLeaderboardProgress(uid: string) {
+  const snapshot = await getDoc(doc(db, 'leaderboard', uid));
+  const data = snapshot.data();
+  const count = (value: unknown) => typeof value === 'number' && Number.isFinite(value) ? Math.max(0, Math.floor(value)) : 0;
+  return {
+    total: count(data?.totalPoints),
+    weekly: count(data?.weeklyPoints),
+    monthly: count(data?.monthlyPoints),
+    weekKey: typeof data?.weekKey === 'string' ? data.weekKey : '',
+    monthKey: typeof data?.monthKey === 'string' ? data.monthKey : '',
+  };
+}
+
 export async function upsertLeaderboardEntry(
   uid: string,
   entry: {
@@ -459,30 +473,44 @@ export async function upsertLeaderboardEntry(
     weekKey: string;
     monthKey: string;
   },
-): Promise<void> {
+): Promise<number> {
   const path = `leaderboard/${uid}`;
   try {
     const safeRank = VALID_RANKS.includes(entry.rankId) ? entry.rankId : 'rookie';
     const safeAvatar = entry.avatarDataUrl && isSafeAvatarDataUrl(entry.avatarDataUrl)
-      ? entry.avatarDataUrl
-      : '';
-    await setDoc(doc(db, 'leaderboard', uid), {
-      userId: uid,
-      displayName: (entry.displayName.trim() || 'Athlete').slice(0, 80),
-      avatarDataUrl: safeAvatar,
-      rankId: safeRank,
-      rankLabel: (entry.rankLabel.trim() || 'Rookie').slice(0, 32),
-      totalPoints: Math.max(0, Math.min(100000, Math.round(entry.totalPoints || 0))),
-      weeklyPoints: Math.max(0, Math.min(2000, Math.round(entry.weeklyPoints || 0))),
-      monthlyPoints: Math.max(0, Math.min(10000, Math.round(entry.monthlyPoints || 0))),
-      completedWorkouts: Math.max(0, Math.min(5000, Math.round(entry.completedWorkouts || 0))),
-      habitCompletions: Math.max(0, Math.min(50000, Math.round(entry.habitCompletions || 0))),
-      currentStreak: Math.max(0, Math.min(3650, Math.round(entry.currentStreak || 0))),
-      weekKey: entry.weekKey,
-      monthKey: entry.monthKey,
-      updatedAt: serverTimestamp(),
+      ? entry.avatarDataUrl : '';
+    return await runTransaction(db, async (transaction) => {
+      const ref = doc(db, 'leaderboard', uid);
+      const snapshot = await transaction.get(ref);
+      const previous = snapshot.data();
+      const oldTotal = typeof previous?.totalPoints === 'number' ? previous.totalPoints : 0;
+      const incoming = Math.max(0, Math.round(entry.totalPoints || 0));
+      const totalPoints = Math.max(oldTotal, incoming);
+      const keepRank = oldTotal > incoming;
+      const previousRank = previous?.rankId as RankTierId;
+      transaction.set(ref, {
+        userId: uid,
+        displayName: (entry.displayName.trim() || 'Athlete').slice(0, 80),
+        avatarDataUrl: safeAvatar,
+        rankId: keepRank && VALID_RANKS.includes(previousRank) ? previousRank : safeRank,
+        rankLabel: keepRank && typeof previous?.rankLabel === 'string'
+          ? previous.rankLabel : (entry.rankLabel.trim() || 'Rookie').slice(0, 32),
+        totalPoints,
+        weeklyPoints: Math.max(0, Math.min(2000, Math.round(entry.weeklyPoints || 0)),
+          previous?.weekKey === entry.weekKey ? Number(previous.weeklyPoints) || 0 : 0),
+        monthlyPoints: Math.max(0, Math.min(10000, Math.round(entry.monthlyPoints || 0)),
+          previous?.monthKey === entry.monthKey ? Number(previous.monthlyPoints) || 0 : 0),
+        completedWorkouts: Math.max(Number(previous?.completedWorkouts) || 0, Math.max(0, Math.min(5000, Math.round(entry.completedWorkouts || 0)))),
+        habitCompletions: Math.max(Number(previous?.habitCompletions) || 0, Math.max(0, Math.min(50000, Math.round(entry.habitCompletions || 0)))),
+        currentStreak: Math.max(0, Math.min(3650, Math.round(entry.currentStreak || 0))),
+        weekKey: entry.weekKey,
+        monthKey: entry.monthKey,
+        updatedAt: serverTimestamp(),
+      });
+      return totalPoints;
     });
   } catch (error) {
     handleFirestoreError(error, OperationType.WRITE, path);
+    throw error;
   }
 }

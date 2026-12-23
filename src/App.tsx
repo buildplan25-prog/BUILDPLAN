@@ -1,3 +1,4 @@
+import { AvatarImage } from './components/AvatarImage';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { onAuthStateChanged, type User } from 'firebase/auth';
 import { Upload, User as UserIcon, MailCheck } from 'lucide-react';
@@ -15,6 +16,8 @@ import { RankUpModal } from './components/RankUpModal';
 import { NotificationsModal } from './components/NotificationsModal';
 import { NotificationLaunchPrompt } from './components/NotificationLaunchPrompt';
 import { useColorTheme } from './hooks/useColorTheme';
+import { useSavedPoints } from './hooks/useSavedPoints';
+import { buildPointEvents } from './utils/savedPoints';
 import { AboutModal } from './components/AboutModal';
 import { TimerPage } from './pages/TimerPage';
 import { HabitsPage } from './pages/HabitsPage';
@@ -138,6 +141,10 @@ export default function App() {
     totalPoints: number;
   } | null>(null);
   const [isSyncing, setIsSyncing] = useState(false);
+  const [cloudLoadedUid, setCloudLoadedUid] = useState<string | null>(null);
+  const [cloudRetry, setCloudRetry] = useState(0);
+  const [pointSyncError, setPointSyncError] = useState(false);
+  const [pointSyncRetry, setPointSyncRetry] = useState(0);
   const [isOnline, setIsOnline] = useState<boolean>(() =>
     typeof navigator === 'undefined' ? true : navigator.onLine,
   );
@@ -149,9 +156,36 @@ export default function App() {
   const lastLeaderboardKeyRef = useRef<string | null>(null);
   const firedRemindersRef = useRef<{ workout?: string; habit?: string }>({});
 
-  const todayKey = useMemo(() => formatDateKey(new Date()), []);
+  const [todayKey, setTodayKey] = useState(() => formatDateKey(new Date()));
   const [habitsDateKey, setHabitsDateKey] = useState<string>(() => formatDateKey(new Date()));
   const canCloudSync = Boolean(authReady && user && user.emailVerified);
+
+  // Refresh the local day at midnight and when a suspended app resumes.
+  useEffect(() => {
+    let timeout: number;
+    const checkDay = () => {
+      const now = new Date();
+      const nextKey = formatDateKey(now);
+      if (nextKey !== todayKey) {
+        setTodayKey(nextKey);
+        setHabitsDateKey((date) => date === todayKey ? nextKey : date);
+        setAnchorDate((date) => formatDateKey(date) === todayKey ? now : date);
+      }
+    };
+    const midnight = new Date();
+    midnight.setHours(24, 0, 0, 0);
+    timeout = window.setTimeout(checkDay, Math.max(1000, midnight.getTime() - Date.now() + 50));
+    window.addEventListener('focus', checkDay);
+    window.addEventListener('pageshow', checkDay);
+    document.addEventListener('visibilitychange', checkDay);
+    checkDay();
+    return () => {
+      window.clearTimeout(timeout);
+      window.removeEventListener('focus', checkDay);
+      window.removeEventListener('pageshow', checkDay);
+      document.removeEventListener('visibilitychange', checkDay);
+    };
+  }, [todayKey]);
 
   // Sync URL on mount and browser back/forward navigation
   useEffect(() => {
@@ -204,8 +238,14 @@ export default function App() {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
       setAuthReady(true);
-      if (!currentUser) {
+      if (currentUser) {
+        setShowWelcome(false);
+        setActiveRoute('/calendar');
+        window.history.replaceState({}, '', toAppHref('/calendar'));
+      } else {
         syncedUidRef.current = null;
+        setCloudLoadedUid(null);
+        setPointSyncError(false);
         lastLeaderboardKeyRef.current = null;
       }
     });
@@ -214,11 +254,13 @@ export default function App() {
 
   // Load user cloud data once per verified sign-in
   useEffect(() => {
-    if (!authReady || !user || !user.emailVerified) return;
+    if (!authReady || !user || !user.emailVerified || !isOnline) return;
     if (syncedUidRef.current === user.uid) return;
     syncedUidRef.current = user.uid;
 
     let cancelled = false;
+    let loaded = false;
+    let retryTimer: number | undefined;
     const syncFromCloud = async () => {
       setIsSyncing(true);
       try {
@@ -234,7 +276,7 @@ export default function App() {
           const nextProfile = remoteProfile
             ? {
                 ...remoteProfile,
-                avatarDataUrl: remoteProfile.avatarDataUrl || prev.profile?.avatarDataUrl,
+                avatarDataUrl: remoteProfile.avatarDataUrl || '',
               }
             : prev.profile;
           const nextEntries = remoteWorkouts.length > 0 ? remoteWorkouts : prev.entries;
@@ -250,12 +292,14 @@ export default function App() {
           };
         });
 
+        loaded = true;
+        setCloudLoadedUid(user.uid);
         if (!remoteProfile) {
           setIsFirstTimeOnboarding(true);
           setShowProfileModal(true);
         }
       } catch {
-        // Offline fallback stays intact.
+        if (!cancelled) retryTimer = window.setTimeout(() => setCloudRetry((n) => n + 1), 30000);
       } finally {
         if (!cancelled) setIsSyncing(false);
       }
@@ -264,8 +308,10 @@ export default function App() {
     void syncFromCloud();
     return () => {
       cancelled = true;
+      if (retryTimer !== undefined) window.clearTimeout(retryTimer);
+      if (!loaded && syncedUidRef.current === user.uid) syncedUidRef.current = null;
     };
-  }, [authReady, user]);
+  }, [authReady, user, isOnline, cloudRetry]);
 
   const showNotice = (message: string) => {
     setNotice(message);
@@ -428,29 +474,39 @@ export default function App() {
   }), [store.entries, store.habitsByDate, activeHabitsList, timerHistory,
     store.completedChallengesByWeek, store.unlockedRanks, challengeDifficulty, todayKey]);
 
+  const pointEvents = useMemo(() => buildPointEvents({
+    entries: store.entries, habitsByDate: store.habitsByDate, activeHabits: activeHabitsList,
+    challengesByWeek: store.completedChallengesByWeek ?? {},
+    weekKey: getWeekId(parseDateKey(todayKey)), summary: leaderboardWeekPoints,
+  }), [store.entries, store.habitsByDate, activeHabitsList, store.completedChallengesByWeek, todayKey, leaderboardWeekPoints]);
+  const savedPoints = useSavedPoints({
+    authReady, uid: user?.uid ?? null, cloudEnabled: canCloudSync, online: isOnline,
+    cloudLoadedUid, events: pointEvents, weekKey: getWeekId(parseDateKey(todayKey)), monthKey: todayKey.slice(0, 7),
+  });
+  const savedRank = useMemo(() => getRankForPoints(savedPoints.total), [savedPoints.total]);
+
   const leaderboardMetrics = useMemo(
-    () =>
-      computeLeaderboardMetrics({
+    () => ({ ...computeLeaderboardMetrics({
         entries: store.entries,
         habitsByDate: store.habitsByDate,
         activeHabits: activeHabitsList,
         weeklyPoints: leaderboardWeekPoints,
         currentStreak: streakDays,
         todayDate: parseDateKey(todayKey),
-      }),
-    [store.entries, store.habitsByDate, activeHabitsList, leaderboardWeekPoints, streakDays, todayKey],
+      }), totalPoints: savedPoints.total, weeklyPoints: savedPoints.weekly, monthlyPoints: savedPoints.monthly }),
+    [store.entries, store.habitsByDate, activeHabitsList, leaderboardWeekPoints, streakDays, todayKey, savedPoints.total, savedPoints.weekly, savedPoints.monthly],
   );
 
   // Publish verified signed-in user's public non-PII Leaderboard score (debounced, skips no-ops)
   useEffect(() => {
-    if (!canCloudSync || !user || !isOnline || leaderboardMetrics.totalPoints <= 0) return;
+    if (!savedPoints.canPublish || !user || leaderboardMetrics.totalPoints <= 0) return;
     const displayName = (activeDisplayName || 'Athlete').trim().slice(0, 80);
     const avatar = activeAvatarUrl || '';
     const key = [
       user.uid,
       displayName,
       avatar.length,
-      leaderboardWeekPoints.rank.id,
+      savedRank.rank.id,
       leaderboardMetrics.totalPoints,
       leaderboardMetrics.weeklyPoints,
       leaderboardMetrics.monthlyPoints,
@@ -467,15 +523,18 @@ export default function App() {
       void upsertLeaderboardEntry(user.uid, {
         displayName,
         avatarDataUrl: avatar,
-        rankId: leaderboardWeekPoints.rank.id,
-        rankLabel: leaderboardWeekPoints.rank.label,
+        rankId: savedRank.rank.id,
+        rankLabel: savedRank.rank.label,
         ...leaderboardMetrics,
       })
-        .then(() => {
+        .then((total) => {
+          savedPoints.acceptRemoteTotal(total);
+          setPointSyncError(false);
           setLeaderboardSyncVersion((v) => v + 1);
         })
         .catch(() => {
           lastLeaderboardKeyRef.current = null;
+          setPointSyncError(true);
         });
     }, 1500);
 
@@ -486,10 +545,19 @@ export default function App() {
     isOnline,
     activeDisplayName,
     activeAvatarUrl,
-    leaderboardWeekPoints.rank.id,
-    leaderboardWeekPoints.rank.label,
+    savedRank.rank.id,
+    savedRank.rank.label,
+    savedPoints.canPublish,
+    savedPoints.acceptRemoteTotal,
+    pointSyncRetry,
     leaderboardMetrics,
   ]);
+
+  useEffect(() => {
+    if (!pointSyncError || !isOnline) return;
+    const timer = window.setTimeout(() => setPointSyncRetry((n) => n + 1), 30000);
+    return () => window.clearTimeout(timer);
+  }, [pointSyncError, isOnline, pointSyncRetry]);
 
   // Daily workout & habit reminder scheduler (checks every 30s while app is open)
   useEffect(() => {
@@ -864,17 +932,13 @@ export default function App() {
   };
 
   const handleToggleHabit = (habitId: string, dateKey: string) => {
-    let nextList: string[] = [];
-    setStore((prev) => {
-      const current = prev.habitsByDate[dateKey] ?? [];
-      nextList = current.includes(habitId)
-        ? current.filter((id) => id !== habitId)
-        : [...current, habitId];
-      return {
-        ...prev,
-        habitsByDate: { ...prev.habitsByDate, [dateKey]: nextList },
-      };
-    });
+    const current = store.habitsByDate[dateKey] ?? [];
+    const nextList = current.includes(habitId)
+      ? current.filter((id) => id !== habitId)
+      : [...current, habitId];
+    setStore((prev) => ({
+      ...prev, habitsByDate: { ...prev.habitsByDate, [dateKey]: nextList },
+    }));
 
     if (canCloudSync && user) {
       void saveHabitLog(user.uid, dateKey, nextList).catch(() => {});
@@ -940,6 +1004,10 @@ export default function App() {
     />
   );
 
+  if (!authReady) {
+    return <div role="status" className="flex min-h-screen items-center justify-center text-[var(--bp-muted)]">Loading BUILDPLAN…</div>;
+  }
+
   if (showWelcome) {
     return (
       <>
@@ -973,6 +1041,7 @@ export default function App() {
         userDisplayName={activeDisplayName}
         userEmail={user?.email ?? null}
         avatarDataUrl={activeAvatarUrl}
+        avatarFallbackUrl={user?.photoURL ?? undefined}
         isSignedIn={Boolean(user)}
         showLeaderboard
         notificationsEnabled={notificationSettings.enabled}
@@ -991,6 +1060,13 @@ export default function App() {
       />
 
       <main className="mx-auto max-w-[1360px] px-4 py-5 sm:px-6 lg:px-8 lg:py-6">
+        {(savedPoints.localSaveFailed || savedPoints.remoteError || pointSyncError) && (
+          <div role="status" className="mb-4 rounded-xl border border-amber-500/50 bg-amber-500/10 px-4 py-3 text-sm text-amber-200">
+            {savedPoints.localSaveFailed
+              ? 'Device storage is unavailable. Keep this page open and sign in online to back up your points.'
+              : 'Points cloud backup is pending. BUILDPLAN will retry when it can.'}
+          </div>
+        )}
         {/* Email Verification Notice */}
         {user && !user.emailVerified && (
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--bp-accent)]/45 bg-[var(--bp-strong)]/15 px-4 py-3 text-xs text-[#F2F6FA]">
@@ -1048,17 +1124,7 @@ export default function App() {
                     aria-label="Edit profile and photo"
                     className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[var(--bp-accent)]/65 bg-[var(--bp-surface-2)] shadow-[0_0_12px_rgba(0,136,255,0.28)] transition-transform hover:scale-105"
                   >
-                    {activeAvatarUrl ? (
-                      <img
-                        src={activeAvatarUrl}
-                        alt=""
-                        aria-hidden="true"
-                        referrerPolicy="no-referrer"
-                        className="h-full w-full object-cover"
-                      />
-                    ) : (
-                      <UserIcon className="h-5 w-5 text-[var(--bp-accent-light)]" aria-hidden="true" />
-                    )}
+                    <AvatarImage src={activeAvatarUrl} fallbackSrc={user?.photoURL} fallback={<UserIcon className="h-5 w-5 text-[var(--bp-accent-light)]" aria-hidden="true" />} />
                   </button>
                   <div className="min-w-0">
                     <p className="text-sm font-semibold text-[#F4F8FF]">
@@ -1133,7 +1199,7 @@ export default function App() {
 
             <RankCard
               weekLabel={activeWeekLabel}
-              summary={weeklyPoints}
+              summary={{ ...weeklyPoints, totalPoints: savedPoints.total, ...savedRank }}
               challengeDifficulty={challengeDifficulty}
               onChangeDifficulty={handleChangeChallengeDifficulty}
               onToggleChallenge={handleToggleChallenge}
@@ -1206,8 +1272,9 @@ export default function App() {
             currentUserId={user?.uid ?? null}
             myDisplayName={activeDisplayName || 'BUILDPLAN Athlete'}
             myAvatarUrl={activeAvatarUrl}
-            myRankId={leaderboardWeekPoints.rank.id}
-            myRankLabel={leaderboardWeekPoints.rank.label}
+            myAvatarFallbackUrl={user?.photoURL ?? undefined}
+            myRankId={savedRank.rank.id}
+            myRankLabel={savedRank.rank.label}
             myMetrics={leaderboardMetrics}
             syncVersion={leaderboardSyncVersion}
             onOpenSignIn={() => {
