@@ -31,6 +31,19 @@ export function formatDateKey(date: Date): string {
   return `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())}`;
 }
 
+const DHAKA_OFFSET_MS = 6 * 60 * 60 * 1000;
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+export function formatDhakaDateKey(date = new Date()): string {
+  return new Date(date.getTime() + DHAKA_OFFSET_MS).toISOString().slice(0, 10);
+}
+
+export function millisecondsUntilDhakaMidnight(now = Date.now()): number {
+  const dhakaWallClock = now + DHAKA_OFFSET_MS;
+  const nextUtcDay = (Math.floor(dhakaWallClock / DAY_MS) + 1) * DAY_MS;
+  return Math.max(1, nextUtcDay - DHAKA_OFFSET_MS - now);
+}
+
 export function parseDateKey(dateKey: string): Date {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateKey);
   if (!match) {
@@ -432,6 +445,13 @@ export function sanitizeState(raw: unknown): BuildModeState | null {
     }
   }
 
+  const habitLabels: Record<string, string> = {};
+  if (obj.habitLabels && typeof obj.habitLabels === 'object') {
+    for (const [id, label] of Object.entries(obj.habitLabels as Record<string, unknown>)) {
+      if (id.length <= 32 && typeof label === 'string') habitLabels[id] = sanitizeText(label, 60);
+    }
+  }
+
   const celebratedWeeks = Array.isArray(obj.celebratedWeeks)
     ? obj.celebratedWeeks.filter(isValidDateKey).slice(0, 200)
     : [];
@@ -679,6 +699,7 @@ export function sanitizeState(raw: unknown): BuildModeState | null {
     version: 5,
     entries,
     habitsByDate,
+    habitLabels,
     ...(customHabits ? { customHabits } : {}),
     ...(dailyTasks ? { dailyTasks } : {}),
     ...(timerHistory ? { timerHistory } : {}),

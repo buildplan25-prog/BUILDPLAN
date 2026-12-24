@@ -66,6 +66,8 @@ import {
   countCompletedDaysInStreak,
   createId,
   formatDateKey,
+  formatDhakaDateKey,
+  millisecondsUntilDhakaMidnight,
   formatMonthHeading,
   formatWeekRangeHeading,
   getEntriesForDate,
@@ -151,9 +153,9 @@ export default function App() {
   const lastLeaderboardKeyRef = useRef<string | null>(null);
   const firedRemindersRef = useRef<{ workout?: string; habit?: string }>({});
 
-  const [todayKey, setTodayKey] = useState(() => formatDateKey(new Date()));
+  const [todayKey, setTodayKey] = useState(() => formatDhakaDateKey());
   const [dailyTaskClock, setDailyTaskClock] = useState(() => Date.now());
-  const [habitsDateKey, setHabitsDateKey] = useState<string>(() => formatDateKey(new Date()));
+  const [habitsDateKey, setHabitsDateKey] = useState<string>(() => formatDhakaDateKey());
   const canCloudSync = Boolean(authReady && user && user.emailVerified);
   const dailyWorkoutTask = useMemo(
     () => advanceDailyWorkoutTask(store.dailyWorkoutTask, dailyTaskClock),
@@ -174,21 +176,26 @@ export default function App() {
     };
   }, []);
 
+  // Each date has its own record. Never replace an existing date's checks.
+  useEffect(() => {
+    setStore((prev) => Object.prototype.hasOwnProperty.call(prev.habitsByDate, todayKey)
+      ? prev
+      : { ...prev, habitsByDate: { ...prev.habitsByDate, [todayKey]: [] } });
+  }, [todayKey]);
+
   // Refresh the local day at midnight and when a suspended app resumes.
   useEffect(() => {
     let timeout: number;
     const checkDay = () => {
       const now = new Date();
-      const nextKey = formatDateKey(now);
+      const nextKey = formatDhakaDateKey(now);
       if (nextKey !== todayKey) {
         setTodayKey(nextKey);
-        setHabitsDateKey((date) => date === todayKey ? nextKey : date);
-        setAnchorDate((date) => formatDateKey(date) === todayKey ? now : date);
+        setHabitsDateKey(nextKey);
+        setAnchorDate((date) => formatDhakaDateKey(date) === todayKey ? parseDateKey(nextKey) : date);
       }
     };
-    const midnight = new Date();
-    midnight.setHours(24, 0, 0, 0);
-    timeout = window.setTimeout(checkDay, Math.max(1000, midnight.getTime() - Date.now() + 50));
+    timeout = window.setTimeout(checkDay, millisecondsUntilDhakaMidnight() + 50);
     window.addEventListener('focus', checkDay);
     window.addEventListener('pageshow', checkDay);
     document.addEventListener('visibilitychange', checkDay);
@@ -290,7 +297,10 @@ export default function App() {
               }
             : prev.profile;
           const nextEntries = remoteWorkouts.length > 0 ? remoteWorkouts : prev.entries;
-          const nextHabits = Object.keys(remoteHabits).length > 0 ? remoteHabits : prev.habitsByDate;
+          const nextHabits: Record<string, string[]> = { ...remoteHabits };
+          for (const [date, ids] of Object.entries(prev.habitsByDate)) {
+            nextHabits[date] = [...new Set([...(nextHabits[date] ?? []), ...ids])];
+          }
           const nextRoutines = remoteRoutines.length > 0 ? remoteRoutines : prev.customRoutines;
           return {
             ...prev,
@@ -916,25 +926,29 @@ export default function App() {
   };
 
   const handleToggleHabit = (habitId: string, dateKey: string) => {
-    let nextList: string[] = [];
-    setStore((prev) => {
-      const current = prev.habitsByDate[dateKey] ?? [];
-      nextList = current.includes(habitId)
-        ? current.filter((id) => id !== habitId)
-        : [...current, habitId];
-      return {
-        ...prev,
-        habitsByDate: { ...prev.habitsByDate, [dateKey]: nextList },
-      };
-    });
-
+    const current = store.habitsByDate[dateKey] ?? [];
+    const nextList = current.includes(habitId)
+      ? current.filter((id) => id !== habitId)
+      : [...current, habitId];
+    setStore((prev) => ({
+      ...prev,
+      habitsByDate: { ...prev.habitsByDate, [dateKey]: nextList },
+    }));
     if (canCloudSync && user) {
       void saveHabitLog(user.uid, dateKey, nextList).catch(() => {});
     }
   };
 
   const handleUpdateHabits = (nextHabits: HabitTip[]) => {
-    setStore((prev) => ({ ...prev, customHabits: nextHabits }));
+    setStore((prev) => ({
+      ...prev,
+      habitLabels: {
+        ...prev.habitLabels,
+        ...Object.fromEntries((prev.customHabits?.length ? prev.customHabits : DAILY_HABITS).map((h) => [h.id, h.label])),
+        ...Object.fromEntries(nextHabits.map((h) => [h.id, h.label])),
+      },
+      customHabits: nextHabits,
+    }));
   };
 
   const handleSaveDailyTasks = (nextTasks: DailyRoutineTask[]) => {
@@ -1247,9 +1261,9 @@ export default function App() {
           <HabitsPage
             habits={activeHabitsList}
             habitsByDate={store.habitsByDate}
+            habitLabels={store.habitLabels}
             activeDateKey={habitsDateKey}
             todayKey={todayKey}
-            anchorDate={anchorDate}
             onToggleHabit={handleToggleHabit}
             onChangeDate={setHabitsDateKey}
             onUpdateHabits={handleUpdateHabits}

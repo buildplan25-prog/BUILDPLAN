@@ -177,6 +177,7 @@ export interface BuildModeState {
   entries: WorkoutEntry[];
   habitsByDate: Record<string, string[]>;
   customHabits?: HabitTip[];
+  habitLabels?: Record<string, string>;
   dailyTasks?: DailyRoutineTask[];
   timerHistory?: TimerSessionLog[];
   completedChallengesByWeek?: Record<string, string[]>;
