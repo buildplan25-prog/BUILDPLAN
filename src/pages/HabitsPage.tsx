@@ -7,7 +7,6 @@ import { buildWeekGrid, formatWeekRangeHeading, parseDateKey } from '../utils/ca
 interface HabitsPageProps {
   habits: HabitTip[];
   habitsByDate: Record<string, string[]>;
-  habitLabels?: Record<string, string>;
   activeDateKey: string;
   todayKey: string;
   onToggleHabit: (habitId: string, dateKey: string) => void;
@@ -18,7 +17,6 @@ interface HabitsPageProps {
 export function HabitsPage({
   habits,
   habitsByDate,
-  habitLabels,
   activeDateKey,
   todayKey,
   onToggleHabit,
@@ -29,12 +27,6 @@ export function HabitsPage({
   const weekCells = buildWeekGrid(habitsWeekAnchor, todayKey);
   const weekLabel = formatWeekRangeHeading(habitsWeekAnchor);
   const activeIds = new Set(habits.map((h) => h.id));
-  const archivedIds = new Set(weekCells.flatMap((cell) => habitsByDate[cell.dateKey] ?? [])
-    .filter((id) => !activeIds.has(id)));
-  const matrixHabits = [
-    ...habits,
-    ...Array.from(archivedIds, (id) => ({ id, label: habitLabels?.[id] || 'Archived habit (' + id + ')' })),
-  ];
 
   const todayDone = (habitsByDate[activeDateKey] ?? []).filter((id) => activeIds.has(id)).length;
   const todayPct = habits.length > 0 ? Math.round((todayDone / habits.length) * 100) : 0;
@@ -42,14 +34,13 @@ export function HabitsPage({
   let weekTotalChecks = 0;
   let weekBonusDays = 0;
   for (const cell of weekCells) {
-    const unique = new Set(habitsByDate[cell.dateKey] ?? []);
+    const unique = new Set((habitsByDate[cell.dateKey] ?? []).filter((id) => activeIds.has(id)));
     weekTotalChecks += unique.size;
-    if (habits.length > 0 && habits.every((habit) => unique.has(habit.id))) {
+    if (habits.length > 0 && unique.size === habits.length) {
       weekBonusDays += 1;
     }
   }
-  const weekPossible = habits.length * 7 + weekCells.reduce((count, cell) =>
-    count + new Set((habitsByDate[cell.dateKey] ?? []).filter((id) => archivedIds.has(id))).size, 0);
+  const weekPossible = habits.length * 7;
   const weekPct = weekPossible > 0 ? Math.round((weekTotalChecks / weekPossible) * 100) : 0;
   const weekHabitPoints = weekTotalChecks * 10 + weekBonusDays * 20;
 
@@ -164,7 +155,7 @@ export function HabitsPage({
                 </tr>
               </thead>
               <tbody>
-                {matrixHabits.map((habit) => {
+                {habits.map((habit) => {
                   let doneCount = 0;
                   for (const cell of weekCells) {
                     if ((habitsByDate[cell.dateKey] ?? []).includes(habit.id)) {
@@ -184,7 +175,6 @@ export function HabitsPage({
                           <td key={cell.dateKey} className="text-center">
                             <button
                               type="button"
-                              disabled={!activeIds.has(habit.id)}
                               onClick={() => onToggleHabit(habit.id, cell.dateKey)}
                               aria-label={`${habit.label} on ${cell.dateKey}`}
                               aria-pressed={checked}

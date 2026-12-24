@@ -322,7 +322,7 @@ export async function deleteWorkout(uid: string, workoutId: string): Promise<voi
 export async function loadUserHabits(uid: string): Promise<Record<string, string[]>> {
   const path = `users/${uid}/habits`;
   try {
-    const q = query(collection(db, path), where('userId', '==', uid));
+    const q = query(collection(db, path), where('userId', '==', uid), limit(90));
     const snap = await getDocs(q);
     const result: Record<string, string[]> = {};
     snap.docs.forEach((d) => {

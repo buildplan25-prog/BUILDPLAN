@@ -125,6 +125,7 @@ export function buildWeeklyChallenges(params: {
   anchorDate: Date;
   manuallyCompletedIds: string[];
   difficulty: ChallengeDifficulty;
+  rotation?: number;
 }): WeeklyChallengeTask[] {
   const {
     entries,
@@ -134,13 +135,21 @@ export function buildWeeklyChallenges(params: {
     anchorDate,
     manuallyCompletedIds,
     difficulty,
+    rotation = 0,
   } = params;
 
   const weekCells = buildWeekGrid(anchorDate);
   const weekKeys = new Set(weekCells.map((c) => c.dateKey));
   const completedWorkoutDates = getCompletedWorkoutDateKeys(entries);
   const manualSet = new Set(manuallyCompletedIds);
-  const targets = CHALLENGE_DIFFICULTY_TARGETS[difficulty];
+  const baseTargets = CHALLENGE_DIFFICULTY_TARGETS[difficulty];
+  const targets = {
+    workouts: Math.min(7, baseTargets.workouts + (rotation === 1 ? 1 : 0)),
+    habitDays: Math.min(7, baseTargets.habitDays + (rotation === 2 ? 1 : 0)),
+    strength: baseTargets.strength,
+    timerRounds: baseTargets.timerRounds + (rotation === 1 ? 1 : 0),
+    activeDays: Math.min(7, baseTargets.activeDays + (rotation === 2 ? 1 : 0)),
+  };
 
   const weekWorkoutDays = Array.from(completedWorkoutDates).filter((d) => weekKeys.has(d)).length;
 
@@ -221,8 +230,8 @@ export function buildWeeklyChallenges(params: {
     },
     {
       id: 'wk_mobility',
-      title: 'Complete a mobility or stretching session',
-      description: 'Warm up, cool down, or stretch for 10+ minutes.',
+      title: ['Complete a mobility or stretching session', 'Complete a recovery session', 'Complete a gentle flexibility session'][rotation % 3],
+      description: ['Warm up, cool down, or stretch for 10+ minutes.', 'Complete a comfortable recovery session.', 'Spend time on gentle, comfortable stretches.'][rotation % 3],
       target: 1,
       current: manualSet.has('wk_mobility') ? 1 : 0,
       autoTracked: false,
@@ -245,7 +254,8 @@ export function buildWeeklyChallenges(params: {
     },
   ];
 
-  return tasks.map((t) => {
+  const offset = rotation % tasks.length;
+  return [...tasks.slice(offset), ...tasks.slice(0, offset)].map((t) => {
     const completed = manualSet.has(t.id) || t.current >= t.target;
     return {
       ...t,
@@ -302,6 +312,7 @@ export function calculateGamificationSummary(params: {
   completedChallengesByWeek?: Record<string, string[]>;
   unlockedRanks?: RankTierId[];
   challengeDifficulty?: ChallengeDifficulty;
+  challengeRotation?: number;
   anchorDate: Date;
 }): WeeklyPointsSummary {
   const {
@@ -312,6 +323,7 @@ export function calculateGamificationSummary(params: {
     completedChallengesByWeek = {},
     unlockedRanks = [],
     challengeDifficulty = 'standard',
+    challengeRotation = 0,
     anchorDate,
   } = params;
 
@@ -334,6 +346,7 @@ export function calculateGamificationSummary(params: {
     anchorDate,
     manuallyCompletedIds: currentWeekManual,
     difficulty: challengeDifficulty,
+    rotation: challengeRotation,
   });
 
   // Combine previously completed challenge task IDs across ALL weeks (plus auto-completed tasks for active week)
@@ -352,7 +365,8 @@ export function calculateGamificationSummary(params: {
     totalChallengeCount += idSet.size;
   }
 
-  const weekCompletedChallengesCount = activeWeekSet.size;
+  const weeklyIds = new Set(challenges.map((ch) => ch.id));
+  const weekCompletedChallengesCount = [...activeWeekSet].filter((id) => weeklyIds.has(id)).length;
   const challengePoints = totalChallengeCount * POINTS_PER_CHALLENGE_TASK;
   const habitIds = new Set(activeHabits.map((habit) => habit.id));
   const habitCounts = Object.entries(habitsByDate).map(([date, ids]) => ({
@@ -367,7 +381,7 @@ export function calculateGamificationSummary(params: {
   const totalPoints = basePoints + rankBonusPoints;
   const weekPoints =
     weekCompletedDaysCount * POINTS_PER_COMPLETED_DAY +
-    weekCompletedChallengesCount * POINTS_PER_CHALLENGE_TASK + weekHabitPoints;
+    activeWeekSet.size * POINTS_PER_CHALLENGE_TASK + weekHabitPoints;
 
   const { rank, nextRank, pointsToNext, progressPercent } = getRankForPoints(totalPoints);
 
@@ -395,6 +409,7 @@ export function computeLeaderboardMetrics(params: {
   habitsByDate: Record<string, string[]>;
   activeHabits: HabitTip[];
   weeklyPoints: WeeklyPointsSummary;
+  completedChallengesByWeek?: Record<string, string[]>;
   currentStreak: number;
   todayDate: Date;
 }): {
@@ -407,7 +422,7 @@ export function computeLeaderboardMetrics(params: {
   weekKey: string;
   monthKey: string;
 } {
-  const { entries, habitsByDate, activeHabits, weeklyPoints, currentStreak, todayDate } = params;
+  const { entries, habitsByDate, activeHabits, weeklyPoints, currentStreak, todayDate, completedChallengesByWeek = {} } = params;
   const weekKey = getWeekId(todayDate);
   const year = todayDate.getFullYear();
   const monthNum = String(todayDate.getMonth() + 1).padStart(2, '0');
@@ -432,6 +447,14 @@ export function computeLeaderboardMetrics(params: {
     if (d.startsWith(monthKey)) monthlyWorkoutDays += 1;
   }
 
+  let monthlyChallengeCount = 0;
+  for (const [week, ids] of Object.entries(completedChallengesByWeek)) {
+    for (const id of new Set(ids)) {
+      const date = id.startsWith('day_') ? id.slice(4) : week;
+      if (date.startsWith(monthKey)) monthlyChallengeCount += 1;
+    }
+  }
+
   // Monthly & weekly score reflect completed workout days (20 pts), weekly challenges, and habit activity (bounded safely).
   const safeWeeklyPoints = Math.max(
     0,
@@ -442,7 +465,7 @@ export function computeLeaderboardMetrics(params: {
     Math.min(
       10000,
       monthlyWorkoutDays * POINTS_PER_COMPLETED_DAY +
-        weeklyPoints.weekCompletedChallengesCount * POINTS_PER_CHALLENGE_TASK +
+        monthlyChallengeCount * POINTS_PER_CHALLENGE_TASK +
         Math.min(600, monthlyHabitCount * POINTS_PER_HABIT),
     ),
   );

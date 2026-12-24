@@ -1,6 +1,6 @@
 import { Trophy, Zap, CheckCircle2, Dumbbell, Target, Check } from 'lucide-react';
 import { DailyWorkoutChallenge } from './DailyWorkoutChallenge';
-import type { DailyWorkoutTaskState } from '../utils/dailyWorkoutTask';
+
 import {
   POINTS_PER_CHALLENGE_TASK,
   POINTS_PER_COMPLETED_DAY,
@@ -16,7 +16,8 @@ interface RankCardProps {
   challengeDifficulty: ChallengeDifficulty;
   onChangeDifficulty: (difficulty: ChallengeDifficulty) => void;
   onToggleChallenge: (challengeId: string) => void;
-  dailyWorkoutTask: DailyWorkoutTaskState;
+  assignedDifficulty: ChallengeDifficulty;
+  dailyWorkoutTask: { dateKey: string; cycle: number; completedAt: string | null; resetsAt: number };
   onCompleteDailyWorkoutTask: () => void;
 }
 
@@ -43,6 +44,7 @@ export function RankCard({
   weekLabel,
   summary,
   challengeDifficulty,
+  assignedDifficulty,
   onChangeDifficulty,
   onToggleChallenge,
   dailyWorkoutTask,
@@ -197,12 +199,13 @@ export function RankCard({
             </h3>
             <p className="mt-0.5 text-[11px] text-[var(--bp-muted)]">
               {completedCount}/{summary.challenges.length} completed · +{POINTS_PER_CHALLENGE_TASK} pts each
+              {challengeDifficulty !== assignedDifficulty && ' · Difficulty changes next week'}
             </p>
           </div>
 
           <div
             role="group"
-            aria-label="Challenge difficulty"
+            aria-label="Challenge difficulty for next week" title="Difficulty changes apply to the next week"
             className="inline-flex rounded-lg border border-[var(--bp-border)] bg-[var(--bp-bg)]/85 p-0.5"
           >
             {DIFFICULTY_OPTIONS.map((opt) => (

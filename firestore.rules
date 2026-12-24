@@ -313,6 +313,34 @@ service cloud.firestore {
           && isOwner(userId);
       }
 
+      // Completed challenge records are retained after each week.
+      match /challengeWeeks/{weekKey} {
+        allow read: if isOwner(userId) && isVerifiedUser();
+        allow create: if isOwner(userId) && isVerifiedUser() && isValidDateKey(weekKey)
+          && incoming().keys().hasOnly(['userId', 'completedIds', 'difficulty', 'rotation', 'updatedAt'])
+          && incoming().userId == userId
+          && incoming().completedIds is list && incoming().completedIds.size() <= 100
+          && incoming().difficulty in ['easy', 'standard', 'pro']
+          && incoming().rotation is int && incoming().rotation >= 0 && incoming().rotation < 3
+          && incoming().updatedAt == request.time;
+        allow update: if isOwner(userId) && isVerifiedUser() && isValidDateKey(weekKey)
+          && incoming().diff(existing()).affectedKeys().hasOnly(['completedIds', 'updatedAt'])
+          && incoming().completedIds is list && incoming().completedIds.size() <= 100
+          && incoming().completedIds.hasAll(existing().completedIds)
+          && incoming().updatedAt == request.time;
+      }
+
+      match /challengeSettings/{settingId} {
+        allow read: if isOwner(userId) && isVerifiedUser() && settingId == 'progress';
+        allow create, update: if isOwner(userId) && isVerifiedUser() && settingId == 'progress'
+          && incoming().keys().hasOnly(['userId', 'unlockedRanks', 'achievementHistory', 'difficulty', 'updatedAt'])
+          && incoming().userId == userId
+          && incoming().unlockedRanks is list && incoming().unlockedRanks.size() <= 20
+          && incoming().achievementHistory is list && incoming().achievementHistory.size() <= 20
+          && incoming().difficulty in ['easy', 'standard', 'pro']
+          && incoming().updatedAt == request.time;
+      }
+
       // Uploaded custom routines subcollection
       match /customRoutines/{routineId} {
         allow get: if isValidId(userId) && isValidId(routineId) && isOwner(userId);

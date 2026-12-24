@@ -172,15 +172,20 @@ export interface ProgressStats {
   percentage: number;
 }
 
+export interface WeeklyChallengePlan {
+  difficulty: ChallengeDifficulty;
+  rotation: number;
+}
 export interface BuildModeState {
   version: number;
   entries: WorkoutEntry[];
   habitsByDate: Record<string, string[]>;
   customHabits?: HabitTip[];
-  habitLabels?: Record<string, string>;
   dailyTasks?: DailyRoutineTask[];
   timerHistory?: TimerSessionLog[];
   completedChallengesByWeek?: Record<string, string[]>;
+  challengePlansByWeek?: Record<string, WeeklyChallengePlan>;
+  challengeOwnerUid?: string;
   dailyWorkoutTask?: { cycle: number; completedAt: string | null };
   challengeDifficulty?: ChallengeDifficulty;
   unlockedRanks?: RankTierId[];

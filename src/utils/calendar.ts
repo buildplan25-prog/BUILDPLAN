@@ -4,6 +4,7 @@ import type {
   BuildModeState,
   CalendarCell,
   ChallengeDifficulty,
+  WeeklyChallengePlan,
   DailyRoutineTask,
   DayStatus,
   Exercise,
@@ -445,13 +446,6 @@ export function sanitizeState(raw: unknown): BuildModeState | null {
     }
   }
 
-  const habitLabels: Record<string, string> = {};
-  if (obj.habitLabels && typeof obj.habitLabels === 'object') {
-    for (const [id, label] of Object.entries(obj.habitLabels as Record<string, unknown>)) {
-      if (id.length <= 32 && typeof label === 'string') habitLabels[id] = sanitizeText(label, 60);
-    }
-  }
-
   const celebratedWeeks = Array.isArray(obj.celebratedWeeks)
     ? obj.celebratedWeeks.filter(isValidDateKey).slice(0, 200)
     : [];
@@ -644,12 +638,23 @@ export function sanitizeState(raw: unknown): BuildModeState | null {
       if (isValidDateKey(wk) && Array.isArray(val)) {
         completedChallengesByWeek[wk] = Array.from(
           new Set(val.filter((id): id is string => typeof id === 'string').map((id) => id.slice(0, 40))),
-        ).slice(0, 20);
+        );
       }
     }
   }
 
   const validDiffs = new Set<ChallengeDifficulty>(['easy', 'standard', 'pro']);
+  const challengePlansByWeek: Record<string, WeeklyChallengePlan> = {};
+  if (obj.challengePlansByWeek && typeof obj.challengePlansByWeek === 'object') {
+    for (const [week, raw] of Object.entries(obj.challengePlansByWeek as Record<string, unknown>)) {
+      if (!isValidDateKey(week) || !raw || typeof raw !== 'object') continue;
+      const plan = raw as Record<string, unknown>;
+      if (validDiffs.has(plan.difficulty as ChallengeDifficulty) && Number.isInteger(plan.rotation) &&
+          Number(plan.rotation) >= 0 && Number(plan.rotation) < 3) {
+        challengePlansByWeek[week] = { difficulty: plan.difficulty as ChallengeDifficulty, rotation: Number(plan.rotation) };
+      }
+    }
+  }
   const challengeDifficulty: ChallengeDifficulty | undefined =
     typeof obj.challengeDifficulty === 'string' && validDiffs.has(obj.challengeDifficulty as ChallengeDifficulty)
       ? (obj.challengeDifficulty as ChallengeDifficulty)
@@ -699,11 +704,12 @@ export function sanitizeState(raw: unknown): BuildModeState | null {
     version: 5,
     entries,
     habitsByDate,
-    habitLabels,
     ...(customHabits ? { customHabits } : {}),
     ...(dailyTasks ? { dailyTasks } : {}),
     ...(timerHistory ? { timerHistory } : {}),
     completedChallengesByWeek,
+    challengePlansByWeek,
+    ...(typeof obj.challengeOwnerUid === 'string' ? { challengeOwnerUid: obj.challengeOwnerUid.slice(0, 128) } : {}),
     ...(obj.dailyWorkoutTask && typeof obj.dailyWorkoutTask === 'object' &&
       Number.isSafeInteger((obj.dailyWorkoutTask as Record<string, unknown>).cycle)
       ? { dailyWorkoutTask: {

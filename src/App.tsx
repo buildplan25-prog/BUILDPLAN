@@ -5,7 +5,8 @@ import { Upload, User as UserIcon, MailCheck } from 'lucide-react';
 import { Header } from './components/Header';
 import { ProgressSummary } from './components/ProgressSummary';
 import { RankCard } from './components/RankCard';
-import { advanceDailyWorkoutTask } from './utils/dailyWorkoutTask';
+import { getDailyWorkoutTask, weeklyRotation } from './utils/workoutSchedule.js';
+import { loadChallengeWeeks, saveChallengeWeek, loadChallengeProfile, saveChallengeProfile } from './firebase/challengeService';
 import { CalendarGrid } from './components/CalendarGrid';
 import { DayPanel } from './components/DayPanel';
 import { ConfettiCanvas } from './components/ConfettiCanvas';
@@ -146,6 +147,10 @@ export default function App() {
     typeof navigator === 'undefined' ? true : navigator.onLine,
   );
   const [leaderboardSyncVersion, setLeaderboardSyncVersion] = useState(0);
+  const [challengeCloudUid, setChallengeCloudUid] = useState<string | null>(null);
+  const [challengeSyncRetry, setChallengeSyncRetry] = useState(0);
+  const savedChallengeWeeksRef = useRef<Record<string, string>>({});
+  const savedChallengeProfileRef = useRef('');
 
   const pulseTimeoutRef = useRef<number | null>(null);
   const noticeTimeoutRef = useRef<number | null>(null);
@@ -154,34 +159,14 @@ export default function App() {
   const firedRemindersRef = useRef<{ workout?: string; habit?: string }>({});
 
   const [todayKey, setTodayKey] = useState(() => formatDhakaDateKey());
-  const [dailyTaskClock, setDailyTaskClock] = useState(() => Date.now());
+
   const [habitsDateKey, setHabitsDateKey] = useState<string>(() => formatDhakaDateKey());
   const canCloudSync = Boolean(authReady && user && user.emailVerified);
+  const currentWeekId = getWeekId(parseDateKey(todayKey));
   const dailyWorkoutTask = useMemo(
-    () => advanceDailyWorkoutTask(store.dailyWorkoutTask, dailyTaskClock),
-    [store.dailyWorkoutTask, dailyTaskClock],
+    () => getDailyWorkoutTask(todayKey, store.completedChallengesByWeek?.[currentWeekId] ?? [], store.dailyWorkoutTask),
+    [todayKey, currentWeekId, store.completedChallengesByWeek, store.dailyWorkoutTask],
   );
-
-  useEffect(() => {
-    const update = () => setDailyTaskClock(Date.now());
-    const timer = window.setInterval(update, 30000);
-    window.addEventListener('focus', update);
-    window.addEventListener('pageshow', update);
-    document.addEventListener('visibilitychange', update);
-    return () => {
-      window.clearInterval(timer);
-      window.removeEventListener('focus', update);
-      window.removeEventListener('pageshow', update);
-      document.removeEventListener('visibilitychange', update);
-    };
-  }, []);
-
-  // Each date has its own record. Never replace an existing date's checks.
-  useEffect(() => {
-    setStore((prev) => Object.prototype.hasOwnProperty.call(prev.habitsByDate, todayKey)
-      ? prev
-      : { ...prev, habitsByDate: { ...prev.habitsByDate, [todayKey]: [] } });
-  }, [todayKey]);
 
   // Refresh the local day at midnight and when a suspended app resumes.
   useEffect(() => {
@@ -271,6 +256,96 @@ export default function App() {
     return unsubscribe;
   }, []);
 
+  // Read account history before uploading challenge records.
+  useEffect(() => {
+    setChallengeCloudUid(null);
+    savedChallengeWeeksRef.current = {};
+    savedChallengeProfileRef.current = '';
+    if (!authReady || !user?.emailVerified) return;
+    let cancelled = false;
+    let timer = 0;
+    const uid = user.uid;
+    const load = async () => {
+      try {
+        const [weeks, profile] = await Promise.all([loadChallengeWeeks(uid), loadChallengeProfile(uid)]);
+        if (cancelled) return;
+        setStore((prev) => {
+          const sameOwner = !prev.challengeOwnerUid || prev.challengeOwnerUid === uid;
+          const records = sameOwner ? { ...(prev.completedChallengesByWeek ?? {}) } : {};
+          for (const [week, ids] of Object.entries(weeks.records)) {
+            records[week] = [...new Set([...(records[week] ?? []), ...ids])];
+          }
+          const ranks = [...new Set([...(sameOwner ? prev.unlockedRanks ?? [] : []), ...profile.unlockedRanks])];
+          const history = new Map((sameOwner ? prev.achievementHistory ?? [] : []).map((item) => [item.rankId, item]));
+          for (const item of profile.achievementHistory) if (!history.has(item.rankId)) history.set(item.rankId, item);
+          return { ...prev, challengeOwnerUid: uid, completedChallengesByWeek: records,
+            challengePlansByWeek: { ...(sameOwner ? prev.challengePlansByWeek : {}), ...weeks.plans },
+            challengeDifficulty: profile.difficulty ?? prev.challengeDifficulty,
+            unlockedRanks: ranks, achievementHistory: [...history.values()],
+            dailyWorkoutTask: sameOwner ? prev.dailyWorkoutTask : undefined };
+        });
+        setChallengeCloudUid(uid);
+      } catch {
+        if (!cancelled) timer = window.setTimeout(() => void load(), 60000);
+      }
+    };
+    void load();
+    return () => { cancelled = true; window.clearTimeout(timer); };
+  }, [authReady, user]);
+
+  useEffect(() => {
+    if (!challengeCloudUid || user?.uid !== challengeCloudUid || store.challengeOwnerUid !== challengeCloudUid) return;
+    let cancelled = false;
+    let timer = 0;
+    const uid = challengeCloudUid;
+    const sync = async () => {
+      let failed = false;
+      for (const [week, ids] of Object.entries(store.completedChallengesByWeek ?? {})) {
+        const plan = store.challengePlansByWeek?.[week] ?? { difficulty: challengeDifficulty, rotation: 0 };
+        const signature = JSON.stringify([ids, plan]);
+        if (savedChallengeWeeksRef.current[week] === signature) continue;
+        try {
+          const result = await saveChallengeWeek(uid, week, ids, plan);
+          if (cancelled) return;
+          savedChallengeWeeksRef.current[week] = JSON.stringify([result.completedIds, result.plan]);
+          setStore((prev) => {
+            if (prev.challengeOwnerUid !== uid) return prev;
+            const current = prev.completedChallengesByWeek?.[week] ?? [];
+            const merged = [...new Set([...current, ...result.completedIds])];
+            const oldPlan = prev.challengePlansByWeek?.[week];
+            if (merged.length === current.length && oldPlan?.difficulty === result.plan.difficulty && oldPlan.rotation === result.plan.rotation) return prev;
+            return { ...prev, completedChallengesByWeek: { ...prev.completedChallengesByWeek, [week]: merged },
+              challengePlansByWeek: { ...prev.challengePlansByWeek, [week]: result.plan } };
+          });
+        } catch { failed = true; }
+      }
+      const ranks = store.unlockedRanks ?? [];
+      const history = store.achievementHistory ?? [];
+      const signature = JSON.stringify([ranks, history, challengeDifficulty]);
+      if (savedChallengeProfileRef.current !== signature) {
+        try {
+          const result = await saveChallengeProfile(uid, ranks, history, challengeDifficulty);
+          if (cancelled) return;
+          savedChallengeProfileRef.current = JSON.stringify([result.unlockedRanks, result.achievementHistory, challengeDifficulty]);
+          setStore((prev) => {
+            if (prev.challengeOwnerUid !== uid) return prev;
+            const nextRanks = [...new Set([...(prev.unlockedRanks ?? []), ...result.unlockedRanks])];
+            const byRank = new Map((prev.achievementHistory ?? []).map((item) => [item.rankId, item]));
+            for (const item of result.achievementHistory) if (!byRank.has(item.rankId)) byRank.set(item.rankId, item);
+            if (nextRanks.length === (prev.unlockedRanks ?? []).length && byRank.size === (prev.achievementHistory ?? []).length) return prev;
+            return { ...prev, unlockedRanks: nextRanks, achievementHistory: [...byRank.values()] };
+          });
+        } catch { failed = true; }
+      }
+      if (failed && !cancelled) timer = window.setTimeout(() => setChallengeSyncRetry((n) => n + 1), 15000);
+    };
+    void sync();
+    const online = () => setChallengeSyncRetry((n) => n + 1);
+    window.addEventListener('online', online);
+    return () => { cancelled = true; window.clearTimeout(timer); window.removeEventListener('online', online); };
+  }, [challengeCloudUid, user, store.completedChallengesByWeek, store.challengePlansByWeek,
+    store.challengeOwnerUid, store.unlockedRanks, store.achievementHistory, challengeSyncRetry, store.challengeDifficulty]);
+
   // Load user cloud data once per verified sign-in
   useEffect(() => {
     if (!authReady || !user || !user.emailVerified) return;
@@ -297,10 +372,7 @@ export default function App() {
               }
             : prev.profile;
           const nextEntries = remoteWorkouts.length > 0 ? remoteWorkouts : prev.entries;
-          const nextHabits: Record<string, string[]> = { ...remoteHabits };
-          for (const [date, ids] of Object.entries(prev.habitsByDate)) {
-            nextHabits[date] = [...new Set([...(nextHabits[date] ?? []), ...ids])];
-          }
+          const nextHabits = Object.keys(remoteHabits).length > 0 ? remoteHabits : prev.habitsByDate;
           const nextRoutines = remoteRoutines.length > 0 ? remoteRoutines : prev.customRoutines;
           return {
             ...prev,
@@ -403,6 +475,11 @@ export default function App() {
         ? 'pro'
         : 'standard');
 
+  const currentPlan = store.challengePlansByWeek?.[currentWeekId] ?? {
+    difficulty: challengeDifficulty,
+    rotation: Object.keys(store.challengePlansByWeek ?? {}).length ? weeklyRotation(currentWeekId) : 0,
+  };
+
   const weeklyPoints = useMemo(
     () =>
       calculateGamificationSummary({
@@ -412,8 +489,9 @@ export default function App() {
         timerHistory,
         completedChallengesByWeek: store.completedChallengesByWeek ?? {},
         unlockedRanks: store.unlockedRanks ?? [],
-        challengeDifficulty,
-        anchorDate: activeWeekAnchor,
+        challengeDifficulty: currentPlan.difficulty,
+        challengeRotation: currentPlan.rotation,
+        anchorDate: parseDateKey(todayKey),
       }),
     [
       store.entries,
@@ -422,10 +500,25 @@ export default function App() {
       timerHistory,
       store.completedChallengesByWeek,
       store.unlockedRanks,
-      challengeDifficulty,
-      activeWeekAnchor,
+      currentPlan.difficulty,
+      currentPlan.rotation,
+      todayKey,
     ],
   );
+
+  // Save the plan and completed weekly tasks once per week.
+  useEffect(() => {
+    const completed = weeklyPoints.challenges.filter((task) => task.completed).map((task) => task.id);
+    setStore((prev) => {
+      const plans = prev.challengePlansByWeek ?? {};
+      const records = prev.completedChallengesByWeek ?? {};
+      const ids = records[currentWeekId] ?? [];
+      const merged = [...new Set([...ids, ...completed])];
+      if (plans[currentWeekId] && merged.length === ids.length) return prev;
+      return { ...prev, challengePlansByWeek: { ...plans, [currentWeekId]: plans[currentWeekId] ?? currentPlan },
+        completedChallengesByWeek: { ...records, [currentWeekId]: merged } };
+    });
+  }, [currentWeekId, currentPlan.difficulty, currentPlan.rotation, weeklyPoints.challenges]);
 
   // Persist newly unlocked ranks (+10 bonus points ONCE per tier) and show cool Rank-Up celebration!
   useEffect(() => {
@@ -485,10 +578,11 @@ export default function App() {
     timerHistory,
     completedChallengesByWeek: store.completedChallengesByWeek ?? {},
     unlockedRanks: store.unlockedRanks ?? [],
-    challengeDifficulty,
+    challengeDifficulty: currentPlan.difficulty,
+    challengeRotation: currentPlan.rotation,
     anchorDate: parseDateKey(todayKey),
   }), [store.entries, store.habitsByDate, activeHabitsList, timerHistory,
-    store.completedChallengesByWeek, store.unlockedRanks, challengeDifficulty, todayKey]);
+    store.completedChallengesByWeek, store.unlockedRanks, currentPlan.difficulty, currentPlan.rotation, todayKey]);
 
   const leaderboardMetrics = useMemo(
     () =>
@@ -497,10 +591,11 @@ export default function App() {
         habitsByDate: store.habitsByDate,
         activeHabits: activeHabitsList,
         weeklyPoints: leaderboardWeekPoints,
+        completedChallengesByWeek: store.completedChallengesByWeek,
         currentStreak: streakDays,
         todayDate: parseDateKey(todayKey),
       }),
-    [store.entries, store.habitsByDate, activeHabitsList, leaderboardWeekPoints, streakDays, todayKey],
+    [store.entries, store.habitsByDate, store.completedChallengesByWeek, activeHabitsList, leaderboardWeekPoints, streakDays, todayKey],
   );
 
   // Publish verified signed-in user's public non-PII Leaderboard score (debounced, skips no-ops)
@@ -926,29 +1021,25 @@ export default function App() {
   };
 
   const handleToggleHabit = (habitId: string, dateKey: string) => {
-    const current = store.habitsByDate[dateKey] ?? [];
-    const nextList = current.includes(habitId)
-      ? current.filter((id) => id !== habitId)
-      : [...current, habitId];
-    setStore((prev) => ({
-      ...prev,
-      habitsByDate: { ...prev.habitsByDate, [dateKey]: nextList },
-    }));
+    let nextList: string[] = [];
+    setStore((prev) => {
+      const current = prev.habitsByDate[dateKey] ?? [];
+      nextList = current.includes(habitId)
+        ? current.filter((id) => id !== habitId)
+        : [...current, habitId];
+      return {
+        ...prev,
+        habitsByDate: { ...prev.habitsByDate, [dateKey]: nextList },
+      };
+    });
+
     if (canCloudSync && user) {
       void saveHabitLog(user.uid, dateKey, nextList).catch(() => {});
     }
   };
 
   const handleUpdateHabits = (nextHabits: HabitTip[]) => {
-    setStore((prev) => ({
-      ...prev,
-      habitLabels: {
-        ...prev.habitLabels,
-        ...Object.fromEntries((prev.customHabits?.length ? prev.customHabits : DAILY_HABITS).map((h) => [h.id, h.label])),
-        ...Object.fromEntries(nextHabits.map((h) => [h.id, h.label])),
-      },
-      customHabits: nextHabits,
-    }));
+    setStore((prev) => ({ ...prev, customHabits: nextHabits }));
   };
 
   const handleSaveDailyTasks = (nextTasks: DailyRoutineTask[]) => {
@@ -956,40 +1047,29 @@ export default function App() {
   };
 
   const handleToggleChallenge = (challengeId: string) => {
-    const weekId = getWeekId(activeWeekAnchor);
+    if (!weeklyPoints.challenges.some((task) => task.id === challengeId && !task.completed)) return;
     setStore((prev) => {
-      const map = { ...(prev.completedChallengesByWeek ?? {}) };
-      const current = new Set(map[weekId] ?? []);
-      if (current.has(challengeId)) {
-        current.delete(challengeId);
-      } else {
-        current.add(challengeId);
-        showNotice('Challenge task completed! +5 pts');
-      }
-      map[weekId] = Array.from(current);
-      return { ...prev, completedChallengesByWeek: map };
+      const map = prev.completedChallengesByWeek ?? {};
+      const ids = new Set(map[currentWeekId] ?? []);
+      ids.add(challengeId);
+      return { ...prev, completedChallengesByWeek: { ...map, [currentWeekId]: [...ids] } };
     });
+    showNotice('Challenge task completed! +5 pts');
   };
 
   const handleCompleteDailyWorkoutTask = () => {
-    const now = Date.now();
+    const date = formatDhakaDateKey();
+    const week = getWeekId(parseDateKey(date));
+    const taskId = 'day_' + date;
+    const ids = store.completedChallengesByWeek?.[week] ?? [];
+    if (getDailyWorkoutTask(date, ids, store.dailyWorkoutTask).completedAt) return;
     setStore((prev) => {
-      const currentTask = advanceDailyWorkoutTask(prev.dailyWorkoutTask, now);
-      if (currentTask.completedAt) return prev;
-      const weekId = getWeekId(new Date(now));
-      const taskId = `wk_daily_${currentTask.cycle}`;
-      const map = { ...(prev.completedChallengesByWeek ?? {}) };
-      const weekTasks = new Set(map[weekId] ?? []);
-      if (weekTasks.has(taskId)) return prev;
-      weekTasks.add(taskId);
-      map[weekId] = Array.from(weekTasks);
-      return {
-        ...prev,
-        dailyWorkoutTask: { ...currentTask, completedAt: new Date(now).toISOString() },
-        completedChallengesByWeek: map,
-      };
+      const map = prev.completedChallengesByWeek ?? {};
+      const current = map[week] ?? [];
+      if (getDailyWorkoutTask(date, current, prev.dailyWorkoutTask).completedAt) return prev;
+      return { ...prev, completedChallengesByWeek: { ...map, [week]: [...current, taskId] } };
     });
-    showNotice('Workout task completed! +5 pts. A new task unlocks in 24 hours.');
+    showNotice('Workout task completed! +5 pts');
   };
 
   const handleChangeChallengeDifficulty = (difficulty: ChallengeDifficulty) => {
@@ -1214,9 +1294,10 @@ export default function App() {
             />
 
             <RankCard
-              weekLabel={activeWeekLabel}
+              weekLabel={formatWeekRangeHeading(parseDateKey(todayKey))}
               summary={weeklyPoints}
               challengeDifficulty={challengeDifficulty}
+              assignedDifficulty={currentPlan.difficulty}
               onChangeDifficulty={handleChangeChallengeDifficulty}
               onToggleChallenge={handleToggleChallenge}
               dailyWorkoutTask={dailyWorkoutTask}
@@ -1261,7 +1342,6 @@ export default function App() {
           <HabitsPage
             habits={activeHabitsList}
             habitsByDate={store.habitsByDate}
-            habitLabels={store.habitLabels}
             activeDateKey={habitsDateKey}
             todayKey={todayKey}
             onToggleHabit={handleToggleHabit}
