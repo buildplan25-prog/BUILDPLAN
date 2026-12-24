@@ -683,6 +683,14 @@ export function sanitizeState(raw: unknown): BuildModeState | null {
     ...(dailyTasks ? { dailyTasks } : {}),
     ...(timerHistory ? { timerHistory } : {}),
     completedChallengesByWeek,
+    ...(obj.dailyWorkoutTask && typeof obj.dailyWorkoutTask === 'object' &&
+      Number.isSafeInteger((obj.dailyWorkoutTask as Record<string, unknown>).cycle)
+      ? { dailyWorkoutTask: {
+          cycle: Math.max(0, Number((obj.dailyWorkoutTask as Record<string, unknown>).cycle)),
+          completedAt: typeof (obj.dailyWorkoutTask as Record<string, unknown>).completedAt === 'string' &&
+            Number.isFinite(Date.parse((obj.dailyWorkoutTask as Record<string, unknown>).completedAt as string))
+            ? (obj.dailyWorkoutTask as Record<string, unknown>).completedAt as string : null,
+        } } : {}),
     ...(challengeDifficulty ? { challengeDifficulty } : {}),
     unlockedRanks,
     achievementHistory,

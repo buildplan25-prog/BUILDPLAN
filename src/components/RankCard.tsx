@@ -1,4 +1,6 @@
 import { Trophy, Zap, CheckCircle2, Dumbbell, Target, Check } from 'lucide-react';
+import { DailyWorkoutChallenge } from './DailyWorkoutChallenge';
+import type { DailyWorkoutTaskState } from '../utils/dailyWorkoutTask';
 import {
   POINTS_PER_CHALLENGE_TASK,
   POINTS_PER_COMPLETED_DAY,
@@ -14,6 +16,8 @@ interface RankCardProps {
   challengeDifficulty: ChallengeDifficulty;
   onChangeDifficulty: (difficulty: ChallengeDifficulty) => void;
   onToggleChallenge: (challengeId: string) => void;
+  dailyWorkoutTask: DailyWorkoutTaskState;
+  onCompleteDailyWorkoutTask: () => void;
 }
 
 const RANK_STYLE_CLASS: Record<RankTierId, string> = {
@@ -41,6 +45,8 @@ export function RankCard({
   challengeDifficulty,
   onChangeDifficulty,
   onToggleChallenge,
+  dailyWorkoutTask,
+  onCompleteDailyWorkoutTask,
 }: RankCardProps) {
   const tierClass = RANK_STYLE_CLASS[summary.rank.id];
   const currentTierIdx = RANK_TIERS.findIndex((t) => t.id === summary.rank.id);
@@ -287,6 +293,7 @@ export function RankCard({
             );
           })}
         </div>
+        <DailyWorkoutChallenge task={dailyWorkoutTask} onComplete={onCompleteDailyWorkoutTask} />
       </div>
     </section>
   );

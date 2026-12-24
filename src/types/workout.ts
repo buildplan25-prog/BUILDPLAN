@@ -180,6 +180,7 @@ export interface BuildModeState {
   dailyTasks?: DailyRoutineTask[];
   timerHistory?: TimerSessionLog[];
   completedChallengesByWeek?: Record<string, string[]>;
+  dailyWorkoutTask?: { cycle: number; completedAt: string | null };
   challengeDifficulty?: ChallengeDifficulty;
   unlockedRanks?: RankTierId[];
   achievementHistory?: RankAchievementRecord[];

@@ -5,6 +5,7 @@ import { Upload, User as UserIcon, MailCheck } from 'lucide-react';
 import { Header } from './components/Header';
 import { ProgressSummary } from './components/ProgressSummary';
 import { RankCard } from './components/RankCard';
+import { advanceDailyWorkoutTask } from './utils/dailyWorkoutTask';
 import { CalendarGrid } from './components/CalendarGrid';
 import { DayPanel } from './components/DayPanel';
 import { ConfettiCanvas } from './components/ConfettiCanvas';
@@ -151,8 +152,27 @@ export default function App() {
   const firedRemindersRef = useRef<{ workout?: string; habit?: string }>({});
 
   const [todayKey, setTodayKey] = useState(() => formatDateKey(new Date()));
+  const [dailyTaskClock, setDailyTaskClock] = useState(() => Date.now());
   const [habitsDateKey, setHabitsDateKey] = useState<string>(() => formatDateKey(new Date()));
   const canCloudSync = Boolean(authReady && user && user.emailVerified);
+  const dailyWorkoutTask = useMemo(
+    () => advanceDailyWorkoutTask(store.dailyWorkoutTask, dailyTaskClock),
+    [store.dailyWorkoutTask, dailyTaskClock],
+  );
+
+  useEffect(() => {
+    const update = () => setDailyTaskClock(Date.now());
+    const timer = window.setInterval(update, 30000);
+    window.addEventListener('focus', update);
+    window.addEventListener('pageshow', update);
+    document.addEventListener('visibilitychange', update);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener('focus', update);
+      window.removeEventListener('pageshow', update);
+      document.removeEventListener('visibilitychange', update);
+    };
+  }, []);
 
   // Refresh the local day at midnight and when a suspended app resumes.
   useEffect(() => {
@@ -937,6 +957,27 @@ export default function App() {
     });
   };
 
+  const handleCompleteDailyWorkoutTask = () => {
+    const now = Date.now();
+    setStore((prev) => {
+      const currentTask = advanceDailyWorkoutTask(prev.dailyWorkoutTask, now);
+      if (currentTask.completedAt) return prev;
+      const weekId = getWeekId(new Date(now));
+      const taskId = `wk_daily_${currentTask.cycle}`;
+      const map = { ...(prev.completedChallengesByWeek ?? {}) };
+      const weekTasks = new Set(map[weekId] ?? []);
+      if (weekTasks.has(taskId)) return prev;
+      weekTasks.add(taskId);
+      map[weekId] = Array.from(weekTasks);
+      return {
+        ...prev,
+        dailyWorkoutTask: { ...currentTask, completedAt: new Date(now).toISOString() },
+        completedChallengesByWeek: map,
+      };
+    });
+    showNotice('Workout task completed! +5 pts. A new task unlocks in 24 hours.');
+  };
+
   const handleChangeChallengeDifficulty = (difficulty: ChallengeDifficulty) => {
     setStore((prev) => ({ ...prev, challengeDifficulty: difficulty }));
   };
@@ -1164,6 +1205,8 @@ export default function App() {
               challengeDifficulty={challengeDifficulty}
               onChangeDifficulty={handleChangeChallengeDifficulty}
               onToggleChallenge={handleToggleChallenge}
+              dailyWorkoutTask={dailyWorkoutTask}
+              onCompleteDailyWorkoutTask={handleCompleteDailyWorkoutTask}
             />
 
             <CalendarGrid

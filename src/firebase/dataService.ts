@@ -443,6 +443,20 @@ export async function loadLeaderboard(maxCount = 50): Promise<LeaderboardEntry[]
   }
 }
 
+export async function loadOwnLeaderboardProgress(uid: string) {
+  const snapshot = await getDoc(doc(db, 'leaderboard', uid));
+  const data = snapshot.data();
+  const count = (value: unknown) =>
+    typeof value === 'number' && Number.isFinite(value) ? Math.max(0, Math.floor(value)) : 0;
+  return {
+    total: count(data?.totalPoints),
+    weekly: count(data?.weeklyPoints),
+    monthly: count(data?.monthlyPoints),
+    weekKey: typeof data?.weekKey === 'string' ? data.weekKey : '',
+    monthKey: typeof data?.monthKey === 'string' ? data.monthKey : '',
+  };
+}
+
 export async function upsertLeaderboardEntry(
   uid: string,
   entry: {
